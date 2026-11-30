@@ -22,16 +22,20 @@ final class FirmwareTests: XCTestCase {
         XCTAssertEqual(FirmwareUpdateChecker.compare("mntm-009", "mntm-010"), true)
         XCTAssertEqual(FirmwareUpdateChecker.compare("mntm-010", "mntm-010"), false)
         XCTAssertEqual(FirmwareUpdateChecker.compare("009", "mntm-009"), false, "same digits means same release")
+        XCTAssertEqual(FirmwareUpdateChecker.compare("1.3.4", "1.2.0"), false, "installed is newer than latest")
+        XCTAssertEqual(FirmwareUpdateChecker.compare("0.99-src", "1.0.0"), true, "src does not match dev marker rc")
+        XCTAssertNil(FirmwareUpdateChecker.compare("0.98.3-rc1", "0.98.3"), "release candidate counts as dev build")
     }
 
     func testStatusSummaryWording() {
         let momentum = FirmwareCatalog.known[0]
-        XCTAssertTrue(FirmwareStatus(distribution: momentum, installedVersion: "mntm-009",
+        let installed = "mntm-009", latest = "mntm-010", dev = "mntm-dev"
+        XCTAssertEqual(FirmwareStatus(distribution: momentum, installedVersion: installed,
                                      latestRelease: "mntm-010", updateAvailable: true)
-            .summary.contains("mntm-010 is available"))
-        XCTAssertTrue(FirmwareStatus(distribution: momentum, installedVersion: "mntm-dev",
+            .summary, L("\(momentum.name) \(installed); \(latest) is available"))
+        XCTAssertEqual(FirmwareStatus(distribution: momentum, installedVersion: dev,
                                      latestRelease: "mntm-010", updateAvailable: nil)
-            .summary.contains("dev build"))
+            .summary, L("\(momentum.name) \(dev) (dev build); newest release is \(latest)"))
     }
 
     func testNameValidation() throws {

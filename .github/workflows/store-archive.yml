@@ -17,11 +17,25 @@ jobs:
         run: |
           DEVELOPER_DIR="$(xcode-select -p)" scripts/build-store.sh archive APP_BUNDLE_ID=io.anycast.flipperhero
           python3 - <<'PY'
-          import subprocess
-          binary = 'build/FlipperHero-Store.xcarchive/Products/Applications/FlipperHero.app/FlipperHero'
-          strings = subprocess.check_output(['strings', binary], text=True)
-          blocked = ['badusb_execute', 'rpc_raw', 'marauder_bridge', 'set_engagement_mode', 'generate_engagement_report']
-          assert not any(tool in strings for tool in blocked), 'Store archive contains excluded capabilities'
+          import os, subprocess
+          app_dir = 'build/FlipperHero-Store.xcarchive/Products/Applications/FlipperHero.app'
+          blocked = ['badusb_execute', 'rpc_raw', 'marauder_bridge', 'set_engagement_mode', 'generate_engagement_report', 'auto_badusb', 'raw_rpc']
+          leaks = []
+          for root, _, files in os.walk(app_dir):
+              for name in files:
+                  path = os.path.join(root, name)
+                  if name.endswith(('.strings', '.loctable')):
+                      continue
+                  if name.endswith('.plist'):
+                      res = subprocess.run(['plutil', '-convert', 'xml1', '-o', '-', path], capture_output=True, text=True)
+                      text = res.stdout if res.returncode == 0 else open(path, 'rb').read().decode('utf-8', errors='ignore')
+                  else:
+                      res = subprocess.run(['strings', path], capture_output=True, text=True)
+                      text = res.stdout
+                  for token in blocked:
+                      if token in text:
+                          leaks.append((path, token))
+          assert not leaks, f'Store archive contains excluded capabilities: {leaks}'
           PY
           ditto -c -k --keepParent build/FlipperHero-Store.xcarchive build/FlipperHero-Store.zip
       - uses: actions/upload-artifact@v4

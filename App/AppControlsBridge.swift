@@ -14,11 +14,11 @@ final class AppControlsBridge: AppControls {
                                                        readAloud: false, autoConnect: true, model: "", apiKeyStored: false)
     }
     func setReadAloud(_ enabled: Bool) async { model?.setSpeakReplies(enabled) }
-    func setAutoConnect(_ enabled: Bool) async { UserDefaults.standard.set(enabled, forKey: AppModel.autoConnectKey) }
+    func setAutoConnect(_ enabled: Bool) async { model?.setAutoConnect(enabled) }
     func setUsageAnalytics(_ enabled: Bool) async { model?.setUsageAnalytics(enabled) }
     func setYolo(_ enabled: Bool) async { model?.yolo = enabled }
     func setYoloAsksAfterReading(_ enabled: Bool) async { model?.yoloAsksAfterUntrusted = enabled }
-    func setAutoApproveMedium(_ enabled: Bool) async { UserDefaults.standard.set(enabled, forKey: AppModel.autoApproveKey) }
+    func setAutoApproveMedium(_ enabled: Bool) async { model?.setAutoApproveMedium(enabled) }
     func setModel(_ name: String) async {
         guard let model else { return }
         var settings = model.aiSettings
@@ -27,18 +27,18 @@ final class AppControlsBridge: AppControls {
     }
     func setProvider(_ provider: AIProvider, baseURL: String?) async throws {
         guard let model else { return }
-        var settings = AISettings.load(provider)
+        var settings = AISettings.load(provider, defaults: model.defaults)
         if let baseURL { settings.baseURL = try provider.validatedBaseURL(baseURL).absoluteString }
         model.applyAISettings(settings)
     }
     func listModels() async throws -> [AIModel] {
-        guard let model, let key = KeychainStore.read(model.aiProvider.rawValue), !key.isEmpty else {
+        guard let model, !model.isDemo, let key = KeychainStore.read(model.aiProvider.rawValue), !key.isEmpty else {
             throw ProviderError.missingKey
         }
         return try await model.aiSettings.api(key: key).models()
     }
     func testConnection() async throws {
-        guard let model, let key = KeychainStore.read(model.aiProvider.rawValue), !key.isEmpty else {
+        guard let model, !model.isDemo, let key = KeychainStore.read(model.aiProvider.rawValue), !key.isEmpty else {
             throw ProviderError.missingKey
         }
         try await model.aiSettings.api(key: key).test(model: model.currentModel)

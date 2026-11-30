@@ -10,7 +10,7 @@ struct ChatView: View {
 
     private var ready: Bool { model.isConnected && model.hasAPIKey }
     private var canSend: Bool {
-        ready && !model.isBusy && (!input.trimmingCharacters(in: .whitespaces).isEmpty || attachment != nil)
+        ready && !model.isBusy && (!input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || attachment != nil)
     }
 
     /// Sent to the agent as typed, so they are in the user's language.
@@ -220,22 +220,34 @@ struct ChatView: View {
             }
             .disabled(!ready || model.isBusy)
 
-            Button(action: send) {
-                Image(systemName: "arrow.up")
-                    .font(.headline.weight(.heavy))
-                    .foregroundStyle(canSend ? .black : .gray)
-                    .frame(width: 42, height: 42)
-                    .background(canSend ? Theme.orange : Theme.card, in: .circle)
+            if model.isBusy {
+                Button { model.cancelChat() } label: {
+                    Image(systemName: "stop.fill")
+                        .font(.callout.weight(.bold))
+                        .foregroundStyle(.white)
+                        .frame(width: 42, height: 42)
+                        .background(Theme.danger, in: .circle)
+                }
+                .accessibilityLabel("Stop")
+            } else {
+                Button(action: send) {
+                    Image(systemName: "arrow.up")
+                        .font(.headline.weight(.heavy))
+                        .foregroundStyle(canSend ? .black : .gray)
+                        .frame(width: 42, height: 42)
+                        .background(canSend ? Theme.orange : Theme.card, in: .circle)
+                }
+                .disabled(!canSend)
+                .sensoryFeedback(.impact(weight: .light), trigger: model.chat.count)
             }
-            .disabled(!canSend)
-            .sensoryFeedback(.impact(weight: .light), trigger: model.chat.count)
         }
     }
 
     private func send() {
         guard canSend else { return }
         voice.stop()
-        let text = input.isEmpty && attachment != nil ? String(localized: "What is this?") : input
+        let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = trimmed.isEmpty && attachment != nil ? String(localized: "What is this?") : trimmed
         let images = attachment.map { [$0] } ?? []
         input = ""
         attachment = nil
@@ -311,18 +323,32 @@ private struct ToolCard: View {
         switch entry.tool {
         case "list_directory": "folder"
         case "read_file": "doc.text"
-        case "get_device_info": "cpu"
+        case "get_device_info", "set_device_name": "cpu"
         case "get_power_info": "battery.75"
         case "get_storage_info": "externaldrive"
         case "create_directory": "folder.badge.plus"
-        case "write_file": "square.and.pencil"
+        case "write_file", "forge_payload": "square.and.pencil"
         case "rename", "move": "arrow.left.arrow.right"
-        case "launch_app": "play.rectangle"
+        case "launch_app", "load_badusb_script": "play.rectangle"
+        case "stop_app": "stop.circle"
         case "delete": "trash"
+        case "transmit_subghz", "transmit_infrared": "dot.radiowaves.left.and.right"
+        case "emulate_nfc", "emulate_rfid", "emulate_ibutton": "wave.3.right"
+        case "alert_device": "bell.and.waves.left.and.right"
+        case "look_at_screen": "display"
+        case "press_buttons": "dpad"
+        case "search_faphub": "square.grid.2x2"
+        case "install_faphub_app", "download_resource": "arrow.down.circle"
+        case "github_search": "magnifyingglass"
+        case "refresh_device_knowledge": "arrow.clockwise"
+        case "check_firmware", "start_firmware_update", "cancel_firmware_update", "firmware_update_status": "arrow.triangle.2.circlepath"
+        case "restart_device": "power"
+        case "get_audit_log": "list.bullet.rectangle"
 #if !FLIPPERHERO_STORE
         case "badusb_execute": "keyboard"
         case "rpc_raw": "terminal"
         case "gpio": "cable.connector"
+        case "marauder": "wifi"
         case "set_engagement_mode": "shield.lefthalf.filled"
         case "generate_engagement_report": "list.clipboard"
 #endif

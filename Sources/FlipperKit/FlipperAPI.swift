@@ -134,9 +134,10 @@ extension FlipperRPCClient {
         } while offset < data.count
         let seconds = 60 + data.count / 2048
         let total = data.count
-        _ = try await call(contents, timeout: .seconds(seconds), progress: progress.map { report in
-            { sent, frames in report(min(sent * size, total), total) }
-        })
+        let reportProgress: (@Sendable (Int, Int) -> Void)? = progress.map { report in
+            { @Sendable sent, _ in report(min(sent * size, total), total) }
+        }
+        _ = try await call(contents, timeout: .seconds(seconds), progress: reportProgress)
     }
 
     /// Creates `path` and any missing parents. Existing folders are fine.

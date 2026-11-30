@@ -75,17 +75,22 @@ struct SplashView: View {
         if reduceMotion {
             withAnimation(.easeOut(duration: 0.3)) { logoIn = true; titleIn = true }
             try? await Task.sleep(for: .milliseconds(650))
+            guard !Task.isCancelled else { return }
         } else {
             withAnimation(.spring(response: 0.55, dampingFraction: 0.7)) { logoIn = true }
             wavesOut = true
             try? await Task.sleep(for: .milliseconds(320))
+            guard !Task.isCancelled else { return }
             withAnimation(.easeOut(duration: 0.5)) { titleIn = true }
             try? await Task.sleep(for: .milliseconds(150))
+            guard !Task.isCancelled else { return }
             withAnimation(.easeInOut(duration: 0.75)) { sweep = true }
             try? await Task.sleep(for: .milliseconds(900))
+            guard !Task.isCancelled else { return }
         }
         withAnimation(.easeIn(duration: 0.35)) { leaving = true }
         try? await Task.sleep(for: .milliseconds(360))
+        guard !Task.isCancelled else { return }
         onFinish()
     }
 }

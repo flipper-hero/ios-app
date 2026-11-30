@@ -23,7 +23,11 @@ public struct DeviceProfile: Codable, Sendable, Equatable {
     public var updated = Date()
 
     /// Folders worth knowing about, in the order they appear in the summary.
+#if FLIPPERHERO_STORE
+    static let scanned = ["/ext/subghz", "/ext/nfc", "/ext/lfrfid", "/ext/infrared", "/ext/ibutton"]
+#else
     static let scanned = ["/ext/subghz", "/ext/nfc", "/ext/lfrfid", "/ext/infrared", "/ext/ibutton", "/ext/badusb"]
+#endif
     static let maxApps = 60
     static let maxSamplesPerFolder = 12
 
@@ -65,7 +69,16 @@ public actor DeviceProfileStore {
     }
 
     private func url(for uid: String) -> URL {
-        directory.appending(path: "profile-\(uid.isEmpty ? "unknown" : uid).json")
+        let safeScalars = uid.unicodeScalars.filter { scalar in
+            switch scalar.value {
+            case 0x30...0x39, 0x41...0x5A, 0x61...0x7A, 0x2D, 0x5F:
+                return true
+            default:
+                return false
+            }
+        }
+        let safe = String(String.UnicodeScalarView(safeScalars))
+        return directory.appending(path: "profile-\(safe.isEmpty ? "unknown" : safe).json")
     }
 
     public func cached(uid: String) -> DeviceProfile? {
@@ -106,7 +119,8 @@ public actor DeviceProfileStore {
                 guard let entries = try? await flipper.list(path: path) else { continue }
                 for entry in entries where entry.name.lowercased().hasSuffix(".fap") {
                     guard profile.apps.count < DeviceProfile.maxApps else { break }
-                    profile.apps.append("\(category.name)/\(entry.name.replacingOccurrences(of: ".fap", with: ""))")
+                    let appName = entry.name.lowercased().hasSuffix(".fap") ? String(entry.name.dropLast(4)) : entry.name
+                    profile.apps.append("\(category.name)/\(appName)")
                 }
             }
         }

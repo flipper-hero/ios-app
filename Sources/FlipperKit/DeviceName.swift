@@ -6,7 +6,7 @@ public enum FlipperName {
     public static let path = "/ext/dolphin/name.settings"
     public static let maxLength = 8
 
-    public enum NameError: Error, Equatable, CustomStringConvertible {
+    public enum NameError: Error, Equatable, CustomStringConvertible, LocalizedError {
         case tooLong(Int)
         case empty
         case invalidCharacters
@@ -18,15 +18,25 @@ public enum FlipperName {
             case .invalidCharacters: L("Use only letters, digits, hyphen and underscore.")
             }
         }
+
+        public var errorDescription: String? { description }
     }
 
     public static func validate(_ name: String) throws -> String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw NameError.empty }
-        guard trimmed.count <= maxLength else { throw NameError.tooLong(trimmed.count) }
-        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
-        guard trimmed.unicodeScalars.allSatisfy(allowed.contains) else { throw NameError.invalidCharacters }
+        guard trimmed.utf8.count <= maxLength else { throw NameError.tooLong(trimmed.utf8.count) }
+        guard trimmed.unicodeScalars.allSatisfy(isValidASCIICharacter) else { throw NameError.invalidCharacters }
         return trimmed
+    }
+
+    private static func isValidASCIICharacter(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x30...0x39, 0x41...0x5A, 0x61...0x7A, 0x2D, 0x5F:
+            return true
+        default:
+            return false
+        }
     }
 
     public static func fileContents(for name: String) -> String {

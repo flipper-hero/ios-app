@@ -1,7 +1,7 @@
 import FlipperKit
 import Foundation
 
-public enum ToolError: Error, Equatable, CustomStringConvertible {
+public enum ToolError: Error, Equatable, CustomStringConvertible, LocalizedError {
     case unknownTool(String)
     case badArguments(String)
     public var description: String {
@@ -10,6 +10,7 @@ public enum ToolError: Error, Equatable, CustomStringConvertible {
         case .badArguments(let why): "Invalid arguments: \(why)"
         }
     }
+    public var errorDescription: String? { description }
 }
 
 /// A validated, typed request coming from the model.
@@ -205,13 +206,19 @@ public enum ToolInvocation: Sendable, Equatable {
     }
 
 #if !FLIPPERHERO_STORE
-    /// First protobuf message name inside a raw request's content, for the audit line.
+    /// First protobuf message name inside a raw request, for the audit line.
     private static func rawCommandName(_ request: String) -> String {
         guard let data = request.data(using: .utf8),
               let json = try? JSONDecoder().decode(JSONValue.self, from: data),
-              case .object(let props)? = json["content"],
-              let name = props.keys.sorted().first else { return "request" }
-        return name
+              case .object(let root) = json else { return "request" }
+        let props: [String: JSONValue]
+        if case .object(let wrapped)? = root["content"], root.count == 1 {
+            props = wrapped
+        } else {
+            props = root
+        }
+        let ignored: Set<String> = ["command_id", "commandId", "command_status", "commandStatus", "has_next", "hasNext", "content"]
+        return props.keys.sorted().first { !ignored.contains($0) } ?? "request"
     }
 #endif
 
@@ -472,6 +479,14 @@ public enum ToolCatalog {
 #endif
     }
 
+    static var forgePayloadPathExample: String {
+#if FLIPPERHERO_STORE
+        "Absolute target path, e.g. /ext/infrared/demo.ir"
+#else
+        "Absolute target path, e.g. /ext/badusb/demo.txt"
+#endif
+    }
+
     private static func object(_ props: [String: (String, String)], required: [String]) -> JSONValue {
         var properties: [String: JSONValue] = [:]
         for (key, (type, doc)) in props {
@@ -530,9 +545,9 @@ public enum ToolCatalog {
                  parameters: object([:], required: [])),
         ToolSpec(name: "forge_payload", description: "Generate a Flipper file (\(Self.forgePayloadTypes)) from a description and write it to the Flipper. The full generated content is shown to the user for approval before anything is written.",
                  parameters: object([
-                    "type": ("string", "One of: badusb, subghz, infrared, nfc, rfid, ibutton"),
+                    "type": ("string", "One of: \(Self.forgePayloadTypes)"),
                     "description": ("string", "What the file should do, in plain language"),
-                    "path": ("string", "Absolute target path, e.g. /ext/badusb/demo.txt"),
+                    "path": ("string", Self.forgePayloadPathExample),
                  ], required: ["type", "description", "path"])),
         ToolSpec(name: "search_faphub", description: "Search the official Flipper app catalog. Only returns apps built for the firmware the connected device is running.",
                  parameters: object(["query": ("string", "What to search for")], required: ["query"])),
@@ -619,8 +634,8 @@ public enum ToolCatalog {
                     "value": ("string", "For write: 1/high or 0/low"),
                  ], required: ["action", "pin"])),
         ToolSpec(name: "rpc_raw",
-                 description: "Send any command from the device's protobuf surface and get the JSON responses back. Request body is a PB_Main JSON with a content field, e.g. {\"content\":{\"systemPingRequest\":{}}}. Only available after the operator armed engagement mode with raw_rpc; ask them to arm it first. It bypasses the path and file protections of the normal tools.",
-                 parameters: object(["request": ("string", "PB_Main JSON with exactly one content entry, at most 16 KB")], required: ["request"])),
+                 description: "Send any command from the device's protobuf surface and get the JSON responses back. Request body is a PB_Main JSON object, e.g. {\"systemPingRequest\":{}} or {\"content\":{\"systemPingRequest\":{}}}. Only available after the operator armed engagement mode with raw_rpc; ask them to arm it first. It bypasses the path and file protections of the normal tools.",
+                 parameters: object(["request": ("string", "PB_Main JSON object with one command entry, at most 16 KB")], required: ["request"])),
         ToolSpec(name: "set_engagement_mode",
                  description: "Arm or end engagement mode. Arming always shows the operator a permission dialog; you cannot arm it yourself, only request it. Capabilities: auto_approvals (actions run without per-action prompts), raw_rpc (unlocks rpc_raw), auto_badusb (unlocks badusb_execute). The note is the operator's scope note and is shown on the banner.",
                  parameters: object([

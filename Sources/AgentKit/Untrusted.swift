@@ -14,15 +14,26 @@ public enum Untrusted {
     /// Removes control characters (except \n and \t), neutralizes fence-like markers and truncates.
     public static func clean(_ text: String, maxLength: Int = 8_000) -> String {
         var out = ""
-        out.reserveCapacity(min(text.count, maxLength))
+        out.reserveCapacity(min(text.utf8.count, maxLength))
+        var count = 0
+        var truncated = false
         for scalar in text.unicodeScalars {
-            if scalar == "\n" || scalar == "\t" { out.unicodeScalars.append(scalar) }
-            else if scalar.value < 0x20 || scalar.value == 0x7F { continue }
-            else { out.unicodeScalars.append(scalar) }
-            if out.count >= maxLength { break }
+            if count >= maxLength {
+                truncated = true
+                break
+            }
+            if scalar == "\n" || scalar == "\t" {
+                out.unicodeScalars.append(scalar)
+                count += 1
+            } else if scalar.value < 0x20 || scalar.value == 0x7F {
+                continue
+            } else {
+                out.unicodeScalars.append(scalar)
+                count += 1
+            }
         }
         out = out.replacingOccurrences(of: "<<<", with: "<\u{200B}<<").replacingOccurrences(of: ">>>", with: ">>\u{200B}>")
-        if text.count > maxLength { out += "\n[truncated]" }
+        if truncated { out += "\n[truncated]" }
         return out
     }
 

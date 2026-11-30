@@ -179,6 +179,7 @@ Bluetooth only works on a real iPhone. When testing against hardware, run the ap
 ## Conventions
 
 - Keep changes small and tested. `swift test` must stay green.
+- `ContextCompactor.swift` and `ContextCompactorTests.swift` are vendored verbatim from Flipping OBD2. Check/sync with its `scripts/sync-context.py --hero /path/to/flipper-agent-ios --nero /path/to/flipping-nero`. Compaction only changes model input; retain the transcript, atomic tool batches, current policy and latest user request. Never replay a mutation after interruption. Screenshot pruning belongs to the wire view, not the transcript.
 - Tests use `SimulatedFlipper` (FlipperKit), `FakeFlipper`, `ScriptedGate`, `ScriptedLLM` and
   `StubURLProtocol` (AgentKit); no network, no device.
 - Do not commit `Config/Local.xcconfig` or anything with a team id, key or personal bundle id.

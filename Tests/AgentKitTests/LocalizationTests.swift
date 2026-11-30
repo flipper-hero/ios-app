@@ -63,4 +63,27 @@ final class LocalizationTests: XCTestCase {
         }
         XCTAssertGreaterThan(checked, 300, "only \(checked) strings were checked")
     }
+
+    func testKitStringLiteralsExistInCatalogs() throws {
+        let pattern = try NSRegularExpression(pattern: #"(?<![A-Za-z0-9_])L\("((?:[^"\\]|\\[^\(])+)"\)"#)
+        for (sourceDir, catalogPath) in [
+            ("Sources/FlipperKit", "Sources/FlipperKit/Resources/Localizable.xcstrings"),
+            ("Sources/AgentKit", "Sources/AgentKit/Resources/Localizable.xcstrings"),
+        ] {
+            let catalogURL = root.appending(path: catalogPath)
+            let json = try JSONSerialization.jsonObject(with: Data(contentsOf: catalogURL)) as! [String: Any]
+            let catalogKeys = Set((json["strings"] as! [String: Any]).keys)
+            let walker = FileManager.default.enumerator(at: root.appending(path: sourceDir), includingPropertiesForKeys: nil)!
+            for case let file as URL in walker where file.pathExtension == "swift" {
+                let text = try String(contentsOf: file, encoding: .utf8)
+                let nsText = text as NSString
+                for match in pattern.matches(in: text, range: NSRange(location: 0, length: nsText.length)) {
+                    let rawKey = nsText.substring(with: match.range(at: 1))
+                    let unescaped = rawKey.replacingOccurrences(of: "\\\"", with: "\"")
+                    XCTAssertTrue(catalogKeys.contains(unescaped),
+                                  "\(catalogPath) is missing static literal '\(unescaped)' used in \(file.lastPathComponent)")
+                }
+            }
+        }
+    }
 }

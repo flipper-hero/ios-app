@@ -300,3 +300,9 @@ firmware and your local regulations; FlipperHero does not bypass either.
 Flipper Zero is a trademark of Flipper Devices Inc. This project is not affiliated with them.
 
 MIT licensed, see [LICENSE](LICENSE).
+
+## Automatic context compaction
+
+AgentSession automatically builds a bounded model context when its conservative input estimate exceeds 75% of a configurable 24,000-token budget. It includes tool schemas, reasoning and image allowances; this estimate is not the provider's tokenizer. Older exchanges become explicitly untrusted extracts, while current policy, the latest request and complete recent tool-call/result batches remain. Oversized tool outputs are visibly shortened; protected context that cannot fit fails explicitly. No extra summarization API request is made, and compaction never grants permissions or retries mutations.
+
+The full session transcript remains separate in memory, including original screenshots. Only the wire view prunes older automatic captures. Explicit internal origin metadata distinguishes those captures from operator messages and images; matching text alone cannot change their origin. Budget-limit errors are localized in all supported languages. This does not add durable chat storage. `ContextCompactor.swift` and its tests are identical to Flipping OBD2 and Flipping Nero. The OBD2 repository owns `scripts/sync-context.py --hero /path/to/flipper-agent-ios --nero /path/to/flipping-nero`, which checks the copies; add `--write` after reviewing canonical changes to synchronize them. No sibling checkout is needed to build this app.

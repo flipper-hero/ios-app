@@ -1,6 +1,9 @@
 import XCTest
 import FlipperKit
 @testable import AgentKit
+#if canImport(zlib)
+import zlib
+#endif
 
 /// Builds .tgz archives in memory so tests need no fixtures.
 enum TarBuilder {
@@ -36,7 +39,18 @@ enum TarBuilder {
     static func gzip(_ data: Data) -> Data {
         var out = Data([0x1F, 0x8B, 0x08, 0x00, 0, 0, 0, 0, 0x00, 0xFF])
         out.append(try! (data as NSData).compressed(using: .zlib) as Data) // raw deflate
-        out.append(Data(repeating: 0, count: 8)) // CRC and size; our reader does not need them
+#if canImport(zlib)
+        let crc = data.withUnsafeBytes { buf -> UInt32 in
+            guard let ptr = buf.bindMemory(to: Bytef.self).baseAddress else { return 0 }
+            return UInt32(zlib.crc32(0, ptr, uInt(data.count)))
+        }
+#else
+        let crc: UInt32 = 0
+#endif
+        var crcLE = crc.littleEndian
+        var sizeLE = UInt32(truncatingIfNeeded: data.count).littleEndian
+        out.append(Data(bytes: &crcLE, count: 4))
+        out.append(Data(bytes: &sizeLE, count: 4))
         return out
     }
 
@@ -81,6 +95,26 @@ final class FirmwareUpdateTests: XCTestCase {
         XCTAssertEqual(entries.map(\.path).sorted(),
                        ["f7-update-test-1/firmware.dfu", "f7-update-test-1/update.fuf", "f7-update-test-1/updater.bin"])
         XCTAssertEqual(entries.first { $0.path.hasSuffix("firmware.dfu") }?.data.count, 3000)
+    }
+
+    func testTarGzHandlesFExtraRejectsBadCRCAndNegativeSize() throws {
+        let valid = TarBuilder.package()
+        // Mutate last byte (ISIZE trailer) -> checksum mismatch must fail
+        var badTrailer = valid
+        badTrailer[badTrailer.count - 1] ^= 0xFF
+        XCTAssertThrowsError(try TarGz.extract(badTrailer))
+
+        // Build a valid gzip with FEXTRA (0x04) + 3 extra bytes
+        let payload = Data("hello".utf8)
+        let normalGz = TarBuilder.gzip(payload)
+        var extraGz = Data([0x1F, 0x8B, 0x08, 0x04, 0, 0, 0, 0, 0x00, 0xFF, 0x03, 0x00, 0xAA, 0xBB, 0xCC])
+        extraGz.append(normalGz.dropFirst(10))
+        XCTAssertEqual(try TarGz.gunzip(extraGz), payload)
+
+        // Tar header with negative octal size must fail cleanly instead of looping
+        var badHeader = [UInt8](TarBuilder.header(path: "bad.bin", size: 0, directory: false))
+        for (i, b) in "-0000000001".utf8.enumerated() { badHeader[124 + i] = b }
+        XCTAssertThrowsError(try TarGz.untar(Data(badHeader)))
     }
 
     func testRejectsNonGzip() {

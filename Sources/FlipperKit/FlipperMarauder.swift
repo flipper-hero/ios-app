@@ -63,7 +63,9 @@ extension FlipperRPCClient {
             try await exitApp()
             return output
         } catch {
-            try? await exitApp()
+            await Task.detached { [weak self] in
+                _ = try? await self?.exitApp()
+            }.value
             throw error
         }
     }
@@ -119,7 +121,11 @@ extension FlipperRPCClient {
             return Self.cleanMarauderOutput(data)
         } catch {
             reader.cancel()
-            if stop { try? await sendMarauder("stopscan") }
+            if stop {
+                await Task.detached { [weak self] in
+                    _ = try? await self?.sendMarauder("stopscan")
+                }.value
+            }
             throw error
         }
     }

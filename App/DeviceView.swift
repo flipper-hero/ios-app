@@ -17,7 +17,12 @@ struct DeviceView: View {
             .themedList()
             .brandedNavigation("Flipper")
             .confirmationDialog("Restart the Flipper?", isPresented: $confirmRestart, titleVisibility: .visible) {
-                Button("Restart") { Task { try? await model.restartFlipper() } }
+                Button("Restart") {
+                    Task {
+                        do { try await model.restartFlipper() }
+                        catch { model.statusError = "\(error)" }
+                    }
+                }
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("Whatever runs on the Flipper stops. The app reconnects on its own.")
@@ -25,7 +30,8 @@ struct DeviceView: View {
             .confirmationDialog(model.firmware?.updateAvailable == false ? String(localized: "Reinstall firmware?") : String(localized: "Install firmware update?"),
                                 isPresented: $confirmUpdate, titleVisibility: .visible) {
                 Button(model.firmware?.updateAvailable == false ? String(localized: "Download and reinstall") : String(localized: "Download and install")) {
-                    _ = try? model.startFirmwareUpdate()
+                    do { _ = try model.startFirmwareUpdate() }
+                    catch { model.statusError = "\(error)" }
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
@@ -38,11 +44,15 @@ struct DeviceView: View {
             } message: {
                 Text("At most \(FlipperName.maxLength) characters: letters, digits, hyphen, underscore. It takes effect after the Flipper restarts.")
             }
-            // The Flipper keeps at most 8 characters; trim as you type instead of failing on save.
+            // The Flipper keeps at most 8 ASCII characters; trim as you type instead of failing on save.
             .onChange(of: renaming) { _, value in
-                let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-_"))
-                let cleaned = String(String.UnicodeScalarView(value.unicodeScalars.filter(allowed.contains))
-                    .prefix(FlipperName.maxLength))
+                let asciiOnly = value.unicodeScalars.filter { scalar in
+                    switch scalar.value {
+                    case 0x30...0x39, 0x41...0x5A, 0x61...0x7A, 0x2D, 0x5F: true
+                    default: false
+                    }
+                }
+                let cleaned = String(String.UnicodeScalarView(asciiOnly).prefix(FlipperName.maxLength))
                 if cleaned != value { renaming = cleaned }
             }
             .task { if !model.isConnected { model.startScan() } }

@@ -27,16 +27,18 @@ final class PolicyBox: @unchecked Sendable {
     private let lock = NSLock()
     private var enabled = false
     private var asksAfterUntrusted = true
+    private var autoApproveMedium = false
     private var engagement = EngagementState.inactive
-    func set(enabled: Bool, asksAfterUntrusted: Bool, engagement: EngagementState) {
+    func set(enabled: Bool, asksAfterUntrusted: Bool, autoApproveMedium: Bool, engagement: EngagementState) {
         lock.withLock {
             self.enabled = enabled
             self.asksAfterUntrusted = asksAfterUntrusted
+            self.autoApproveMedium = autoApproveMedium
             self.engagement = engagement
         }
     }
-    var snapshot: (enabled: Bool, asksAfterUntrusted: Bool, engagement: EngagementState) {
-        lock.withLock { (enabled, asksAfterUntrusted, engagement) }
+    var snapshot: (enabled: Bool, asksAfterUntrusted: Bool, autoApproveMedium: Bool, engagement: EngagementState) {
+        lock.withLock { (enabled, asksAfterUntrusted, autoApproveMedium, engagement) }
     }
 }
 
@@ -65,21 +67,15 @@ final class AppModel {
     nonisolated static let autoApproveKey = "autoApproveMedium"
     nonisolated static let autoConnectKey = "autoConnect"
     nonisolated static let usageAnalyticsKey = "usageAnalytics"
-    private(set) var usageAnalyticsEnabled = UserDefaults.standard.bool(forKey: AppModel.usageAnalyticsKey)
-    private let usageAnalytics = RybbitUsageAnalytics(
-        siteID: "60", version: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0",
-        edition: {
-            #if FLIPPERHERO_STORE
-            return "store"
-            #else
-            return "full"
-            #endif
-        }(), enabled: UserDefaults.standard.bool(forKey: AppModel.usageAnalyticsKey))
+    let defaults: UserDefaults
+    private(set) var isDemo: Bool
+    private(set) var usageAnalyticsEnabled: Bool
+    private let usageAnalytics: RybbitUsageAnalytics
     private var analyticsLaunched = false
 
     func setUsageAnalytics(_ enabled: Bool) {
         usageAnalyticsEnabled = enabled
-        UserDefaults.standard.set(enabled, forKey: Self.usageAnalyticsKey)
+        defaults.set(enabled, forKey: Self.usageAnalyticsKey)
         Task {
             await usageAnalytics.setEnabled(enabled)
             if enabled {
@@ -132,8 +128,54 @@ final class AppModel {
     let speaker = Speaker()
     private let liveActivities = LiveActivityController()
 
-    private init() {
-        liveActivities.endStale()
+    private nonisolated static var demoModeAtLaunch: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.environment["FH_DEMO"] == "1"
+        #else
+        false
+        #endif
+    }
+
+    private nonisolated static func makeDefaults(demo: Bool) -> UserDefaults {
+        guard demo else { return .standard }
+        let suite = "dev.2342.FlipperAgent.demo"
+        let defaults = UserDefaults(suiteName: suite) ?? .standard
+        defaults.removePersistentDomain(forName: suite)
+        return defaults
+    }
+
+    init(demo: Bool = AppModel.demoModeAtLaunch) {
+        let store = Self.makeDefaults(demo: demo)
+        self.isDemo = demo
+        self.defaults = store
+        let analyticsEnabled = store.bool(forKey: Self.usageAnalyticsKey)
+        self.usageAnalyticsEnabled = analyticsEnabled
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0"
+        #if FLIPPERHERO_STORE
+        let edition = "store"
+        #else
+        let edition = "full"
+        #endif
+        self.usageAnalytics = RybbitUsageAnalytics(siteID: "60", version: version, edition: edition, enabled: analyticsEnabled)
+        self.speakReplies = store.bool(forKey: Self.speakRepliesKey)
+        self.autoApproveMedium = store.bool(forKey: Self.autoApproveKey)
+        self.autoConnect = store.object(forKey: Self.autoConnectKey) as? Bool ?? true
+        self.aiProvider = AIProvider(rawValue: store.string(forKey: AISettings.providerKey) ?? "") ?? .openrouter
+        let auditURL: URL
+        let profileDir: URL
+        if demo {
+            auditURL = FileManager.default.temporaryDirectory.appending(path: "fh-demo-audit.jsonl")
+            try? FileManager.default.removeItem(at: auditURL)
+            profileDir = FileManager.default.temporaryDirectory.appending(path: "fh-demo-profiles")
+            try? FileManager.default.removeItem(at: profileDir)
+        } else {
+            auditURL = URL.applicationSupportDirectory.appending(path: "audit.jsonl")
+            profileDir = URL.applicationSupportDirectory.appending(path: "profiles")
+        }
+        self.audit = FileAuditLog(url: auditURL)
+        self.profileStore = DeviceProfileStore(directory: profileDir)
+        syncPolicy()
+        if !demo { liveActivities.endStale() }
         firmwareUpdate.onChange = { [weak self] state, text in
             guard let self else { return }
             liveActivities.firmwareUpdateChanged(state, text: text, device: deviceDisplayName)
@@ -154,24 +196,37 @@ final class AppModel {
         default: lastDeviceName ?? String(localized: "Your Flipper")
         }
     }
-    private(set) var speakReplies = UserDefaults.standard.bool(forKey: AppModel.speakRepliesKey)
+    private(set) var speakReplies: Bool
+    private(set) var autoApproveMedium: Bool
+    private(set) var autoConnect: Bool
 
     func setSpeakReplies(_ enabled: Bool) {
         speakReplies = enabled
-        UserDefaults.standard.set(enabled, forKey: Self.speakRepliesKey)
+        defaults.set(enabled, forKey: Self.speakRepliesKey)
         if !enabled { speaker.stop() }
     }
 
-    var aiProvider = AIProvider(rawValue: UserDefaults.standard.string(forKey: AISettings.providerKey) ?? "") ?? .openrouter
+    func setAutoApproveMedium(_ enabled: Bool) {
+        autoApproveMedium = enabled
+        defaults.set(enabled, forKey: Self.autoApproveKey)
+        syncPolicy()
+    }
+
+    func setAutoConnect(_ enabled: Bool) {
+        autoConnect = enabled
+        defaults.set(enabled, forKey: Self.autoConnectKey)
+    }
+
+    var aiProvider: AIProvider
     private var aiSettingsRevision = 0
     var aiSettings: AISettings {
         _ = aiSettingsRevision
-        return AISettings.load(aiProvider)
+        return AISettings.load(aiProvider, defaults: defaults)
     }
     var currentModel: String { aiSettings.model }
     func selectProvider(_ provider: AIProvider) {
         aiProvider = provider
-        UserDefaults.standard.set(provider.rawValue, forKey: AISettings.providerKey)
+        defaults.set(provider.rawValue, forKey: AISettings.providerKey)
         aiSettingsRevision += 1
         session = nil
         retiredSession = nil
@@ -179,7 +234,7 @@ final class AppModel {
         if !isBusy { newChat() }
     }
     func applyAISettings(_ settings: AISettings) {
-        settings.persist()
+        settings.persist(defaults: defaults)
         aiProvider = settings.provider
         aiSettingsRevision += 1
         session = nil
@@ -190,9 +245,9 @@ final class AppModel {
     var settingsSnapshot: AppSettingsSnapshot {
         AppSettingsSnapshot(
             yolo: yolo, yoloAsksAfterReading: yoloAsksAfterUntrusted,
-            autoApproveMedium: UserDefaults.standard.bool(forKey: Self.autoApproveKey),
+            autoApproveMedium: autoApproveMedium,
             readAloud: speakReplies,
-            autoConnect: UserDefaults.standard.object(forKey: Self.autoConnectKey) as? Bool ?? true,
+            autoConnect: autoConnect,
             model: currentModel, apiKeyStored: hasAPIKey && !isDemo,
             provider: aiProvider.rawValue, apiBaseURL: aiSettings.baseURL,
             engagementActive: engagement.active,
@@ -207,7 +262,8 @@ final class AppModel {
     var engagement = EngagementState.inactive { didSet { syncPolicy() } }
     private let policyBox = PolicyBox()
     private func syncPolicy() {
-        policyBox.set(enabled: yolo, asksAfterUntrusted: yoloAsksAfterUntrusted, engagement: engagement)
+        policyBox.set(enabled: yolo, asksAfterUntrusted: yoloAsksAfterUntrusted,
+                     autoApproveMedium: autoApproveMedium, engagement: engagement)
     }
 
     /// Applies arming from either the arm dialog (audited) or an approved agent request
@@ -224,10 +280,12 @@ final class AppModel {
                 tool: invocation.toolName, summary: invocation.summary, risk: risk.level,
                 decision: .approved, succeeded: true, detail: "from Settings")) }
         }
-        if state.active {
-            liveActivities.engagementStarted(device: deviceDisplayName, note: state.profile.note)
-        } else {
-            liveActivities.engagementStopped()
+        if !isDemo || ProcessInfo.processInfo.environment["FH_DEMO_ACTIVITY"] == "1" {
+            if state.active {
+                liveActivities.engagementStarted(device: deviceDisplayName, note: state.profile.note)
+            } else {
+                liveActivities.engagementStopped()
+            }
         }
         Task { await session?.updateEngagement(state) }
 #endif
@@ -245,30 +303,33 @@ final class AppModel {
     private static let maxAutoAttempts = 3
 
     private var lastDeviceID: UUID? {
-        UserDefaults.standard.string(forKey: Self.lastDeviceKey).flatMap(UUID.init(uuidString:))
+        defaults.string(forKey: Self.lastDeviceKey).flatMap(UUID.init(uuidString:))
     }
-    var lastDeviceName: String? { UserDefaults.standard.string(forKey: Self.lastDeviceNameKey) }
+    var lastDeviceName: String? { defaults.string(forKey: Self.lastDeviceNameKey) }
     var autoConnectActive: Bool {
-        autoConnectAllowed && lastDeviceID != nil
-            && (UserDefaults.standard.object(forKey: Self.autoConnectKey) as? Bool ?? true)
+        autoConnectAllowed && lastDeviceID != nil && autoConnect
     }
 
     private(set) var client: FlipperRPCClient?
     private var ble: FlipperBLE?
+    private var isConnecting = false
     private var session: AgentSession?
     private var sessionAISettings: AISettings?
-    private var tasks: [Task<Void, Never>] = []
-    private let audit = FileAuditLog(url: URL.applicationSupportDirectory.appending(path: "audit.jsonl"))
-    private let profileStore = DeviceProfileStore(
-        directory: URL.applicationSupportDirectory.appending(path: "profiles"))
+    private var devicesTask: Task<Void, Never>?
+    private var statusTask: Task<Void, Never>?
+    private var closedTask: Task<Void, Never>?
+    private var profileTask: Task<Void, Never>?
+    private var sendTask: Task<Void, Never>?
+    private let audit: FileAuditLog
+    private let profileStore: DeviceProfileStore
     private(set) var profile: DeviceProfile?
 
     var isConnected: Bool { if case .connected = connection { true } else { false } }
 
     /// Devices we have connected to before. Used to show the pairing hint only when it is useful.
     private var knownDevices: Set<String> {
-        get { Set(UserDefaults.standard.stringArray(forKey: Self.knownDevicesKey) ?? []) }
-        set { UserDefaults.standard.set(Array(newValue), forKey: Self.knownDevicesKey) }
+        get { Set(defaults.stringArray(forKey: Self.knownDevicesKey) ?? []) }
+        set { defaults.set(Array(newValue), forKey: Self.knownDevicesKey) }
     }
 
     func isKnown(_ device: DiscoveredFlipper) -> Bool { knownDevices.contains(device.id.uuidString) }
@@ -320,15 +381,17 @@ final class AppModel {
         let ble = self.ble ?? FlipperBLE()
         if self.ble == nil {
             self.ble = ble
-            tasks.append(Task { [weak self] in
+            devicesTask?.cancel()
+            devicesTask = Task { [weak self] in
                 for await list in ble.devices {
                     self?.devices = list
                     self?.autoConnectIfFound(in: list)
                 }
-            })
-            tasks.append(Task { [weak self] in
+            }
+            statusTask?.cancel()
+            statusTask = Task { [weak self] in
                 for await status in ble.status { self?.bluetooth = status }
-            })
+            }
         }
         if !isConnected { connection = .scanning }
         ble.startScan()
@@ -340,7 +403,9 @@ final class AppModel {
     }
 
     func connect(_ device: DiscoveredFlipper, manual: Bool = true) async {
-        guard let ble else { return }
+        guard let ble, !isConnecting else { return }
+        isConnecting = true
+        defer { isConnecting = false }
         if manual {
             autoConnectAllowed = true
             autoAttempts = 0
@@ -353,13 +418,14 @@ final class AppModel {
             await client.start()
             try await client.ping()
             self.client = client
-            tasks.append(Task { [weak self] in
+            closedTask?.cancel()
+            closedTask = Task { [weak self] in
                 for await _ in client.closed { self?.connectionLost() }
-            })
+            }
             connection = .connected(device.name)
             autoAttempts = 0
-            UserDefaults.standard.set(device.id.uuidString, forKey: Self.lastDeviceKey)
-            UserDefaults.standard.set(device.name, forKey: Self.lastDeviceNameKey)
+            defaults.set(device.id.uuidString, forKey: Self.lastDeviceKey)
+            defaults.set(device.name, forKey: Self.lastDeviceNameKey)
             knownDevices.insert(device.id.uuidString)
             connectingDeviceIsNew = false
             if rebootPending { nameChangePending = false }
@@ -374,7 +440,11 @@ final class AppModel {
 
     func disconnect() async {
         autoConnectAllowed = false
-        denyPendingApproval()
+        cancelChat()
+        closedTask?.cancel()
+        closedTask = nil
+        profileTask?.cancel()
+        profileTask = nil
         liveActivities.emulationStopped()
         applyEngagement(.inactive, audit: false)
         await client?.stop()
@@ -382,12 +452,23 @@ final class AppModel {
         client = nil
         retiredSession = session ?? retiredSession
         session = nil
+        deviceInfo = [:]
+        power = [:]
+        storage = nil
+        firmware = nil
+        profile = nil
+        statusError = nil
+        renameError = nil
         connection = .idle
     }
 
     private func connectionLost() {
         guard isConnected else { return }
-        denyPendingApproval()
+        cancelChat()
+        closedTask?.cancel()
+        closedTask = nil
+        profileTask?.cancel()
+        profileTask = nil
         liveActivities.emulationStopped()
         applyEngagement(.inactive, audit: false)
         client = nil
@@ -463,13 +544,16 @@ final class AppModel {
     private func loadProfile() async {
         guard let client else { return }
         let uid = deviceInfo["hardware_uid"] ?? ""
-        UserDefaults.standard.set(uid, forKey: Self.lastHardwareUIDKey)
+        defaults.set(uid, forKey: Self.lastHardwareUIDKey)
         if profile == nil, let cached = await profileStore.cached(uid: uid) { profile = cached }
-        Task { [weak self, profileStore] in
+        profileTask?.cancel()
+        profileTask = Task { [weak self, profileStore, client] in
             let fresh = await profileStore.build(from: client)
+            guard !Task.isCancelled else { return }
             await MainActor.run {
-                self?.profile = fresh
-                Task { await self?.session?.updateProfile(fresh) }
+                guard let self, self.client === client else { return }
+                self.profile = fresh
+                Task { await self.session?.updateProfile(fresh) }
             }
             // Lets Siri offer the saved cards and signals by name.
             FlipperHeroShortcuts.updateAppShortcutParameters()
@@ -494,15 +578,20 @@ final class AppModel {
 
     // MARK: Agent
 
-    private(set) var isDemo = false
-
     var hasAPIKey: Bool {
         _ = aiSettingsRevision
         return isDemo || !(KeychainStore.read(aiProvider.rawValue) ?? "").isEmpty
     }
 
-    func newChat() {
+    func cancelChat() {
+        sendTask?.cancel()
+        sendTask = nil
         denyPendingApproval()
+        isBusy = false
+    }
+
+    func newChat() {
+        cancelChat()
         session = nil
         retiredSession = nil
         chat = []
@@ -512,12 +601,14 @@ final class AppModel {
         if let session, sessionAISettings == aiSettings { return session }
         let changedProvider = sessionAISettings?.provider != nil && sessionAISettings?.provider != aiProvider
         if changedProvider { retiredSession = nil }
+        guard !isDemo else { throw ProviderError.missingKey }
         guard let client else { throw FlipperError.notConnected }
         guard let key = KeychainStore.read(aiProvider.rawValue), !key.isEmpty else { throw ProviderError.missingKey }
         let model = currentModel
         let gate = UIApprovalGate { [weak self] request, continuation in
             Task { @MainActor in
                 guard let self else { continuation.resume(returning: false); return }
+                self.pendingApproval?.continuation?.resume(returning: false)
                 self.pendingApproval = PendingApproval(request: request, continuation: continuation)
             }
         }
@@ -548,7 +639,7 @@ final class AppModel {
             settings: { [policyBox] in
                 let flags = policyBox.snapshot
                 return ApprovalSettings(
-                    autoApproveMedium: UserDefaults.standard.bool(forKey: AppModel.autoApproveKey),
+                    autoApproveMedium: flags.autoApproveMedium,
                     yolo: flags.enabled, yoloAsksAfterUntrusted: flags.asksAfterUntrusted,
                     engagement: flags.engagement
                 )
@@ -562,19 +653,26 @@ final class AppModel {
         guard !trimmed.isEmpty || !images.isEmpty, !isBusy else { return }
         chat.append(ChatEntry(kind: .user, text: trimmed.isEmpty ? String(localized: "(photo)") : trimmed, image: images.first))
         isBusy = true
-        defer { isBusy = false }
-        do {
-            let session = try await ensureSession()
-            let answer = try await session.send(trimmed, images: images) { [weak self] event in
-                Task { @MainActor in self?.apply(event) }
+        let activeTask = Task {
+            do {
+                let session = try await ensureSession()
+                let answer = try await session.send(trimmed, images: images) { [weak self] event in
+                    Task { @MainActor in self?.apply(event) }
+                }
+                chat.append(ChatEntry(kind: .assistant, text: answer))
+                await trackUsageEvent(.agent_completed)
+                if speakReplies { speaker.speak(answer) }
+            } catch is CancellationError {
+                // User cancelled or disconnected intentionally.
+            } catch {
+                chat.append(ChatEntry(kind: .error, text: "\(error)"))
+                await trackUsageEvent(.agent_failed)
             }
-            chat.append(ChatEntry(kind: .assistant, text: answer))
-            await trackUsageEvent(.agent_completed)
-            if speakReplies { speaker.speak(answer) }
-        } catch {
-            chat.append(ChatEntry(kind: .error, text: "\(error)"))
-            await trackUsageEvent(.agent_failed)
         }
+        sendTask = activeTask
+        await activeTask.value
+        if sendTask == activeTask { sendTask = nil }
+        isBusy = false
     }
 
     private func apply(_ event: AgentEvent) {
@@ -681,7 +779,7 @@ final class AppModel {
             return paths
         }
         var known = profile
-        if known == nil, let uid = UserDefaults.standard.string(forKey: Self.lastHardwareUIDKey) {
+        if known == nil, let uid = defaults.string(forKey: Self.lastHardwareUIDKey) {
             known = await profileStore.cached(uid: uid)
         }
         return (known?.folders ?? []).filter { folders.contains($0.path) }.flatMap { folder in

@@ -70,6 +70,7 @@ public struct FirmwareUpdateChecker: Sendable {
         var request = URLRequest(url: url)
         request.timeoutInterval = 30
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+        request.setValue("FlipperHero", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         guard (200..<300).contains((response as? HTTPURLResponse)?.statusCode ?? 0) else { return nil }
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
@@ -85,15 +86,48 @@ public struct FirmwareUpdateChecker: Sendable {
     }
 
     /// Dev builds carry no release tag, so a comparison would be misleading. Returns nil for those.
-    static func compare(_ installed: String, _ latest: String?) -> Bool? {
+    public static func compare(_ installed: String, _ latest: String?) -> Bool? {
         guard let latest, !latest.isEmpty else { return nil }
-        let normalizedInstalled = installed.trimmingCharacters(in: .whitespaces).lowercased()
+        let normalizedInstalled = installed.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !normalizedInstalled.isEmpty, normalizedInstalled != "unknown" else { return nil }
-        for marker in ["dev", "dirty", "local", "rc"] where normalizedInstalled.contains(marker) { return nil }
-        let normalizedLatest = latest.trimmingCharacters(in: .whitespaces).lowercased()
-        func digits(_ s: String) -> String { s.drop { !$0.isNumber }.description }
+        if isDevBuild(normalizedInstalled) { return nil }
+
+        let normalizedLatest = latest.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if normalizedInstalled == normalizedLatest { return false }
-        if digits(normalizedInstalled) == digits(normalizedLatest), !digits(normalizedLatest).isEmpty { return false }
-        return true
+
+        let left = numericVersionComponents(normalizedInstalled)
+        let right = numericVersionComponents(normalizedLatest)
+        guard !left.isEmpty, !right.isEmpty else {
+            return normalizedInstalled != normalizedLatest
+        }
+        let length = max(left.count, right.count)
+        for index in 0 ..< length {
+            let l = index < left.count ? left[index] : 0
+            let r = index < right.count ? right[index] : 0
+            if l < r { return true }
+            if l > r { return false }
+        }
+        return false
+    }
+
+    private static func isDevBuild(_ normalized: String) -> Bool {
+        let tokens = normalized.split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        return tokens.contains { token in
+            token == "dev" || token == "dirty" || token == "local" || token == "rc"
+                || (token.hasPrefix("rc") && token.count > 2 && token.dropFirst(2).allSatisfy(\.isNumber))
+        }
+    }
+
+    private static func numericVersionComponents(_ normalized: String) -> [Int] {
+        guard let firstDigit = normalized.firstIndex(where: \.isNumber) else { return [] }
+        let tail = normalized[firstDigit...]
+        let tokens = tail.split { $0 == "." || $0 == "-" || $0 == "_" }
+        var components: [Int] = []
+        for token in tokens {
+            let digits = token.prefix(while: \.isNumber)
+            guard !digits.isEmpty, let value = Int(digits) else { break }
+            components.append(value)
+        }
+        return components
     }
 }

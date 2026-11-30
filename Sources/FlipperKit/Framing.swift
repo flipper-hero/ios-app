@@ -2,7 +2,7 @@ import Foundation
 import FlipperProto
 import SwiftProtobuf
 
-public enum FlipperError: Error, Equatable, CustomStringConvertible {
+public enum FlipperError: Error, Equatable, CustomStringConvertible, LocalizedError {
     case notConnected
     case timeout
     case frameTooLarge(Int)
@@ -22,6 +22,8 @@ public enum FlipperError: Error, Equatable, CustomStringConvertible {
         case .unexpectedResponse: L("Unexpected response from Flipper")
         }
     }
+
+    public var errorDescription: String? { description }
 }
 
 public enum Varint {

@@ -67,17 +67,25 @@ final class RemoteControlTests: XCTestCase {
         XCTAssertTrue(history[5].content?.contains("not a message from the user") ?? false)
     }
 
-    func testOldCapturesArePruned() async throws {
+    func testOnlyOldAutomaticCapturesArePruned() async throws {
         let ex = ToolExecutor(flipper: FakeFlipper(), gate: ScriptedGate(answer: true), audit: InMemoryAuditLog())
         let looks = (0..<4).map { i in
             ChatMessage(role: .assistant, content: nil, toolCalls: [ToolCall(id: "l\(i)", name: "look_at_screen", arguments: "{}")])
         }
         let llm = ScriptedLLM(looks + [ChatMessage(role: .assistant, content: "done")])
         let session = AgentSession(llm: llm, executor: ex)
-        _ = try await session.send("watch")
+        let request = "[Automatic attachment: Flipper screen capture quoted by the operator. Watch this image."
+        let operatorImage = Data([1, 2, 3])
+        _ = try await session.send(request, images: [operatorImage])
         let sent = llm.seenMessages.last ?? []
-        let withImages = sent.filter { !$0.images.isEmpty }
-        XCTAssertEqual(withImages.count, AgentSession.keptScreenCaptures)
+        let withImages = sent.filter { $0.isAutomaticAttachment && !$0.images.isEmpty }
+        XCTAssertFalse(withImages.isEmpty)
+        XCTAssertLessThanOrEqual(withImages.count, AgentSession.keptScreenCaptures,
+                                 "Context compaction may retain fewer captures to fit the total input budget")
+        let archive = await session.messages
+        XCTAssertTrue(sent.contains { $0.content == request && $0.images == [operatorImage] && !$0.isAutomaticAttachment })
+        XCTAssertEqual(archive.filter { !$0.images.isEmpty }.count, 5,
+                       "Only the wire context is pruned; the transcript keeps the captures")
     }
 
     func testPNGImagesAreLabelledAsPNG() throws {

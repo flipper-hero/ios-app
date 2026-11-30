@@ -25,7 +25,7 @@ public struct FirmwareUpdatePackage: Sendable, Equatable {
     public var totalBytes: Int { files.reduce(0) { $0 + $1.data.count } }
     public var manifestPath: String { "/ext/update/\(folder)/update.fuf" }
 
-    public enum PackageError: Error, Equatable, CustomStringConvertible {
+    public enum PackageError: Error, Equatable, CustomStringConvertible, LocalizedError {
         case layout(String)
         case missingManifest
         case wrongTarget(package: String, device: String)
@@ -37,6 +37,8 @@ public struct FirmwareUpdatePackage: Sendable, Equatable {
             case .wrongTarget(let p, let d): L("The package is for hardware target \(p), this Flipper is target \(d)")
             }
         }
+
+        public var errorDescription: String? { description }
     }
 
     /// Accepts exactly one top-level folder with plain file names in it.
@@ -84,7 +86,7 @@ public enum FirmwareUpdatePhase: Sendable, Equatable {
     case restarting
 }
 
-public enum FirmwareUpdateError: Error, Equatable, CustomStringConvertible {
+public enum FirmwareUpdateError: Error, Equatable, CustomStringConvertible, LocalizedError {
     case noPackage(String)
     case batteryTooLow(Int)
     case notEnoughSpace(needed: Int, free: Int)
@@ -95,10 +97,12 @@ public enum FirmwareUpdateError: Error, Equatable, CustomStringConvertible {
         case .noPackage(let release): L("No update package found for \(release)")
         case .batteryTooLow(let level): L("Battery is at \(level)%. Charge to at least \(FirmwareUpdater.minimumBattery)% or plug it in first.")
         case .notEnoughSpace(let needed, let free):
-            "Not enough space on the SD card: need \(ByteCountFormatter.string(fromByteCount: Int64(needed), countStyle: .file)), free \(ByteCountFormatter.string(fromByteCount: Int64(free), countStyle: .file))"
+            L("Not enough space on the SD card: need \(ByteCountFormatter.string(fromByteCount: Int64(needed), countStyle: .file)), free \(ByteCountFormatter.string(fromByteCount: Int64(free), countStyle: .file))")
         case .rejected(let why): L("The Flipper rejected the update: \(why)")
         }
     }
+
+    public var errorDescription: String? { description }
 }
 
 /// Downloads a release's update package, checks it, uploads it and starts the on-device updater.
@@ -113,7 +117,10 @@ public struct FirmwareUpdater: Sendable {
         let api = URL(string: "https://api.github.com/repos/\(distribution.repo)/releases/latest")!
         var request = URLRequest(url: api)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        let (data, _) = try await session.data(for: request)
+        request.setValue("FlipperHero", forHTTPHeaderField: "User-Agent")
+        let (data, response) = try await session.data(for: request)
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        guard (200..<300).contains(status) else { throw CatalogError.http(status) }
         guard let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let tag = root["tag_name"] as? String,
               let assets = root["assets"] as? [[String: Any]] else { throw FirmwareUpdateError.noPackage(distribution.name) }
@@ -122,15 +129,18 @@ public struct FirmwareUpdater: Sendable {
             return name.contains("update") && name.hasSuffix(".tgz") && name.contains("f7")
         }
         guard let link = asset?["browser_download_url"] as? String, let url = URL(string: link),
-              url.scheme == "https", url.host()?.hasSuffix("github.com") == true else {
+              GitHubHostGuard.isAllowedFirmwareURL(url) else {
             throw FirmwareUpdateError.noPackage(tag)
         }
         return (tag, url)
     }
 
     public func download(_ url: URL, progress: @escaping @Sendable (Double) -> Void) async throws -> Data {
-        let delegate = DownloadProgress(report: progress)
-        let (file, response) = try await session.download(for: URLRequest(url: url), delegate: delegate)
+        guard GitHubHostGuard.isAllowedFirmwareURL(url) else { throw CatalogError.malformed }
+        var request = URLRequest(url: url)
+        request.setValue("FlipperHero", forHTTPHeaderField: "User-Agent")
+        let delegate = DownloadProgress(allowSubdomainsOfGitHubUserContent: true, report: progress)
+        let (file, response) = try await session.download(for: request, delegate: delegate)
         defer { try? FileManager.default.removeItem(at: file) }
         guard (200..<300).contains((response as? HTTPURLResponse)?.statusCode ?? 0) else {
             throw CatalogError.http((response as? HTTPURLResponse)?.statusCode ?? 0)
@@ -186,8 +196,20 @@ public struct FirmwareUpdater: Sendable {
 }
 
 private final class DownloadProgress: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    let allowSubdomainsOfGitHubUserContent: Bool
     let report: @Sendable (Double) -> Void
-    init(report: @escaping @Sendable (Double) -> Void) { self.report = report }
+
+    init(allowSubdomainsOfGitHubUserContent: Bool = true, report: @escaping @Sendable (Double) -> Void) {
+        self.allowSubdomainsOfGitHubUserContent = allowSubdomainsOfGitHubUserContent
+        self.report = report
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    willPerformHTTPRedirection response: HTTPURLResponse,
+                    newRequest request: URLRequest,
+                    completionHandler: @escaping (URLRequest?) -> Void) {
+        completionHandler(GitHubHostGuard.validatedRedirect(request, allowSubdomainsOfGitHubUserContent: allowSubdomainsOfGitHubUserContent))
+    }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
                     totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {

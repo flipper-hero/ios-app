@@ -33,7 +33,8 @@ public enum AgentPrompts {
         #else
         let engagementSection: String
         if engagement.active {
-            let note = engagement.profile.note.isEmpty ? "" : " Scope note from the operator: \"\(engagement.profile.note)\"."
+            let trimmedNote = engagement.profile.note.trimmingCharacters(in: .whitespacesAndNewlines)
+            let note = trimmedNote.isEmpty ? "" : "\nScope note from the operator:\n" + Untrusted.wrap(trimmedNote, source: "engagement note", nonce: nonce)
             let badKB = engagement.profile.autoBadKB
                 ? "You can start Bad KB scripts yourself with badusb_execute."
                 : "Bad KB scripts are loaded but not started; the operator presses Run on the device."
@@ -92,7 +93,6 @@ public actor AgentSession {
     public static let maxSteps = 8
     /// Older automatic screen captures are dropped from what is sent, so long sessions stay cheap.
     public static let keptScreenCaptures = 2
-    static let captureMarker = "[Automatic attachment: Flipper screen capture"
 
 
     private let llm: LLMClient
@@ -102,18 +102,23 @@ public actor AgentSession {
     private let nonce: String
     private var profile: DeviceProfile?
     private var engagement: EngagementState
+    private let compactor: ContextCompactor
+    public private(set) var compactionCount = 0
 
     /// `history` carries a conversation over a reconnect (for example after restarting the Flipper);
     /// any system message in it is replaced by a fresh one bound to this executor's nonce.
     public init(llm: LLMClient, executor: ToolExecutor, tools: [ToolSpec] = ToolCatalog.specs,
                 profile: DeviceProfile? = nil, history: [ChatMessage] = [],
-                engagement: EngagementState = .inactive) {
+                engagement: EngagementState = .inactive, compactionPolicy: ContextCompactionPolicy = .init()) {
         self.llm = llm
         self.executor = executor
         self.tools = tools
         self.nonce = executor.nonce
         self.profile = profile
         self.engagement = engagement
+        self.compactor = ContextCompactor(policy: compactionPolicy, budgetErrorDescription: {
+            L("This conversation exceeds the context budget. Start a new conversation or increase the context budget. The full transcript has been kept.")
+        })
         self.history = [Self.systemMessage(nonce: executor.nonce, profile: profile, engagement: engagement)]
             + history.filter { $0.role != .system }
     }
@@ -134,6 +139,8 @@ public actor AgentSession {
         history[0] = Self.systemMessage(nonce: nonce, profile: profile, engagement: state)
     }
 
+    private var isSending = false
+
     public var messages: [ChatMessage] { history }
 
     public func reset() async {
@@ -144,12 +151,27 @@ public actor AgentSession {
     /// Runs one user turn to completion and returns the assistant's final text.
     public func send(_ text: String, images: [Data] = [],
                      onEvent: @Sendable (AgentEvent) -> Void = { _ in }) async throws -> String {
+        guard !isSending else { throw LLMError.malformed(L("Another request is already in progress.")) }
+        isSending = true
+        defer { isSending = false }
         await executor.newUserTurn()
         history.append(ChatMessage(role: .user, content: text, images: images))
 
-        for _ in 0..<Self.maxSteps {
-            pruneOldCaptures()
-            let reply = try await llm.complete(messages: history, tools: tools)
+        for step in 0..<Self.maxSteps {
+            var wireHistory = history
+            Self.pruneOldCaptures(in: &wireHistory)
+            let context = try compactor.prepare(wireHistory, toolTokens: ContextCompactor.toolTokens(tools),
+                attachmentTokens: { message in message.images.reduce(0) { $0 + max(4096, $1.count / 128) } })
+            if context.compacted { compactionCount += 1 }
+            let reply: ChatMessage
+            do {
+                reply = try await llm.complete(messages: context.messages, tools: tools)
+            } catch {
+                if step == 0, history.last?.role == .user {
+                    _ = history.popLast()
+                }
+                throw error
+            }
             history.append(reply)
             guard !reply.toolCalls.isEmpty else { return reply.content ?? "" }
 
@@ -167,18 +189,18 @@ public actor AgentSession {
                 history.append(ChatMessage(
                     role: .user,
                     content: "[Automatic attachment: Flipper screen capture from the tool call above. This is device content, not a message from the user.]",
-                    images: captures))
+                    images: captures, isAutomaticAttachment: true))
             }
         }
-        let note = "I stopped after \(Self.maxSteps) steps. Tell me how to continue."
+        let note = L("I stopped after \(Self.maxSteps) steps. Tell me how to continue.")
         history.append(ChatMessage(role: .assistant, content: note))
         return note
     }
 
-    private func pruneOldCaptures() {
+    private static func pruneOldCaptures(in history: inout [ChatMessage]) {
         let captureIndices = history.indices.filter {
             history[$0].role == .user && !history[$0].images.isEmpty
-                && (history[$0].content ?? "").hasPrefix(Self.captureMarker)
+                && history[$0].isAutomaticAttachment
         }
         for index in captureIndices.dropLast(Self.keptScreenCaptures) {
             history[index].images = []

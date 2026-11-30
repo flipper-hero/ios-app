@@ -37,9 +37,13 @@ public actor InMemoryAuditLog: AuditSink {
     public func recent(limit: Int) -> [AuditRecord] { Array(records.suffix(limit)) }
 }
 
-/// Append-only JSON Lines file.
+/// Append-only JSON Lines file bounded to the most recent entries.
 public actor FileAuditLog: AuditSink {
+    public static let maxStoredEntries = 2_000
+    private static let trimToEntries = 1_500
+
     private let url: URL
+    private var lineCount: Int?
     private let encoder: JSONEncoder = {
         let e = JSONEncoder()
         e.dateEncodingStrategy = .iso8601
@@ -58,6 +62,34 @@ public actor FileAuditLog: AuditSink {
             try? handle.write(contentsOf: line)
         } else {
             try? line.write(to: url, options: .atomic)
+        }
+        let nextCount = (lineCount ?? countLines()) + 1
+        lineCount = nextCount
+        if nextCount > Self.maxStoredEntries {
+            trimToLatest()
+        }
+    }
+
+    private func countLines() -> Int {
+        guard let data = try? Data(contentsOf: url) else { return 0 }
+        return data.split(separator: 0x0A).count
+    }
+
+    private func trimToLatest() {
+        guard let data = try? Data(contentsOf: url) else { return }
+        let lines = data.split(separator: 0x0A)
+        guard lines.count > Self.trimToEntries else {
+            lineCount = lines.count
+            return
+        }
+        let kept = lines.suffix(Self.trimToEntries)
+        var rewritten = Data()
+        for entry in kept {
+            rewritten.append(entry)
+            rewritten.append(0x0A)
+        }
+        if (try? rewritten.write(to: url, options: .atomic)) != nil {
+            lineCount = kept.count
         }
     }
 

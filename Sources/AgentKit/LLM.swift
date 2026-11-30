@@ -17,16 +17,19 @@ public struct ChatMessage: Sendable, Equatable {
     public var content: String?
     public var toolCalls: [ToolCall]
     public var toolCallID: String?
+    /// Internal origin metadata. User text must never determine whether a message is an attachment.
+    public var isAutomaticAttachment: Bool
     /// JPEG data sent alongside `content`, for models that accept images.
     public var images: [Data]
     /// Opaque provider fields required when continuing a tool-calling reasoning turn.
     public var reasoning: [String: JSONValue]
 
     public init(role: ChatRole, content: String?, toolCalls: [ToolCall] = [], toolCallID: String? = nil,
-                images: [Data] = [], reasoning: [String: JSONValue] = [:]) {
+                images: [Data] = [], reasoning: [String: JSONValue] = [:], isAutomaticAttachment: Bool = false) {
         self.role = role; self.content = content; self.toolCalls = toolCalls
         self.toolCallID = toolCallID; self.images = images
         self.reasoning = reasoning
+        self.isAutomaticAttachment = isAutomaticAttachment
     }
 }
 
@@ -34,15 +37,14 @@ public protocol LLMClient: Sendable {
     func complete(messages: [ChatMessage], tools: [ToolSpec]) async throws -> ChatMessage
 }
 
-public enum LLMError: Error, Equatable, CustomStringConvertible {
-    case http(Int, String)
+public enum LLMError: Error, Equatable, CustomStringConvertible, LocalizedError {
     case malformed(String)
     public var description: String {
         switch self {
-        case .http(let code, let message): L("Model API error \(code): \(message)")
         case .malformed(let why): L("Unexpected model response: \(why)")
         }
     }
+    public var errorDescription: String? { description }
 }
 
 /// OpenAI-compatible chat completions with tool calling.
@@ -63,7 +65,7 @@ public struct ChatCompletionsClient: LLMClient {
     }
 
     func makeRequestBody(messages: [ChatMessage], tools: [ToolSpec]) throws -> Data {
-        let wireMessages: [[String: Any]] = try messages.map { m in
+        let wireMessages: [[String: Any]] = messages.map { m in
             var d: [String: Any] = ["role": m.role.rawValue]
             if !m.images.isEmpty {
                 var parts: [[String: Any]] = []
@@ -86,11 +88,12 @@ public struct ChatCompletionsClient: LLMClient {
             }
             if let id = m.toolCallID { d["tool_call_id"] = id }
             for (key, value) in m.reasoning where m.role == .assistant {
-                d[key] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(value), options: .fragmentsAllowed)
+                d[key] = value.anyValue
             }
             return d
         }
         var body: [String: Any] = ["model": model, "messages": wireMessages]
+        if provider == .ai2342 { body["max_tokens"] = 8192 }
         if provider == .openrouter { body["temperature"] = 0.2 }
         if provider == .minimax { body["reasoning_split"] = true }
         if connectionTest {
@@ -123,9 +126,8 @@ public struct ChatCompletionsClient: LLMClient {
         }
         var reasoning: [String: JSONValue] = [:]
         for key in ["reasoning_content", "reasoning_details", "reasoning"] {
-            if let value = message[key] {
-                let data = try JSONSerialization.data(withJSONObject: value, options: .fragmentsAllowed)
-                reasoning[key] = try JSONDecoder().decode(JSONValue.self, from: data)
+            if let value = message[key], let converted = JSONValue(any: value) {
+                reasoning[key] = converted
             }
         }
         return ChatMessage(role: .assistant, content: message["content"] as? String, toolCalls: calls,
@@ -138,7 +140,9 @@ public struct ChatCompletionsClient: LLMClient {
         request.timeoutInterval = 90
         request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("FlipperHero", forHTTPHeaderField: "X-Title")
+        if provider == .openrouter {
+            request.setValue("FlipperHero", forHTTPHeaderField: "X-Title")
+        }
         request.httpBody = try makeRequestBody(messages: messages, tools: tools)
         let (data, response) = try await session.data(for: request, delegate: ProviderRequestDelegate())
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0

@@ -64,4 +64,39 @@ final class AISettingsTests: XCTestCase {
         }
         XCTAssertEqual(writes, ["openrouter": "previous-key", "kimi": "replacement-key"])
     }
+
+    func testDemoModelNeverTouchesStandardUserDefaults() {
+        let keys = [
+            AISettings.providerKey,
+            AISettings.modelKey(.minimax),
+            AppModel.usageAnalyticsKey,
+            AppModel.speakRepliesKey,
+            AppModel.autoApproveKey,
+            AppModel.autoConnectKey,
+        ]
+        let before = Dictionary(uniqueKeysWithValues: keys.map { ($0, UserDefaults.standard.object(forKey: $0)) })
+
+        let demo = AppModel(demo: true)
+        XCTAssertTrue(demo.isDemo)
+        XCTAssertEqual(demo.aiProvider, .openrouter)
+
+        demo.selectProvider(.kimi)
+        demo.applyAISettings(AISettings(provider: .minimax, model: "demo-model", baseURL: AIProvider.minimax.baseURL))
+        demo.setUsageAnalytics(true)
+        demo.setSpeakReplies(true)
+        demo.setAutoApproveMedium(true)
+        demo.setAutoConnect(false)
+
+        XCTAssertEqual(demo.aiProvider, .minimax)
+        XCTAssertEqual(demo.currentModel, "demo-model")
+        XCTAssertTrue(demo.usageAnalyticsEnabled)
+        XCTAssertTrue(demo.speakReplies)
+        XCTAssertTrue(demo.autoApproveMedium)
+        XCTAssertFalse(demo.autoConnect)
+
+        for key in keys {
+            let after = UserDefaults.standard.object(forKey: key)
+            XCTAssertEqual(before[key] as? NSObject, after as? NSObject, "standard UserDefaults mutated for \(key)")
+        }
+    }
 }

@@ -2,265 +2,265 @@
   "sourceLanguage" : "en",
   "strings" : {
     "Marauder did not accept the selected target" : {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder hat das ausgewählte Ziel nicht akzeptiert"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder hat das ausgewählte Ziel nicht akzeptiert"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder n’a pas accepté la cible sélectionnée"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder n’a pas accepté la cible sélectionnée"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder no aceptó el objetivo seleccionado"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder no aceptó el objetivo seleccionado"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O Marauder não aceitou o alvo selecionado"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Marauder não aceitou o alvo selecionado"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder non ha accettato il bersaglio selezionato"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder non ha accettato il bersaglio selezionato"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder не принял выбранную цель"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder не принял выбранную цель"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder не прийняв вибрану ціль"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder не прийняв вибрану ціль"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder nie zaakceptował wybranego celu"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder nie zaakceptował wybranego celu"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder seçilen hedefi kabul etmedi"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder seçilen hedefi kabul etmedi"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لم يقبل Marauder الهدف المحدد"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يقبل Marauder الهدف المحدد"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder ने चुने गए लक्ष्य को स्वीकार नहीं किया"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder ने चुने गए लक्ष्य को स्वीकार नहीं किया"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder 未接受所选目标"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder 未接受所选目标"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder が選択した対象を受け付けませんでした"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder が選択した対象を受け付けませんでした"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder가 선택한 대상을 수락하지 않았습니다"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder가 선택한 대상을 수락하지 않았습니다"
           }
         }
       }
     },
     "Invalid Marauder parameters" : {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ungültige Marauder-Parameter"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungültige Marauder-Parameter"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paramètres Marauder non valides"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paramètres Marauder non valides"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parámetros de Marauder no válidos"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parámetros de Marauder no válidos"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parâmetros do Marauder inválidos"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parâmetros do Marauder inválidos"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Parametri Marauder non validi"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parametri Marauder non validi"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Недопустимые параметры Marauder"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недопустимые параметры Marauder"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Недійсні параметри Marauder"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недійсні параметри Marauder"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nieprawidłowe parametry Maraudera"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieprawidłowe parametry Maraudera"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geçersiz Marauder parametreleri"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geçersiz Marauder parametreleri"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معلمات Marauder غير صالحة"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معلمات Marauder غير صالحة"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अमान्य Marauder पैरामीटर"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अमान्य Marauder पैरामीटर"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder 参数无效"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder 参数无效"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Marauder のパラメータが無効です"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marauder のパラメータが無効です"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잘못된 Marauder 매개변수"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잘못된 Marauder 매개변수"
           }
         }
       }
     },
     "Another Marauder operation is running" : {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine andere Marauder-Aktion läuft bereits"
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine andere Marauder-Aktion läuft bereits"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une autre opération Marauder est en cours"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une autre opération Marauder est en cours"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ya hay otra operación de Marauder en curso"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya hay otra operación de Marauder en curso"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Outra operação do Marauder já está em andamento"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outra operação do Marauder já está em andamento"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "È già in corso un’altra operazione Marauder"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "È già in corso un’altra operazione Marauder"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Другая операция Marauder уже выполняется"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другая операция Marauder уже выполняется"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Інша операція Marauder уже виконується"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Інша операція Marauder уже виконується"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inna operacja Maraudera już trwa"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inna operacja Maraudera już trwa"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başka bir Marauder işlemi sürüyor"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Başka bir Marauder işlemi sürüyor"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هناك عملية Marauder أخرى قيد التشغيل"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هناك عملية Marauder أخرى قيد التشغيل"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "एक अन्य Marauder ऑपरेशन चल रहा है"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एक अन्य Marauder ऑपरेशन चल रहा है"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "另一个 Marauder 操作正在运行"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另一个 Marauder 操作正在运行"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "別の Marauder 操作が実行中です"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別の Marauder 操作が実行中です"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "다른 Marauder 작업이 실행 중입니다"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 Marauder 작업이 실행 중입니다"
           }
         }
       }
@@ -1851,6 +1851,446 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只能使用字母、数字、连字符和下划线。"
+          }
+        }
+      }
+    },
+    "unknown" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير معروف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desconocido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "inconnu"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अज्ञात"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sconosciuto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不明"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알 수 없음"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nieznany"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desconhecido"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "неизвестно"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bilinmiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "невідомо"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知"
+          }
+        }
+      }
+    },
+    "powered off" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "متوقف عن التشغيل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ausgeschaltet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "apagado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "désactivé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "बंद है"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "꺼짐"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wyłączony"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desligado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "выключен"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kapalı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "вимкнено"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已关闭"
+          }
+        }
+      }
+    },
+    "unauthorized" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مصرح به"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht autorisiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no autorizado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non autorisé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनधिकृत"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non autorizzato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未許可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한 없음"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "brak uprawnień"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "não autorizado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "нет разрешения"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yetkisiz"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "немає дозволу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未授权"
+          }
+        }
+      }
+    },
+    "unsupported" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "غير مدعوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht unterstützt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no compatible"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non pris en charge"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "असमर्थित"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "non supportato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非対応"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지원되지 않음"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nieobsługiwany"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sem suporte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не поддерживается"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desteklenmiyor"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не підтримується"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不支持"
+          }
+        }
+      }
+    },
+    "ready" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جاهز"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bereit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "prêt"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "तैयार"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pronto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "준비됨"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gotowy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pronto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "готов"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "hazır"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "готовий"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就绪"
           }
         }
       }

@@ -14,11 +14,16 @@ public struct RiskAssessment: Sendable, Equatable {
 /// Deterministic, model-independent risk classification.
 public enum RiskAssessor {
     /// Internal flash holds pairing keys and system state: never touched by the agent.
-    static let blockedRoots = ["/int"]
+    static let blockedRoots = ["/int", "/any"]
     static let sensitiveExtensions: Set<String> = ["key", "pem", "priv", "secret", "p12"]
     /// Places where a written file can later execute or reconfigure the device.
     static let executableRoots = ["/ext/apps", "/ext/update", "/ext/badusb", "/ext/apps_data/js_app"]
     static let executableExtensions: Set<String> = ["fap", "js", "dfu", "bin", "elf", "tgz", "fuf"]
+
+    private static func hasSensitiveExtension(_ path: String) -> Bool {
+        guard let normalized = try? FlipperPath.normalize(path) else { return false }
+        return sensitiveExtensions.contains(ext(normalized))
+    }
 
     public static func assess(_ invocation: ToolInvocation) -> RiskAssessment {
         switch invocation {
@@ -28,7 +33,7 @@ public enum RiskAssessor {
             return pathRead(p)
         case .readFile(let p):
             var result = pathRead(p)
-            if result.level != .blocked, sensitiveExtensions.contains(ext(p)) {
+            if result.level != .blocked, hasSensitiveExtension(p) {
                 result = .init(level: .blocked, reasons: [L("reading key or secret files is not allowed")])
             }
             return result
@@ -37,7 +42,11 @@ public enum RiskAssessor {
         case .writeFile(let p, _):
             return pathWrite(p, base: .medium, why: L("writes a file"))
         case .rename(let a, let b):
-            return combine(pathWrite(a, base: .medium, why: L("moves a file")), pathWrite(b, base: .medium, why: L("moves a file")))
+            var result = combine(pathWrite(a, base: .medium, why: L("moves a file")), pathWrite(b, base: .medium, why: L("moves a file")))
+            if result.level != .blocked, hasSensitiveExtension(a) || hasSensitiveExtension(b) {
+                result = .init(level: .blocked, reasons: [L("moving key or secret files is not allowed")])
+            }
+            return result
         case .launchApp(let name, let args):
             if !args.isEmpty {
                 return .init(level: .high, reasons: [L("app '\(name)' receives an argument (it may run or transmit a file)")])

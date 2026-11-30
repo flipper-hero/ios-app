@@ -202,7 +202,18 @@ final class DeviceTests: XCTestCase {
         let flipper = SimulatedFlipper()
         let client = await flipper.client()
         do { try await client.setDeviceName("WayTooLongName"); XCTFail() } catch is FlipperName.NameError {}
+        XCTAssertThrowsError(try FlipperName.validate("äbcd")) { XCTAssertEqual($0 as? FlipperName.NameError, .invalidCharacters) }
         XCTAssertNil(flipper.files[FlipperName.path], "an invalid name never reaches the SD card")
+    }
+
+    func testRawRPCNormalizesWrappedAndFlatJSON() throws {
+        let flat = try FlipperRPCClient.normalizeRawRPCJSON(#"{"systemPingRequest":{},"commandId":42}"#)
+        let wrapped = try FlipperRPCClient.normalizeRawRPCJSON(#"{"content":{"systemPingRequest":{}},"hasNext":true}"#)
+        XCTAssertFalse(flat.contains("commandId"))
+        XCTAssertFalse(wrapped.contains("hasNext"))
+        XCTAssertFalse(wrapped.contains("\"content\""))
+        XCTAssertNoThrow(try PB_Main(jsonString: flat))
+        XCTAssertNoThrow(try PB_Main(jsonString: wrapped))
     }
 }
 

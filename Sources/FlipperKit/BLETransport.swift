@@ -13,9 +13,19 @@ public struct DiscoveredFlipper: Identifiable, Hashable, Sendable {
 
 public enum BLEStatus: Sendable, Equatable {
     case unknown, poweredOff, unauthorized, unsupported, ready
+
+    public var localizedDescription: String {
+        switch self {
+        case .unknown: L("unknown")
+        case .poweredOff: L("powered off")
+        case .unauthorized: L("unauthorized")
+        case .unsupported: L("unsupported")
+        case .ready: L("ready")
+        }
+    }
 }
 
-public enum BLEError: Error, Equatable, CustomStringConvertible {
+public enum BLEError: Error, Equatable, CustomStringConvertible, LocalizedError {
     case bluetoothUnavailable(BLEStatus)
     case unknownDevice
     case busy
@@ -28,7 +38,7 @@ public enum BLEError: Error, Equatable, CustomStringConvertible {
 
     public var description: String {
         switch self {
-        case .bluetoothUnavailable(let s): L("Bluetooth is not available (\(String(describing: s)))")
+        case .bluetoothUnavailable(let s): L("Bluetooth is not available (\(s.localizedDescription))")
         case .unknownDevice: L("Unknown Flipper, scan again")
         case .busy: L("Another connection attempt is running")
         case .timeout: L("Connecting timed out (pairing PIN entered on the iPhone?)")
@@ -39,6 +49,8 @@ public enum BLEError: Error, Equatable, CustomStringConvertible {
         case .underlying(let s): s
         }
     }
+
+    public var errorDescription: String? { description }
 }
 
 enum FlipperUUID {
@@ -79,58 +91,100 @@ public final class FlipperBLE: NSObject, CBCentralManagerDelegate, @unchecked Se
     }
 
     public func startScan() {
-        queue.async {
+        queue.async { [weak self] in
+            guard let self else { return }
+            self.peripherals.removeAll()
+            self.found.removeAll()
+            self.seen.removeAll()
+            self.devicesContinuation.yield([])
             self.wantsScan = true
             self.beginScanIfPossible()
         }
     }
 
     public func stopScan() {
-        queue.async {
+        queue.async { [weak self] in
+            guard let self else { return }
             self.wantsScan = false
             self.central.stopScan()
         }
     }
 
     public func connect(to id: UUID, timeout: Duration = .seconds(60)) async throws -> BLEFlipperTransport {
-        try await withCheckedThrowingContinuation { continuation in
-            queue.async {
-                guard self.central.state == .poweredOn else {
-                    continuation.resume(throwing: BLEError.bluetoothUnavailable(Self.map(self.central.state)))
-                    return
+        final class ConnectState: @unchecked Sendable {
+            var workItem: DispatchWorkItem?
+            var cancelled = false
+        }
+        let state = ConnectState()
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                queue.async { [weak self] in
+                    guard let self else {
+                        continuation.resume(throwing: CancellationError())
+                        return
+                    }
+                    guard !state.cancelled else {
+                        continuation.resume(throwing: CancellationError())
+                        return
+                    }
+                    guard self.central.state == .poweredOn else {
+                        continuation.resume(throwing: BLEError.bluetoothUnavailable(Self.map(self.central.state)))
+                        return
+                    }
+                    // A Flipper paired before can be connected by identifier without scanning,
+                    // which also works while the app runs in the background (Siri, Shortcuts).
+                    if self.peripherals[id] == nil,
+                       let known = self.central.retrievePeripherals(withIdentifiers: [id]).first {
+                        self.peripherals[id] = known
+                    }
+                    guard let peripheral = self.peripherals[id] else {
+                        continuation.resume(throwing: BLEError.unknownDevice)
+                        return
+                    }
+                    guard self.connectContinuation == nil else {
+                        continuation.resume(throwing: BLEError.busy)
+                        return
+                    }
+                    self.central.stopScan()
+                    let transport = BLEFlipperTransport(peripheral: peripheral, central: self.central, queue: self.queue)
+                    transport.onReady = { [weak self] result in
+                        state.workItem?.cancel()
+                        state.workItem = nil
+                        self?.finishConnect(id: id, result)
+                    }
+                    self.current = transport
+                    self.connectContinuation = continuation
+                    self.connectID = id
+                    self.central.connect(peripheral)
+                    let nanoseconds = max(1, Int64(timeout.components.seconds) * 1_000_000_000 + timeout.components.attoseconds / 1_000_000_000)
+                    let timeoutItem = DispatchWorkItem { [weak self] in
+                        guard let self, self.connectID == id, self.connectContinuation != nil else { return }
+                        self.central.cancelPeripheralConnection(peripheral)
+                        self.finishConnect(id: id, .failure(BLEError.timeout))
+                    }
+                    state.workItem = timeoutItem
+                    self.queue.asyncAfter(deadline: .now() + .nanoseconds(Int(clamping: nanoseconds)), execute: timeoutItem)
                 }
-                // A Flipper paired before can be connected by identifier without scanning,
-                // which also works while the app runs in the background (Siri, Shortcuts).
-                if self.peripherals[id] == nil,
-                   let known = self.central.retrievePeripherals(withIdentifiers: [id]).first {
-                    self.peripherals[id] = known
-                }
-                guard let peripheral = self.peripherals[id] else {
-                    continuation.resume(throwing: BLEError.unknownDevice)
-                    return
-                }
-                guard self.connectContinuation == nil else {
-                    continuation.resume(throwing: BLEError.busy)
-                    return
-                }
-                self.central.stopScan()
-                let transport = BLEFlipperTransport(peripheral: peripheral, central: self.central, queue: self.queue)
-                transport.onReady = { [weak self] result in self?.finishConnect(id: id, result) }
-                self.current = transport
-                self.connectContinuation = continuation
-                self.connectID = id
-                self.central.connect(peripheral)
-                self.queue.asyncAfter(deadline: .now() + .seconds(Int(timeout.components.seconds))) { [weak self] in
-                    guard let self, self.connectID == id, self.connectContinuation != nil else { return }
+            }
+        } onCancel: {
+            queue.async { [weak self] in
+                state.cancelled = true
+                state.workItem?.cancel()
+                state.workItem = nil
+                guard let self, self.connectID == id, self.connectContinuation != nil else { return }
+                if let peripheral = self.peripherals[id] {
                     self.central.cancelPeripheralConnection(peripheral)
-                    self.finishConnect(id: id, .failure(BLEError.timeout))
                 }
+                self.finishConnect(id: id, .failure(CancellationError()))
             }
         }
     }
 
     public func disconnect() {
-        queue.async { self.current?.shutdown(error: nil) }
+        queue.async { [weak self] in
+            self?.current?.shutdown(error: nil)
+            self?.current = nil
+        }
     }
 
     // MARK: - Internals (queue-confined)
@@ -153,7 +207,7 @@ public final class FlipperBLE: NSObject, CBCentralManagerDelegate, @unchecked Se
             found[peripheral.identifier] = DiscoveredFlipper(id: peripheral.identifier, name: name, rssi: 0)
         }
         if !found.isEmpty { devicesContinuation.yield(found.values.sorted { $0.rssi > $1.rssi }) }
-        central.scanForPeripherals(withServices: nil, options: [CBCentralManagerScanOptionAllowDuplicatesKey: true])
+        central.scanForPeripherals(withServices: nil, options: nil)
     }
 
     private static func map(_ state: CBManagerState) -> BLEStatus {
@@ -191,13 +245,18 @@ public final class FlipperBLE: NSObject, CBCentralManagerDelegate, @unchecked Se
     }
 
     public func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+        guard peripheral.identifier == connectID else {
+            FlipperLog.log("ignoring didConnect for stale peripheral \(peripheral.identifier)")
+            return
+        }
         FlipperLog.log("connected, discovering services")
         current?.begin()
     }
 
     public func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
         FlipperLog.log("didFailToConnect: \(String(describing: error))")
-        finishConnect(id: peripheral.identifier, .failure(BLEError.underlying(error?.localizedDescription ?? "connect failed")))
+        guard peripheral.identifier == connectID else { return }
+        finishConnect(id: peripheral.identifier, .failure(Self.translate(error) ?? BLEError.underlying(error?.localizedDescription ?? "connect failed")))
     }
 
     public func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
@@ -205,7 +264,10 @@ public final class FlipperBLE: NSObject, CBCentralManagerDelegate, @unchecked Se
         if connectID == peripheral.identifier {
             finishConnect(id: peripheral.identifier, .failure(Self.translate(error) ?? BLEError.disconnected))
         }
-        current?.shutdown(error: error)
+        if current?.matches(peripheral) == true {
+            current?.shutdown(error: error)
+            current = nil
+        }
     }
 
     static func translate(_ error: Error?) -> BLEError? {
@@ -234,8 +296,12 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
     private var serialWrite: CBCharacteristic?
     private var flowControl: CBCharacteristic?
     private var freeSpace = 0
+    private var readNotificationsEnabled = false
+    private var flowControlReady = false
     private var isReady = false
     private var isClosed = false
+    private var isSending = false
+    private var sendWaiters: [CheckedContinuation<Void, Error>] = []
     private var spaceWaiters: [CheckedContinuation<Int, Error>] = []
     private var writeContinuation: CheckedContinuation<Void, Error>?
 
@@ -250,6 +316,10 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
         peripheral.delegate = self
     }
 
+    func matches(_ other: CBPeripheral) -> Bool {
+        peripheral.identifier == other.identifier
+    }
+
     // Queue-confined from here.
     func begin() {
         peripheral.discoverServices([FlipperUUID.serial])
@@ -260,6 +330,9 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
         isClosed = true
         let failure: Error = FlipperBLE.translate(error) ?? BLEError.disconnected
         if !isReady { onReady?(.failure(failure)) }
+        for waiter in sendWaiters { waiter.resume(throwing: failure) }
+        sendWaiters.removeAll()
+        isSending = false
         for waiter in spaceWaiters { waiter.resume(throwing: failure) }
         spaceWaiters.removeAll()
         writeContinuation?.resume(throwing: failure)
@@ -277,7 +350,34 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
         }
     }
 
+    private func acquireSend() async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            queue.async {
+                if self.isClosed {
+                    continuation.resume(throwing: BLEError.disconnected)
+                } else if self.isSending {
+                    self.sendWaiters.append(continuation)
+                } else {
+                    self.isSending = true
+                    continuation.resume()
+                }
+            }
+        }
+    }
+
+    private func releaseSend() {
+        queue.async {
+            if !self.isClosed, !self.sendWaiters.isEmpty {
+                self.sendWaiters.removeFirst().resume()
+            } else {
+                self.isSending = false
+            }
+        }
+    }
+
     public func send(_ data: Data) async throws {
+        try await acquireSend()
+        defer { releaseSend() }
         var offset = 0
         while offset < data.count {
             let n = try await reserve(upTo: data.count - offset)
@@ -293,7 +393,7 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
                     if self.isClosed {
                         continuation.resume(throwing: BLEError.disconnected)
                     } else if self.freeSpace > 0 {
-                        let mtu = max(20, self.peripheral.maximumWriteValueLength(for: .withoutResponse))
+                        let mtu = max(20, self.peripheral.maximumWriteValueLength(for: .withResponse))
                         let n = min(want, self.freeSpace, mtu)
                         self.freeSpace -= n
                         continuation.resume(returning: n)
@@ -309,7 +409,7 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
     private func write(_ chunk: Data) async throws {
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             queue.async {
-                guard !self.isClosed, let characteristic = self.serialWrite else {
+                guard !self.isClosed, self.writeContinuation == nil, let characteristic = self.serialWrite else {
                     continuation.resume(throwing: BLEError.disconnected)
                     return
                 }
@@ -353,7 +453,14 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
 
     public func peripheral(_ peripheral: CBPeripheral, didUpdateNotificationStateFor characteristic: CBCharacteristic, error: Error?) {
         FlipperLog.log("notify \(characteristic.uuid.uuidString) isNotifying=\(characteristic.isNotifying) error=\(String(describing: error))")
-        if let error { failSetup(error) }
+        if let error {
+            failSetup(error)
+            return
+        }
+        if characteristic.uuid == FlipperUUID.serialRead, characteristic.isNotifying {
+            readNotificationsEnabled = true
+            maybeBecomeReady()
+        }
     }
 
     public func peripheral(_ peripheral: CBPeripheral, didUpdateValueFor characteristic: CBCharacteristic, error: Error?) {
@@ -370,16 +477,22 @@ public final class BLEFlipperTransport: NSObject, FlipperTransport, CBPeripheral
             guard value.count >= 4 else { return }
             freeSpace = value.prefix(4).reduce(0) { ($0 << 8) | Int($1) }
             FlipperLog.log("flow control free space = \(freeSpace)")
-            let waiters = spaceWaiters
-            spaceWaiters.removeAll()
-            waiters.forEach { $0.resume(returning: 0) }
-            if !isReady {
-                isReady = true
-                onReady?(.success(self))
+            if freeSpace > 0 {
+                let waiters = spaceWaiters
+                spaceWaiters.removeAll()
+                waiters.forEach { $0.resume(returning: 0) }
             }
+            flowControlReady = true
+            maybeBecomeReady()
         default:
             break
         }
+    }
+
+    private func maybeBecomeReady() {
+        guard !isReady, !isClosed, readNotificationsEnabled, flowControlReady else { return }
+        isReady = true
+        onReady?(.success(self))
     }
 
     public func peripheral(_ peripheral: CBPeripheral, didWriteValueFor characteristic: CBCharacteristic, error: Error?) {

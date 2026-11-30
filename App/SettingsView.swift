@@ -3,12 +3,10 @@ import AgentKit
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
-    @AppStorage(AppModel.autoApproveKey) private var autoApproveMedium = false
     @State private var confirmYolo = false
 #if !FLIPPERHERO_STORE
     @State private var showArmSheet = false
 #endif
-    @AppStorage(AppModel.autoConnectKey) private var autoConnect = true
 
     var body: some View {
         NavigationStack {
@@ -16,13 +14,15 @@ struct SettingsView: View {
                 AISettingsSection()
 
                 Section {
-                    Toggle("Skip prompts for medium-risk actions", isOn: $autoApproveMedium)
+                    Toggle("Skip prompts for medium-risk actions", isOn: Binding(
+                        get: { model.autoApproveMedium }, set: { model.setAutoApproveMedium($0) }))
                 } header: { Text("Approvals") } footer: {
                     Text("High-risk actions (deleting, transmitting, emulating, anything that can run code) always ask unless YOLO mode is on. After the agent has read content from the Flipper, every change asks again, even with this switch on.")
                 }
 
                 Section {
-                    Toggle("Connect to the last Flipper on launch", isOn: $autoConnect)
+                    Toggle("Connect to the last Flipper on launch", isOn: Binding(
+                        get: { model.autoConnect }, set: { model.setAutoConnect($0) }))
                 } header: { Text("Connection") } footer: {
                     Text("Only while the app is open. If you disconnect by hand, it will not reconnect on its own until you connect again.")
                 }

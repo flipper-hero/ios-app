@@ -151,4 +151,64 @@ final class RPCClientTests: XCTestCase {
             try await group.waitForAll()
         }
     }
+
+    func testConcurrentAcquireScreenStreamSerializesStartAndReleaseSurvivesCancel() async throws {
+        let (client, transport) = await makeClient { request in
+            switch request.content {
+            case .guiStartScreenStreamRequest, .guiStopScreenStreamRequest:
+                return [reply(to: request)]
+            default:
+                return []
+            }
+        }
+        try await withThrowingTaskGroup(of: Void.self) { group in
+            group.addTask { try await client.acquireScreenStream() }
+            group.addTask { try await client.acquireScreenStream() }
+            try await group.waitForAll()
+        }
+        let startCount = transport.requests.filter {
+            if case .guiStartScreenStreamRequest = $0.content { true } else { false }
+        }.count
+        XCTAssertEqual(startCount, 1)
+
+        await client.releaseScreenStream()
+        let cancelledRelease = Task {
+            try? await Task.sleep(for: .milliseconds(50))
+            await client.releaseScreenStream()
+        }
+        cancelledRelease.cancel()
+        await cancelledRelease.value
+
+        let stopCount = transport.requests.filter {
+            if case .guiStopScreenStreamRequest = $0.content { true } else { false }
+        }.count
+        XCTAssertEqual(stopCount, 1)
+    }
+
+    func testCancelledCallAllowsSubsequentCalls() async throws {
+        let (client, _) = await makeClient { request in
+            guard case .systemPingRequest(let ping) = request.content else { return [] }
+            if ping.data == Data([1]) { return [] }
+            var pong = PBSystem_PingResponse(); pong.data = ping.data
+            return [reply(to: request, .systemPingResponse(pong))]
+        }
+        let stalled = Task { try await client.ping(Data([1])) }
+        try await Task.sleep(for: .milliseconds(25))
+        stalled.cancel()
+        do {
+            try await stalled.value
+            XCTFail("expected cancellation")
+        } catch is CancellationError {}
+
+        try await client.ping(Data([2]))
+    }
+
+    func testBLEStatusLocalizedDescriptionsArePresent() {
+        let statuses: [BLEStatus] = [.unknown, .poweredOff, .unauthorized, .unsupported, .ready]
+        let descriptions = statuses.map(\.localizedDescription)
+        XCTAssertTrue(descriptions.allSatisfy { !$0.isEmpty })
+        XCTAssertEqual(Set(descriptions).count, statuses.count)
+        let errText = BLEError.bluetoothUnavailable(.poweredOff).localizedDescription
+        XCTAssertTrue(errText.contains(BLEStatus.poweredOff.localizedDescription), errText)
+    }
 }

@@ -45,9 +45,20 @@ public actor ToolExecutor {
         self.settings = settings; self.approvedAs = approvedAs; self.nonce = nonce
     }
 
+    private struct ForgeCacheKey: Hashable {
+        let kind: PayloadKind
+        let description: String
+        let path: String
+    }
+
+    private struct DownloadCacheKey: Hashable {
+        let source: String
+        let path: String
+    }
+
     /// Content prepared during approval, reused at execution so the user approves exactly what is written.
-    private var forged: [String: String] = [:]
-    private var downloaded: [String: Data] = [:]
+    private var forged: [ForgeCacheKey: String] = [:]
+    private var downloaded: [DownloadCacheKey: Data] = [:]
     /// Images produced by the tool that is currently running.
     private var pendingImages: [Data] = []
 
@@ -124,11 +135,23 @@ public actor ToolExecutor {
 
         var decision = AuditRecord.Decision.auto
         let consent = invocation.requiresExplicitConsent
+        defer {
+            clearPrepared(for: invocation)
+            pendingImages = []
+        }
         if consent || invocation.requiresPerActionApproval ||
             ApprovalPolicy.requiresApproval(assessment, settings: current, tainted: tainted) {
+            let diff: String?
+            do {
+                diff = try await previewDiff(invocation)
+            } catch {
+                await audit.record(.init(tool: invocation.toolName, summary: invocation.summary, risk: assessment.level,
+                                         decision: .auto, succeeded: false, detail: "\(error)"))
+                return .error("\(error)")
+            }
             let request = ApprovalRequest(
                 tool: invocation.toolName, summary: invocation.summary, risk: assessment.level,
-                reasons: assessment.reasons, diff: await previewDiff(invocation), afterUntrustedContent: tainted,
+                reasons: assessment.reasons, diff: diff, afterUntrustedContent: tainted,
                 isPermissionChange: consent
             )
             guard await gate.decide(request) else {
@@ -264,8 +287,9 @@ public actor ToolExecutor {
             return "Closed the app on the Flipper"
 
         case .forgePayload(let kind, let description, let path):
+            let key = ForgeCacheKey(kind: kind, description: description, path: path)
             let content: String
-            if let cached = forged.removeValue(forKey: path) {
+            if let cached = forged.removeValue(forKey: key) {
                 content = cached
             } else {
                 guard let forge else { throw ForgeError.unavailable }
@@ -278,26 +302,34 @@ public actor ToolExecutor {
             guard let fapHub else { throw CatalogError.notFound(query) }
             let api = try await deviceAPIVersion()
             let results = try await fapHub.search(query, api: api)
-            guard !results.isEmpty else { return "No apps found for '\(query)' (firmware SDK \(api))" }
-            return results.map {
+            tainted = true
+            guard !results.isEmpty else { return "No apps found for '\(Untrusted.sanitizeName(query))' (firmware SDK \(api))" }
+            let listing = results.map {
                 "\(Untrusted.sanitizeName($0.name)) [\($0.alias)] v\($0.version) - \(Untrusted.sanitizeName($0.summary))"
             }.joined(separator: "\n")
+            return Untrusted.wrap(listing, source: "fap hub search", nonce: nonce)
 
         case .installFapHubApp(let query):
             let (app, client, api) = try await findApp(query)
+            let key = DownloadCacheKey(source: app.versionID, path: query)
             let data: Data
-            if let cached = downloaded.removeValue(forKey: app.versionID) {
+            if let cached = downloaded.removeValue(forKey: key) {
                 data = cached
             } else {
                 data = try await client.downloadBuild(versionID: app.versionID, api: api)
             }
             let categories = (try? await client.categories(api: api)) ?? [:]
-            let folder = categories[app.categoryID] ?? "Tools"
-            let name = app.alias.isEmpty ? app.name : app.alias
-            let target = "/ext/apps/\(folder)/\(name).fap"
-            try? await flipper.makeDirectory(path: "/ext/apps/\(folder)")
+            let folder = Self.sanitizePathSegment(categories[app.categoryID] ?? "Tools", fallback: "Tools")
+            let rawName = app.alias.isEmpty ? app.name : app.alias
+            let name = Self.sanitizePathSegment(rawName, fallback: app.versionID)
+            let folderPath = "/ext/apps/\(folder)"
+            let target = try FlipperPath.normalize("\(folderPath)/\(name).fap")
+            guard target.hasPrefix("/ext/apps/") else {
+                throw FlipperError.invalidPath("Refusing to install outside /ext/apps")
+            }
+            try? await flipper.makeDirectory(path: folderPath)
             try await flipper.write(path: target, data: data)
-            return "Installed \(app.name) v\(app.version) (\(data.count) bytes) to \(target)"
+            return "Installed \(Untrusted.sanitizeName(app.name)) v\(Untrusted.sanitizeName(app.version)) (\(data.count) bytes) to \(target)"
 
         case .searchGitHub(let query, let ext):
             guard let gitHub else { throw CatalogError.malformed }
@@ -310,8 +342,9 @@ public actor ToolExecutor {
 
         case .downloadResource(let url, let path):
             guard let gitHub else { throw CatalogError.malformed }
+            let key = DownloadCacheKey(source: url, path: path)
             let data: Data
-            if let cached = downloaded.removeValue(forKey: url) {
+            if let cached = downloaded.removeValue(forKey: key) {
                 data = cached
             } else {
                 data = try await gitHub.fetchRaw(url)
@@ -329,11 +362,13 @@ public actor ToolExecutor {
         case .checkFirmware:
             guard let firmwareChecker else { throw CatalogError.malformed }
             let info = try await flipper.deviceInfo()
+            tainted = true
             guard let status = await firmwareChecker.status(fork: info["firmware_origin_fork"],
                                                              version: info["firmware_version"]) else {
                 return "Unknown firmware distribution (fork \(Untrusted.sanitizeName(info["firmware_origin_fork"] ?? "?")), version \(Untrusted.sanitizeName(info["firmware_version"] ?? "?")))."
             }
-            return "\(status.summary)\nReleases: \(status.distribution.releasesURL.absoluteString)\n\(status.distribution.notes)"
+            let text = "\(status.summary)\nReleases: \(status.distribution.releasesURL.absoluteString)\n\(status.distribution.notes)"
+            return Untrusted.wrap(text, source: "firmware catalog", nonce: nonce)
 
         case .restartDevice:
             guard let appControls else { throw CatalogError.malformed }
@@ -501,7 +536,37 @@ public actor ToolExecutor {
         }
     }
 
-    private func previewDiff(_ invocation: ToolInvocation) async -> String? {
+    private func clearPrepared(for invocation: ToolInvocation) {
+        switch invocation {
+        case .forgePayload(let kind, let description, let path):
+            forged.removeValue(forKey: ForgeCacheKey(kind: kind, description: description, path: path))
+        case .downloadResource(let url, let path):
+            downloaded.removeValue(forKey: DownloadCacheKey(source: url, path: path))
+        case .installFapHubApp(let query):
+            downloaded = downloaded.filter { $0.key.path != query }
+        default:
+            break
+        }
+    }
+
+    private static func sanitizePathSegment(_ raw: String, fallback: String) -> String {
+        let filtered = raw.unicodeScalars.filter { scalar in
+            switch scalar.value {
+            case 0x30...0x39, 0x41...0x5A, 0x61...0x7A, 0x20, 0x2D, 0x2E, 0x5F:
+                return true
+            default:
+                return false
+            }
+        }
+        var cleaned = String(String.UnicodeScalarView(filtered))
+            .trimmingCharacters(in: CharacterSet(charactersIn: " ."))
+        while cleaned.contains("..") {
+            cleaned = cleaned.replacingOccurrences(of: "..", with: "")
+        }
+        return cleaned.isEmpty ? fallback : cleaned
+    }
+
+    private func previewDiff(_ invocation: ToolInvocation) async throws -> String? {
         switch invocation {
         case .writeFile(let path, let content):
             if let info = try? await flipper.stat(path: path), !info.isDirectory, info.size <= Self.maxReadBytes,
@@ -511,22 +576,24 @@ public actor ToolExecutor {
             }
             return SimpleDiff.render(old: nil, new: content)
         case .installFapHubApp(let query):
-            guard let (app, client, api) = try? await findApp(query),
-                  let data = try? await client.downloadBuild(versionID: app.versionID, api: api) else { return nil }
-            downloaded[app.versionID] = data
-            return "\(app.name) v\(app.version) by the official catalog\n\(app.summary)\n\(data.count) bytes"
+            let (app, client, api) = try await findApp(query)
+            let data = try await client.downloadBuild(versionID: app.versionID, api: api)
+            downloaded[DownloadCacheKey(source: app.versionID, path: query)] = data
+            return "\(Untrusted.sanitizeName(app.name)) v\(Untrusted.sanitizeName(app.version)) by the official catalog\n\(Untrusted.sanitizeName(app.summary))\n\(data.count) bytes"
 
-        case .downloadResource(let url, _):
-            guard let gitHub, let data = try? await gitHub.fetchRaw(url) else { return nil }
-            downloaded[url] = data
+        case .downloadResource(let url, let path):
+            guard let gitHub else { throw CatalogError.malformed }
+            let data = try await gitHub.fetchRaw(url)
+            downloaded[DownloadCacheKey(source: url, path: path)] = data
             if let text = String(data: data, encoding: .utf8), !data.contains(0) {
                 return SimpleDiff.render(old: nil, new: text, maxLines: 40)
             }
             return "Binary file, \(data.count) bytes"
 
         case .forgePayload(let kind, let description, let path):
-            guard let forge, let content = try? await forge.forge(kind, description: description) else { return nil }
-            forged[path] = content
+            guard let forge else { throw ForgeError.unavailable }
+            let content = try await forge.forge(kind, description: description)
+            forged[ForgeCacheKey(kind: kind, description: description, path: path)] = content
             let existing = try? await flipper.read(path: path, maxBytes: Self.maxReadBytes)
             return SimpleDiff.render(old: existing.flatMap { String(data: $0, encoding: .utf8) },
                                      new: content, maxLines: 60)

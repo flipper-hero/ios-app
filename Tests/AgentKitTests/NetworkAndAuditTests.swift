@@ -107,4 +107,16 @@ final class FileAuditLogTests: XCTestCase {
         let all = await log.load()
         XCTAssertTrue(all.isEmpty)
     }
+
+    func testFileAuditLogTrimsBeyondMaxEntries() async {
+        let url = temporaryURL()
+        defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let log = FileAuditLog(url: url)
+        for i in 0 ..< (FileAuditLog.maxStoredEntries + 5) {
+            await log.record(.init(tool: "t\(i)", summary: "s", risk: .low, decision: .auto, succeeded: true, detail: ""))
+        }
+        let stored = await log.load()
+        XCTAssertLessThanOrEqual(stored.count, FileAuditLog.maxStoredEntries)
+        XCTAssertEqual(stored.last?.tool, "t\(FileAuditLog.maxStoredEntries + 4)")
+    }
 }

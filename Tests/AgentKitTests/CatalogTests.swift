@@ -119,15 +119,27 @@ final class CatalogTests: XCTestCase {
     }
 
     func testGitHubSearchResultsAreFencedAndTaint() async throws {
-        let body = Data(#"{"items":[{"path":"remotes/tv.ir","repository":{"full_name":"a/b"},"html_url":"https://github.com/a/b/blob/main/remotes/tv.ir"}]}"#.utf8)
-        StubURLProtocol.routes = [("search/code", 200, body)]
+        let searchReposBody = Data(#"{"items":[{"full_name":"a/b","default_branch":"main"}]}"#.utf8)
+        let treeBody = Data(#"{"tree":[{"type":"blob","path":"remotes/samsung_tv.ir"}]}"#.utf8)
+        StubURLProtocol.routes = [
+            ("/search/repositories", 200, searchReposBody),
+            ("/repos/a/b/git/trees/main", 200, treeBody),
+        ]
         let ex = ToolExecutor(flipper: FakeFlipper(), gate: ScriptedGate(answer: true), audit: InMemoryAuditLog(),
                               gitHub: GitHubClient(session: StubURLProtocol.session()), nonce: "n1")
         let result = await ex.execute(ToolCall(id: "1", name: "github_search",
                                                arguments: #"{"query":"samsung tv","extension":"ir"}"#))
         XCTAssertTrue(result.content.contains("<<<FLIPPER_DATA"), "internet results are untrusted input")
-        XCTAssertTrue(result.content.contains("raw.githubusercontent.com/a/b/main/remotes/tv.ir"))
+        XCTAssertTrue(result.content.contains("raw.githubusercontent.com/a/b/main/remotes/samsung_tv.ir"))
         let tainted = await ex.isTainted
         XCTAssertTrue(tainted)
+    }
+
+    func testAuthenticatedGitHubSearchUsesCodeEndpointAndPreservesNestedBlob() async throws {
+        let body = Data(#"{"items":[{"path":"dir/blob/tv.ir","repository":{"full_name":"a/b"},"html_url":"https://github.com/a/b/blob/main/dir/blob/tv.ir"}]}"#.utf8)
+        StubURLProtocol.routes = [("/search/code", 200, body)]
+        let client = GitHubClient(session: StubURLProtocol.session(), token: "tok_test")
+        let hits = try await client.searchCode("samsung tv", fileExtension: "ir")
+        XCTAssertEqual(hits.first?.rawURL, "https://raw.githubusercontent.com/a/b/main/dir/blob/tv.ir")
     }
 }

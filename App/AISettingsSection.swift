@@ -18,6 +18,7 @@ struct AISettingsSection: View {
     }
     private var candidateKey: String {
         let entered = keyInput.trimmingCharacters(in: .whitespacesAndNewlines)
+        if model.isDemo { return entered }
         return entered.isEmpty ? KeychainStore.read(model.aiProvider.rawValue) ?? "" : entered
     }
 
@@ -93,6 +94,7 @@ struct AISettingsSection: View {
             if verified { Label("Connection verified", systemImage: "checkmark.circle.fill").foregroundStyle(Theme.ok) }
             if keyStored {
                 Button("Remove key", role: .destructive) {
+                    guard !model.isDemo else { return }
                     let status = KeychainStore.write("", account: model.aiProvider.rawValue)
                     guard status == errSecSuccess else {
                         error = String(localized: "Could not save the key (Keychain status \(status)). It is still in the field, nothing was lost.")
@@ -123,7 +125,7 @@ struct AISettingsSection: View {
         modelName = saved.model
         baseURL = saved.baseURL
         keyInput = ""
-        keyStored = model.hasAPIKey
+        keyStored = model.isDemo ? false : model.hasAPIKey
         verified = false
         error = nil
     }

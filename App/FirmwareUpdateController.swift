@@ -55,6 +55,7 @@ final class FirmwareUpdateController {
         state = .running(release: distribution.name, phase: .downloading, progress: 0)
         UIApplication.shared.isIdleTimerDisabled = true
         task = Task { [weak self] in
+            defer { UIApplication.shared.isIdleTimerDisabled = false }
             guard let self else { return }
             do {
                 let (release, url) = try await updater.latestPackageURL(for: distribution)
@@ -62,7 +63,9 @@ final class FirmwareUpdateController {
                 let data = try await updater.download(url) { value in
                     Task { @MainActor [weak self] in self?.report(release: release, phase: .downloading, progress: value) }
                 }
-                let package = try FirmwareUpdatePackage(release: release, entries: TarGz.extract(data))
+                let package = try await Task.detached(priority: .userInitiated) {
+                    try FirmwareUpdatePackage(release: release, entries: TarGz.extract(data))
+                }.value
                 AppLog.info("firmware package \(package.folder): \(package.files.count) files, \(package.totalBytes) bytes")
                 try await FirmwareUpdater.install(package, on: client, phase: { phase in
                     Task { @MainActor [weak self] in
@@ -79,7 +82,6 @@ final class FirmwareUpdateController {
                 AppLog.error("firmware update failed: \(error)")
                 self.state = .failed("\(error)")
             }
-            UIApplication.shared.isIdleTimerDisabled = false
         }
         return String(localized: "Started updating \(distribution.name) in the background. It downloads, uploads about 12 MB over Bluetooth (15 to 25 minutes), then the Flipper installs it and restarts.")
     }
@@ -106,7 +108,8 @@ final class FirmwareUpdateController {
     /// Called after reconnecting, to confirm the version that is now running.
     func deviceReconnected(firmwareVersion: String?) {
         guard case .waitingForRestart(let release) = state else { return }
-        if let version = firmwareVersion, version.lowercased().contains(release.lowercased()) {
+        if let version = firmwareVersion,
+           FirmwareUpdateChecker.compare(version, release) == false || version.lowercased().contains(release.lowercased()) {
             state = .finished(String(localized: "Installed \(release). The Flipper is running \(version)."))
         } else {
             state = .finished(String(localized: "The Flipper is back and reports \(firmwareVersion ?? String(localized: "an unknown version")). Expected \(release)."))

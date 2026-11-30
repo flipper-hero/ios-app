@@ -104,19 +104,25 @@ extension FlipperRPCClient {
     public func captureScreen(timeout: Duration = .seconds(5)) async throws -> FlipperScreenFrame {
         let frames = screenFrames()
         try await acquireScreenStream()
-        defer { Task { await self.releaseScreenStream() } }
-        return try await withThrowingTaskGroup(of: FlipperScreenFrame?.self) { group in
-            group.addTask {
-                for await frame in frames { return frame }
-                return nil
+        do {
+            let frame = try await withThrowingTaskGroup(of: FlipperScreenFrame?.self) { group in
+                group.addTask {
+                    for await frame in frames { return frame }
+                    return nil
+                }
+                group.addTask {
+                    try await Task.sleep(for: timeout)
+                    return nil
+                }
+                defer { group.cancelAll() }
+                guard let first = try await group.next(), let frame = first else { throw FlipperError.timeout }
+                return frame
             }
-            group.addTask {
-                try await Task.sleep(for: timeout)
-                return nil
-            }
-            defer { group.cancelAll() }
-            guard let first = try await group.next(), let frame = first else { throw FlipperError.timeout }
+            await releaseScreenStream()
             return frame
+        } catch {
+            await releaseScreenStream()
+            throw error
         }
     }
 

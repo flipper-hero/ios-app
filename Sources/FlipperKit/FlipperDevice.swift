@@ -42,16 +42,22 @@ extension FlipperRPCClient {
         do {
             _ = try await call(.appLoadFileRequest(load), timeout: .seconds(30))
         } catch {
-            try? await exitApp()
+            await exitAppIgnoringCancellation()
             throw error
         }
+    }
+
+    private func exitAppIgnoringCancellation() async {
+        await Task.detached { [weak self] in
+            _ = try? await self?.exitApp()
+        }.value
     }
 
     public func exitApp() async throws {
         _ = try await call(.appExitRequest(PBApp_AppExitRequest()), timeout: .seconds(15))
     }
 
-    /// Loads a file and emulates it until `stop()` on the returned handle is called, or the timeout expires.
+    /// Loads a file and starts emulation until `exitApp()` is called.
     /// Used for NFC, RFID and iButton, where loading alone starts emulation.
     public func emulate(_ app: FlipperApp, path: String) async throws {
         try await openInRPCMode(app, path: path)
@@ -69,7 +75,7 @@ extension FlipperRPCClient {
             try await Task.sleep(for: hold)
             _ = try await call(.appButtonReleaseRequest(PBApp_AppButtonReleaseRequest()), timeout: .seconds(20))
         } catch {
-            try? await exitApp()
+            await exitAppIgnoringCancellation()
             throw error
         }
         try await exitApp()
@@ -79,6 +85,9 @@ extension FlipperRPCClient {
     /// a press on the Flipper itself, which we deliberately do not automate.
     public func loadBadKeyboardScript(path: String) async throws {
         let normalized = try FlipperPath.normalize(path)
+        guard normalized.lowercased().hasSuffix(".txt") else {
+            throw FlipperError.invalidPath("BadKB expects a .txt script")
+        }
         _ = try await stat(path: normalized)
         var start = PBApp_StartRequest()
         start.name = FlipperApp.badKeyboard.rawValue

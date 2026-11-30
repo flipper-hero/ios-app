@@ -20,6 +20,7 @@ public actor FlipperRPCClient {
     private var readerTask: Task<Void, Never>?
     private var nextID: UInt32 = 1
     private var pending: [UInt32: Pending] = [:]
+    private var cancelledIDs: Set<UInt32> = []
     /// Results of pipelined requests that finished before they were awaited.
     private var completed: [UInt32: Result<[PB_Main], Error>] = [:]
     private var busy = false
@@ -70,6 +71,8 @@ public actor FlipperRPCClient {
         readerTask?.cancel()
         readerTask = nil
         failAll(FlipperError.notConnected)
+        closedContinuation.yield()
+        closedContinuation.finish()
         await transport.close()
     }
 
@@ -83,12 +86,16 @@ public actor FlipperRPCClient {
         progress: (@Sendable (Int, Int) -> Void)? = nil
     ) async throws -> [PB_Main] {
         precondition(!contents.isEmpty, "at least one request message is required")
+        try Task.checkCancellation()
         await acquire()
         defer { release() }
+        try Task.checkCancellation()
 
         let id = takeID()
+        defer { cancelledIDs.remove(id) }
 
         var frames: [Data] = []
+        frames.reserveCapacity(contents.count)
         for (index, content) in contents.enumerated() {
             var message = PB_Main()
             message.commandID = id
@@ -101,6 +108,10 @@ public actor FlipperRPCClient {
         let total = frames.count
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
+                if cancelledIDs.remove(id) != nil || Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                    return
+                }
                 let timeoutTask = Task { [weak self] in
                     try? await Task.sleep(for: limit)
                     await self?.finish(id, .failure(FlipperError.timeout))
@@ -120,7 +131,15 @@ public actor FlipperRPCClient {
                 }
             }
         } onCancel: {
-            Task { [weak self] in await self?.finish(id, .failure(CancellationError())) }
+            Task { [weak self] in await self?.cancelRequest(id) }
+        }
+    }
+
+    private func cancelRequest(_ id: UInt32) {
+        if pending[id] != nil {
+            finish(id, .failure(CancellationError()))
+        } else {
+            cancelledIDs.insert(id)
         }
     }
 
@@ -136,8 +155,10 @@ public actor FlipperRPCClient {
     /// The Flipper handles them in order, so a short sequence such as a button press costs one
     /// round trip instead of one per message.
     public func callPipelined(_ contents: [PB_Main.OneOf_Content], timeout: Duration? = nil) async throws {
+        try Task.checkCancellation()
         await acquire()
         defer { release() }
+        try Task.checkCancellation()
         let limit = timeout ?? defaultTimeout
         var ids: [UInt32] = []
         var data = Data()
@@ -151,6 +172,7 @@ public actor FlipperRPCClient {
         }
         defer {
             for id in ids {
+                cancelledIDs.remove(id)
                 completed.removeValue(forKey: id)
                 pending.removeValue(forKey: id)?.timeoutTask?.cancel()
             }
@@ -168,14 +190,20 @@ public actor FlipperRPCClient {
 
     private func response(for id: UInt32) async throws -> [PB_Main] {
         if let result = completed.removeValue(forKey: id) { return try result.get() }
-        return try await withCheckedThrowingContinuation { continuation in
-            if let result = completed.removeValue(forKey: id) {
-                continuation.resume(with: result)
-            } else if pending[id] != nil {
-                pending[id]?.continuation = continuation
-            } else {
-                continuation.resume(throwing: FlipperError.notConnected)
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                if let result = completed.removeValue(forKey: id) {
+                    continuation.resume(with: result)
+                } else if cancelledIDs.remove(id) != nil || Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                } else if pending[id] != nil {
+                    pending[id]?.continuation = continuation
+                } else {
+                    continuation.resume(throwing: FlipperError.notConnected)
+                }
             }
+        } onCancel: {
+            Task { [weak self] in await self?.cancelRequest(id) }
         }
     }
 
@@ -239,8 +267,12 @@ public actor FlipperRPCClient {
     }
 
     private func failAll(_ error: Error) {
+        cancelledIDs.removeAll()
         for id in Array(pending.keys) { finish(id, .failure(error)) }
         if error as? FlipperError == .notConnected {
+            screenStreamUsers = 0
+            screenStreamStartTask?.cancel()
+            screenStreamStartTask = nil
             for subscriber in unsolicitedSubscribers.values { subscriber.finish() }
             unsolicitedSubscribers.removeAll()
         }
@@ -249,25 +281,51 @@ public actor FlipperRPCClient {
     // MARK: - Screen stream reference counting
 
     private var screenStreamUsers = 0
+    private var screenStreamStartTask: Task<Void, Error>?
 
-    /// Starts the firmware's screen stream for the first user; later users share it.
+    /// Starts the firmware's screen stream for the first user; later users await the same startup.
     public func acquireScreenStream() async throws {
         screenStreamUsers += 1
-        guard screenStreamUsers == 1 else { return }
-        do {
-            _ = try await call(.guiStartScreenStreamRequest(PBGui_StartScreenStreamRequest()))
-        } catch FlipperError.rpc(let status) where status.contains("VirtualDisplayAlreadyStarted") || status.contains("virtualDisplayAlreadyStarted") {
-            // Left running by an earlier session; that is fine.
-        } catch {
-            screenStreamUsers -= 1
-            throw error
+        if screenStreamUsers == 1 {
+            let startTask = Task { [weak self] in
+                guard let self else { throw FlipperError.notConnected }
+                do {
+                    _ = try await self.call(.guiStartScreenStreamRequest(PBGui_StartScreenStreamRequest()))
+                } catch FlipperError.rpc(let status) where status.contains("VirtualDisplayAlreadyStarted") || status.contains("virtualDisplayAlreadyStarted") {
+                    // Left running by an earlier session; that is fine.
+                }
+            }
+            screenStreamStartTask = startTask
+            do {
+                try await startTask.value
+                screenStreamStartTask = nil
+            } catch {
+                screenStreamStartTask = nil
+                screenStreamUsers = max(0, screenStreamUsers - 1)
+                throw error
+            }
+        } else if let inFlight = screenStreamStartTask {
+            do {
+                try await inFlight.value
+            } catch {
+                screenStreamUsers = max(0, screenStreamUsers - 1)
+                throw error
+            }
         }
     }
 
-    /// Stops the stream when the last user is done.
+    /// Stops the stream when the last user is done. Runs uncancelled so task cancellation still stops the Flipper stream.
     public func releaseScreenStream() async {
         guard screenStreamUsers > 0 else { return }
         screenStreamUsers -= 1
+        guard screenStreamUsers == 0 else { return }
+        screenStreamStartTask = nil
+        await Task.detached { [weak self] in
+            await self?.stopScreenStreamIfUnused()
+        }.value
+    }
+
+    private func stopScreenStreamIfUnused() async {
         guard screenStreamUsers == 0 else { return }
         _ = try? await call(.guiStopScreenStreamRequest(PBGui_StopScreenStreamRequest()))
     }

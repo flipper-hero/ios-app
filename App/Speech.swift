@@ -71,8 +71,8 @@ final class VoiceInput {
     func stop() {
         if engine.isRunning {
             engine.stop()
-            engine.inputNode.removeTap(onBus: 0)
         }
+        engine.inputNode.removeTap(onBus: 0)
         request?.endAudio()
         task?.cancel()
         request = nil
@@ -93,8 +93,34 @@ final class VoiceInput {
 /// Reads assistant replies aloud with the system voice. On-device, so it costs nothing.
 @MainActor @Observable
 final class Speaker {
+    private final class SynthesizerDelegate: NSObject, AVSpeechSynthesizerDelegate {
+        let onFinished: @Sendable () -> Void
+        init(onFinished: @escaping @Sendable () -> Void) { self.onFinished = onFinished }
+
+        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+            onFinished()
+        }
+
+        func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+            onFinished()
+        }
+    }
+
     private let synthesizer = AVSpeechSynthesizer()
+    private var delegate: SynthesizerDelegate?
     var isSpeaking = false
+
+    init() {
+        let delegate = SynthesizerDelegate { [weak self] in
+            Task { @MainActor [weak self] in
+                guard let self, !self.synthesizer.isSpeaking else { return }
+                self.isSpeaking = false
+                try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+            }
+        }
+        self.delegate = delegate
+        synthesizer.delegate = delegate
+    }
 
     func speak(_ text: String) {
         stop()
@@ -104,13 +130,14 @@ final class Speaker {
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: cleaned)
         utterance.voice = Self.voice(for: cleaned)
-        synthesizer.speak(utterance)
         isSpeaking = true
+        synthesizer.speak(utterance)
     }
 
     func stop() {
         if synthesizer.isSpeaking { synthesizer.stopSpeaking(at: .immediate) }
         isSpeaking = false
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
     /// The agent answers in whatever language the user wrote, which need not be the phone's.

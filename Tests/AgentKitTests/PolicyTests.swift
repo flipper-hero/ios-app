@@ -108,4 +108,20 @@ final class PolicyTests: XCTestCase {
         XCTAssertNil(parsed.content)
         XCTAssertThrowsError(try ChatCompletionsClient.parseResponse(Data("{}".utf8)))
     }
+
+    func testAnyRootNormalizedKeysAndSensitiveRenameBlocked() {
+        XCTAssertEqual(RiskAssessor.assess(.listDirectory(path: "/any")).level, .blocked)
+        XCTAssertEqual(RiskAssessor.assess(.readFile(path: "/any/secret.txt")).level, .blocked)
+        XCTAssertEqual(RiskAssessor.assess(.readFile(path: "/ext/private.key/")).level, .blocked)
+        XCTAssertEqual(RiskAssessor.assess(.rename(from: "/ext/private.pem", to: "/ext/note.txt")).level, .blocked)
+        XCTAssertEqual(RiskAssessor.assess(.rename(from: "/ext/note.txt", to: "/ext/copy.key")).level, .blocked)
+    }
+
+    func testAI2342SetsDefaultMaxTokens() throws {
+        let endpoint = try AIProvider.ai2342.validatedBaseURL(AIProvider.ai2342.baseURL).appendingPathComponent("chat/completions")
+        let client = ChatCompletionsClient(apiKey: "k", model: "glm-5", endpoint: endpoint, provider: .ai2342)
+        let body = try client.makeRequestBody(messages: [ChatMessage(role: .user, content: "hi")], tools: [])
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: body) as? [String: Any])
+        XCTAssertEqual(json["max_tokens"] as? Int, 8192)
+    }
 }

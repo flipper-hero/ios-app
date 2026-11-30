@@ -142,7 +142,7 @@ public enum PayloadKind: String, Sendable, CaseIterable {
     }
 }
 
-public enum ForgeError: Error, CustomStringConvertible {
+public enum ForgeError: Error, CustomStringConvertible, LocalizedError {
     case unavailable
     case empty
     case wrongFormat(String)
@@ -154,6 +154,8 @@ public enum ForgeError: Error, CustomStringConvertible {
         case .wrongFormat(let why): L("The generated file does not look valid: \(why)")
         }
     }
+
+    public var errorDescription: String? { description }
 }
 
 /// Generates Flipper file contents from a natural-language description, using the same model

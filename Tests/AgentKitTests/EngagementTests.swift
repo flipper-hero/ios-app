@@ -221,6 +221,7 @@ final class EngagementTests: XCTestCase {
         let report = try ToolInvocation(name: "generate_engagement_report", arguments: "{}")
         XCTAssertEqual(report, .generateEngagementReport(limit: 200))
         let raw = try ToolInvocation(name: "rpc_raw", arguments: #"{"request":"{}"}"#)
-        XCTAssertEqual(raw.summary, "Send the raw device command request")
+        let command = "request"
+        XCTAssertEqual(raw.summary, L("Send the raw device command \(command)"))
     }
 }
