@@ -1,1622 +1,1622 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Usage analytics": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usage analytics"
+    "Usage analytics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage analytics"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nutzungsstatistik"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsstatistik"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiques d’utilisation"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiques d’utilisation"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estadísticas de uso"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estadísticas de uso"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estatísticas de uso"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estatísticas de uso"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistiche di utilizzo"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiche di utilizzo"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Статистика использования"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статистика использования"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Статистика використання"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статистика використання"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statystyki użytkowania"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statystyki użytkowania"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kullanım istatistikleri"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım istatistikleri"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إحصاءات الاستخدام"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إحصاءات الاستخدام"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "उपयोग के आँकड़े"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उपयोग के आँकड़े"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用统计"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用统计"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "利用統計"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用統計"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사용 통계"
-          }
-        }
-      }
-    },
-    "Share usage statistics": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Share usage statistics"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nutzungsstatistik teilen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Partager les statistiques d’utilisation"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartir estadísticas de uso"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartilhar estatísticas de uso"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Condividi statistiche di utilizzo"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Делиться статистикой использования"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ділитися статистикою використання"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Udostępniaj statystyki użytkowania"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kullanım istatistiklerini paylaş"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مشاركة إحصاءات الاستخدام"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "उपयोग के आँकड़े साझा करें"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "分享使用统计"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "利用統計を共有"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "사용 통계 공유"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용 통계"
           }
         }
       }
     },
-    "Optional Rybbit analytics at stats.2342.dev help us improve FlipperHero. We send screen names, basic usage events, app version and edition. A random session ID resets when the app restarts. Rybbit also receives your IP address and iOS version. Chat text, photos, Flipper names, files and API keys stay out of analytics. Off by default; change this anytime.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optional Rybbit analytics at stats.2342.dev help us improve FlipperHero. We send screen names, basic usage events, app version and edition. A random session ID resets when the app restarts. Rybbit also receives your IP address and iOS version. Chat text, photos, Flipper names, files and API keys stay out of analytics. Off by default; change this anytime."
+    "Share usage statistics" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share usage statistics"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Optionale Rybbit-Statistiken auf stats.2342.dev helfen uns, FlipperHero zu verbessern. Wir senden Bildschirmnamen, grundlegende Nutzungsereignisse, App-Version und Edition. Eine zufällige Sitzungs-ID wird bei jedem App-Neustart erneuert. Rybbit erhält auch deine IP-Adresse und iOS-Version. Chat-Texte, Fotos, Flipper-Namen, Dateien und API-Schlüssel werden nicht erfasst. Standardmäßig ausgeschaltet; jederzeit änderbar."
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nutzungsstatistik teilen"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les statistiques Rybbit facultatives sur stats.2342.dev nous aident à améliorer FlipperHero. Nous envoyons les noms des écrans, les événements d’utilisation de base, la version et l’édition de l’application. Un identifiant de session aléatoire change à chaque redémarrage. Rybbit reçoit aussi votre adresse IP et votre version iOS. Les conversations, photos, noms du Flipper, fichiers et clés API sont exclus. Désactivé par défaut ; modifiable à tout moment."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager les statistiques d’utilisation"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Las estadísticas opcionales de Rybbit en stats.2342.dev nos ayudan a mejorar FlipperHero. Enviamos nombres de pantallas, eventos básicos de uso, versión y edición de la app. Un identificador aleatorio de sesión cambia al reiniciar la app. Rybbit también recibe tu dirección IP y versión de iOS. No se incluyen chats, fotos, nombres del Flipper, archivos ni claves API. Desactivado por defecto; puedes cambiarlo cuando quieras."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir estadísticas de uso"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As estatísticas opcionais do Rybbit em stats.2342.dev ajudam a melhorar o FlipperHero. Enviamos nomes de telas, eventos básicos de uso, versão e edição do app. Um ID aleatório de sessão muda ao reiniciar o app. O Rybbit também recebe seu endereço IP e versão do iOS. Chats, fotos, nomes do Flipper, arquivos e chaves de API ficam de fora. Desativado por padrão; altere quando quiser."
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar estatísticas de uso"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le statistiche facoltative Rybbit su stats.2342.dev ci aiutano a migliorare FlipperHero. Inviamo nomi delle schermate, eventi di utilizzo di base, versione ed edizione dell’app. Un ID di sessione casuale cambia a ogni riavvio. Rybbit riceve anche indirizzo IP e versione iOS. Chat, foto, nomi del Flipper, file e chiavi API sono esclusi. Disattivato per impostazione predefinita; modificabile in qualsiasi momento."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi statistiche di utilizzo"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Необязательная аналитика Rybbit на stats.2342.dev помогает улучшать FlipperHero. Мы отправляем названия экранов, базовые события использования, версию и редакцию приложения. Случайный ID сеанса меняется при каждом перезапуске. Rybbit также получает IP-адрес и версию iOS. Тексты чатов, фотографии, имена Flipper, файлы и API-ключи не передаются. По умолчанию выключено; настройку можно изменить в любое время."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Делиться статистикой использования"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Необов’язкова аналітика Rybbit на stats.2342.dev допомагає покращувати FlipperHero. Ми надсилаємо назви екранів, базові події використання, версію та редакцію застосунку. Випадковий ID сеансу змінюється після кожного перезапуску. Rybbit також отримує IP-адресу й версію iOS. Чати, фото, назви Flipper, файли та API-ключі не передаються. Типово вимкнено; налаштування можна змінити будь-коли."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ділитися статистикою використання"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opcjonalne statystyki Rybbit na stats.2342.dev pomagają ulepszać FlipperHero. Wysyłamy nazwy ekranów, podstawowe zdarzenia użytkowania, wersję i edycję aplikacji. Losowy ID sesji zmienia się przy każdym ponownym uruchomieniu. Rybbit otrzymuje też adres IP i wersję iOSa. Czaty, zdjęcia, nazwy Flippera, pliki i klucze API są pomijane. Domyślnie wyłączone; ustawienie można zmienić w dowolnej chwili."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udostępniaj statystyki użytkowania"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "stats.2342.dev üzerindeki isteğe bağlı Rybbit istatistikleri FlipperHero uygulamasını geliştirmemize yardımcı olur. Ekran adları, temel kullanım olayları, uygulama sürümü ve edisyonu gönderilir. Rastgele oturum kimliği her yeniden başlatmada değişir. Rybbit ayrıca IP adresinizi ve iOS sürümünüzü alır. Sohbetler, fotoğraflar, Flipper adları, dosyalar ve API anahtarları gönderilmez. Varsayılan olarak kapalıdır; istediğiniz zaman değiştirebilirsiniz."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kullanım istatistiklerini paylaş"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تساعدنا إحصاءات Rybbit الاختيارية على stats.2342.dev في تحسين FlipperHero. نرسل أسماء الشاشات وأحداث الاستخدام الأساسية وإصدار التطبيق ونسخته. يتغير معرّف الجلسة العشوائي عند كل إعادة تشغيل. يتلقى Rybbit أيضًا عنوان IP وإصدار iOS. لا تُرسل نصوص الدردشة أو الصور أو أسماء Flipper أو الملفات أو مفاتيح API. الميزة متوقفة افتراضيًا ويمكن تغييرها في أي وقت."
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مشاركة إحصاءات الاستخدام"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "stats.2342.dev पर वैकल्पिक Rybbit आँकड़े FlipperHero को बेहतर बनाने में मदद करते हैं। हम स्क्रीन के नाम, बुनियादी उपयोग घटनाएँ, ऐप संस्करण और एडिशन भेजते हैं। ऐप दोबारा शुरू होने पर रैंडम सत्र ID बदल जाती है। Rybbit को आपका IP पता और iOS संस्करण भी मिलता है। चैट, फ़ोटो, Flipper के नाम, फ़ाइलें और API कुंजियाँ नहीं भेजी जातीं। यह सुविधा डिफ़ॉल्ट रूप से बंद है; कभी भी बदल सकते हैं।"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "उपयोग के आँकड़े साझा करें"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "stats.2342.dev 上的可选 Rybbit 统计帮助我们改进 FlipperHero。我们发送页面名称、基本使用事件、应用版本及版本类型。随机会话 ID 在每次应用重启时更换。Rybbit 还会收到您的 IP 地址和 iOS 版本。不会收集聊天文字、照片、Flipper 名称、文件或 API 密钥。默认关闭，可随时更改。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享使用统计"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "stats.2342.devの任意のRybbit統計は、FlipperHeroの改善に役立ちます。画面名、基本的な利用イベント、アプリのバージョンとエディションを送信します。ランダムなセッションIDはアプリの再起動ごとに変更されます。RybbitはIPアドレスとiOSのバージョンも受信します。チャット、写真、Flipper名、ファイル、APIキーは収集しません。初期設定はオフで、いつでも変更できます。"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "利用統計を共有"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "stats.2342.dev의 선택적 Rybbit 통계는 FlipperHero 개선에 도움이 됩니다. 화면 이름, 기본 사용 이벤트, 앱 버전 및 에디션을 보냅니다. 무작위 세션 ID는 앱을 다시 시작할 때마다 변경됩니다. Rybbit는 IP 주소와 iOS 버전도 받습니다. 채팅 내용, 사진, Flipper 이름, 파일 및 API 키는 수집하지 않습니다. 기본적으로 꺼져 있으며 언제든지 변경할 수 있습니다."
-          }
-        }
-      }
-    },
-    "Choose a model with tool calling. Images require vision support.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wähle ein Modell mit Werkzeugaufrufen. Für Bilder muss es Bildverarbeitung unterstützen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez un modèle avec appel d’outils. Les images nécessitent la prise en charge de la vision."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elige un modelo con llamadas a herramientas. Las imágenes requieren soporte de visión."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolha um modelo com chamadas de ferramentas. Imagens exigem suporte visual."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli un modello con chiamate agli strumenti. Le immagini richiedono supporto visivo."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выберите модель с вызовом инструментов. Для изображений нужна поддержка зрения."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Виберіть модель із викликом інструментів. Для зображень потрібна підтримка зору."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz model obsługujący wywołania narzędzi. Obrazy wymagają obsługi wizji."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Araç çağrılarını destekleyen bir model seçin. Görseller için görüntü desteği gerekir."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر نموذجًا يدعم استدعاء الأدوات. تتطلب الصور دعم الرؤية."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "टूल कॉल वाला मॉडल चुनें। चित्रों के लिए दृष्टि समर्थन आवश्यक है।"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请选择支持工具调用的模型。图片需要视觉支持。"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ツール呼び出しに対応したモデルを選んでください。画像には視覚機能が必要です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "도구 호출을 지원하는 모델을 선택하세요. 이미지에는 비전 지원이 필요합니다."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사용 통계 공유"
           }
         }
       }
     },
-    "Provider": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anbieter"
+    "Optional Rybbit analytics at stats.2342.dev help us improve FlipperHero. We send screen names, basic usage events, app version and edition. A random session ID resets when the app restarts. Rybbit also receives your IP address and iOS version. Chat text, photos, Flipper names, files and API keys stay out of analytics. Off by default; change this anytime." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional Rybbit analytics at stats.2342.dev help us improve FlipperHero. We send screen names, basic usage events, app version and edition. A random session ID resets when the app restarts. Rybbit also receives your IP address and iOS version. Chat text, photos, Flipper names, files and API keys stay out of analytics. Off by default; change this anytime."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fournisseur"
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionale Rybbit-Statistiken auf stats.2342.dev helfen uns, FlipperHero zu verbessern. Wir senden Bildschirmnamen, grundlegende Nutzungsereignisse, App-Version und Edition. Eine zufällige Sitzungs-ID wird bei jedem App-Neustart erneuert. Rybbit erhält auch deine IP-Adresse und iOS-Version. Chat-Texte, Fotos, Flipper-Namen, Dateien und API-Schlüssel werden nicht erfasst. Standardmäßig ausgeschaltet; jederzeit änderbar."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Proveedor"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les statistiques Rybbit facultatives sur stats.2342.dev nous aident à améliorer FlipperHero. Nous envoyons les noms des écrans, les événements d’utilisation de base, la version et l’édition de l’application. Un identifiant de session aléatoire change à chaque redémarrage. Rybbit reçoit aussi votre adresse IP et votre version iOS. Les conversations, photos, noms du Flipper, fichiers et clés API sont exclus. Désactivé par défaut ; modifiable à tout moment."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Provedor"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las estadísticas opcionales de Rybbit en stats.2342.dev nos ayudan a mejorar FlipperHero. Enviamos nombres de pantallas, eventos básicos de uso, versión y edición de la app. Un identificador aleatorio de sesión cambia al reiniciar la app. Rybbit también recibe tu dirección IP y versión de iOS. No se incluyen chats, fotos, nombres del Flipper, archivos ni claves API. Desactivado por defecto; puedes cambiarlo cuando quieras."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fornitore"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As estatísticas opcionais do Rybbit em stats.2342.dev ajudam a melhorar o FlipperHero. Enviamos nomes de telas, eventos básicos de uso, versão e edição do app. Um ID aleatório de sessão muda ao reiniciar o app. O Rybbit também recebe seu endereço IP e versão do iOS. Chats, fotos, nomes do Flipper, arquivos e chaves de API ficam de fora. Desativado por padrão; altere quando quiser."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Провайдер"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le statistiche facoltative Rybbit su stats.2342.dev ci aiutano a migliorare FlipperHero. Inviamo nomi delle schermate, eventi di utilizzo di base, versione ed edizione dell’app. Un ID di sessione casuale cambia a ogni riavvio. Rybbit riceve anche indirizzo IP e versione iOS. Chat, foto, nomi del Flipper, file e chiavi API sono esclusi. Disattivato per impostazione predefinita; modificabile in qualsiasi momento."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Провайдер"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необязательная аналитика Rybbit на stats.2342.dev помогает улучшать FlipperHero. Мы отправляем названия экранов, базовые события использования, версию и редакцию приложения. Случайный ID сеанса меняется при каждом перезапуске. Rybbit также получает IP-адрес и версию iOS. Тексты чатов, фотографии, имена Flipper, файлы и API-ключи не передаются. По умолчанию выключено; настройку можно изменить в любое время."
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dostawca"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Необов’язкова аналітика Rybbit на stats.2342.dev допомагає покращувати FlipperHero. Ми надсилаємо назви екранів, базові події використання, версію та редакцію застосунку. Випадковий ID сеансу змінюється після кожного перезапуску. Rybbit також отримує IP-адресу й версію iOS. Чати, фото, назви Flipper, файли та API-ключі не передаються. Типово вимкнено; налаштування можна змінити будь-коли."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sağlayıcı"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opcjonalne statystyki Rybbit na stats.2342.dev pomagają ulepszać FlipperHero. Wysyłamy nazwy ekranów, podstawowe zdarzenia użytkowania, wersję i edycję aplikacji. Losowy ID sesji zmienia się przy każdym ponownym uruchomieniu. Rybbit otrzymuje też adres IP i wersję iOSa. Czaty, zdjęcia, nazwy Flippera, pliki i klucze API są pomijane. Domyślnie wyłączone; ustawienie można zmienić w dowolnej chwili."
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المزوّد"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stats.2342.dev üzerindeki isteğe bağlı Rybbit istatistikleri FlipperHero uygulamasını geliştirmemize yardımcı olur. Ekran adları, temel kullanım olayları, uygulama sürümü ve edisyonu gönderilir. Rastgele oturum kimliği her yeniden başlatmada değişir. Rybbit ayrıca IP adresinizi ve iOS sürümünüzü alır. Sohbetler, fotoğraflar, Flipper adları, dosyalar ve API anahtarları gönderilmez. Varsayılan olarak kapalıdır; istediğiniz zaman değiştirebilirsiniz."
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "प्रदाता"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تساعدنا إحصاءات Rybbit الاختيارية على stats.2342.dev في تحسين FlipperHero. نرسل أسماء الشاشات وأحداث الاستخدام الأساسية وإصدار التطبيق ونسخته. يتغير معرّف الجلسة العشوائي عند كل إعادة تشغيل. يتلقى Rybbit أيضًا عنوان IP وإصدار iOS. لا تُرسل نصوص الدردشة أو الصور أو أسماء Flipper أو الملفات أو مفاتيح API. الميزة متوقفة افتراضيًا ويمكن تغييرها في أي وقت."
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提供商"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stats.2342.dev पर वैकल्पिक Rybbit आँकड़े FlipperHero को बेहतर बनाने में मदद करते हैं। हम स्क्रीन के नाम, बुनियादी उपयोग घटनाएँ, ऐप संस्करण और एडिशन भेजते हैं। ऐप दोबारा शुरू होने पर रैंडम सत्र ID बदल जाती है। Rybbit को आपका IP पता और iOS संस्करण भी मिलता है। चैट, फ़ोटो, Flipper के नाम, फ़ाइलें और API कुंजियाँ नहीं भेजी जातीं। यह सुविधा डिफ़ॉल्ट रूप से बंद है; कभी भी बदल सकते हैं।"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プロバイダー"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stats.2342.dev 上的可选 Rybbit 统计帮助我们改进 FlipperHero。我们发送页面名称、基本使用事件、应用版本及版本类型。随机会话 ID 在每次应用重启时更换。Rybbit 还会收到您的 IP 地址和 iOS 版本。不会收集聊天文字、照片、Flipper 名称、文件或 API 密钥。默认关闭，可随时更改。"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "제공업체"
-          }
-        }
-      }
-    },
-    "API key": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API-Schlüssel"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stats.2342.devの任意のRybbit統計は、FlipperHeroの改善に役立ちます。画面名、基本的な利用イベント、アプリのバージョンとエディションを送信します。ランダムなセッションIDはアプリの再起動ごとに変更されます。RybbitはIPアドレスとiOSのバージョンも受信します。チャット、写真、Flipper名、ファイル、APIキーは収集しません。初期設定はオフで、いつでも変更できます。"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clé API"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clave API"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chave API"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chiave API"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ключ API"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ключ API"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klucz API"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API anahtarı"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مفتاح API"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API कुंजी"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API 密钥"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API キー"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API 키"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stats.2342.dev의 선택적 Rybbit 통계는 FlipperHero 개선에 도움이 됩니다. 화면 이름, 기본 사용 이벤트, 앱 버전 및 에디션을 보냅니다. 무작위 세션 ID는 앱을 다시 시작할 때마다 변경됩니다. Rybbit는 IP 주소와 iOS 버전도 받습니다. 채팅 내용, 사진, Flipper 이름, 파일 및 API 키는 수집하지 않습니다. 기본적으로 꺼져 있으며 언제든지 변경할 수 있습니다."
           }
         }
       }
     },
-    "AI connection": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "KI-Verbindung"
+    "Choose a model with tool calling. Images require vision support." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Modell mit Werkzeugaufrufen. Für Bilder muss es Bildverarbeitung unterstützen."
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion IA"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un modèle avec appel d’outils. Les images nécessitent la prise en charge de la vision."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conexión de IA"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un modelo con llamadas a herramientas. Las imágenes requieren soporte de visión."
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conexão de IA"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolha um modelo com chamadas de ferramentas. Imagens exigem suporte visual."
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connessione IA"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un modello con chiamate agli strumenti. Le immagini richiedono supporto visivo."
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подключение ИИ"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите модель с вызовом инструментов. Для изображений нужна поддержка зрения."
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Підключення ШІ"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть модель із викликом інструментів. Для зображень потрібна підтримка зору."
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Połączenie z AI"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz model obsługujący wywołania narzędzi. Obrazy wymagają obsługi wizji."
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yapay zekâ bağlantısı"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Araç çağrılarını destekleyen bir model seçin. Görseller için görüntü desteği gerekir."
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اتصال الذكاء الاصطناعي"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختر نموذجًا يدعم استدعاء الأدوات. تتطلب الصور دعم الرؤية."
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI कनेक्शन"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "टूल कॉल वाला मॉडल चुनें। चित्रों के लिए दृष्टि समर्थन आवश्यक है।"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 连接"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请选择支持工具调用的模型。图片需要视觉支持。"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 接続"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ツール呼び出しに対応したモデルを選んでください。画像には視覚機能が必要です。"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 연결"
-          }
-        }
-      }
-    },
-    "Choose model": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modell auswählen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisir un modèle"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elegir modelo"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolher modelo"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scegli modello"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выбрать модель"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вибрати модель"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wybierz model"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Model seç"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختيار النموذج"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मॉडल चुनें"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择模型"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "モデルを選択"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모델 선택"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "도구 호출을 지원하는 모델을 선택하세요. 이미지에는 비전 지원이 필요합니다."
           }
         }
       }
     },
-    "Model ID": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modell-ID"
+    "Provider" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anbieter"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Identifiant du modèle"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fournisseur"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID del modelo"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proveedor"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID do modelo"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provedor"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID modello"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fornitore"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID модели"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Провайдер"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID моделі"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Провайдер"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ID modelu"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dostawca"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Model kimliği"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "معرّف النموذج"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المزوّد"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मॉडल ID"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रदाता"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "模型 ID"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供商"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "モデル ID"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダー"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모델 ID"
-          }
-        }
-      }
-    },
-    "API base URL": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API-Basis-URL"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "URL de base de l’API"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "URL base de la API"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "URL base da API"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "URL di base API"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Базовый URL API"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Базова URL-адреса API"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bazowy adres URL API"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API temel URL’si"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عنوان API الأساسي"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API बेस URL"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API 基础 URL"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API ベース URL"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API 기본 URL"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제공업체"
           }
         }
       }
     },
-    "Provider documentation": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dokumentation des Anbieters"
+    "API key" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Schlüssel"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Documentation du fournisseur"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé API"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Documentación del proveedor"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave API"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Documentação do provedor"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chave API"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Documentazione del fornitore"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave API"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Документация провайдера"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ API"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Документація провайдера"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ API"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dokumentacja dostawcy"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klucz API"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sağlayıcı belgeleri"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API anahtarı"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "وثائق المزوّد"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مفتاح API"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "प्रदाता के दस्तावेज़"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API कुंजी"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "提供商文档"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 密钥"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "プロバイダーのドキュメント"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API キー"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "제공업체 문서"
-          }
-        }
-      }
-    },
-    "Test and save": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testen und speichern"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tester et enregistrer"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probar y guardar"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testar e salvar"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifica e salva"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Проверить и сохранить"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Перевірити й зберегти"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przetestuj i zapisz"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test et ve kaydet"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختبار وحفظ"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "जाँचें और सहेजें"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "测试并保存"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "テストして保存"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "테스트 후 저장"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 키"
           }
         }
       }
     },
-    "Testing connection…": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbindung wird getestet…"
+    "AI connection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KI-Verbindung"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Test de la connexion…"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion IA"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Probando conexión…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexión de IA"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testando conexão…"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexão de IA"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verifica della connessione…"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione IA"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Проверка подключения…"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключение ИИ"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Перевірка підключення…"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключення ШІ"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Testowanie połączenia…"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połączenie z AI"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bağlantı test ediliyor…"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yapay zekâ bağlantısı"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ اختبار الاتصال…"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال الذكاء الاصطناعي"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कनेक्शन की जाँच हो रही है…"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI कनेक्शन"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在测试连接…"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 连接"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接続をテスト中…"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 接続"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "연결 테스트 중…"
-          }
-        }
-      }
-    },
-    "Connection verified": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verbindung geprüft"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion vérifiée"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conexión verificada"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Conexão verificada"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connessione verificata"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подключение проверено"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Підключення перевірено"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Połączenie sprawdzone"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bağlantı doğrulandı"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم التحقق من الاتصال"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कनेक्शन सत्यापित"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接已验证"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "接続を確認しました"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "연결 확인 완료"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI 연결"
           }
         }
       }
     },
-    "Loading models…": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modelle werden geladen…"
+    "Choose model" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modell auswählen"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chargement des modèles…"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un modèle"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cargando modelos…"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir modelo"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carregando modelos…"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escolher modelo"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caricamento modelli…"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli modello"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загрузка моделей…"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать модель"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Завантаження моделей…"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрати модель"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ładowanie modeli…"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wybierz model"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modeller yükleniyor…"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model seç"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ تحميل النماذج…"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختيار النموذج"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "मॉडल लोड हो रहे हैं…"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मॉडल चुनें"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在加载模型…"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择模型"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "モデルを読み込み中…"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルを選択"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "모델 로딩 중…"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델 선택"
           }
         }
       }
     },
-    "No matching models": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine passenden Modelle"
+    "Model ID" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modell-ID"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun modèle correspondant"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifiant du modèle"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay modelos coincidentes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID del modelo"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nenhum modelo correspondente"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID do modelo"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun modello corrispondente"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID modello"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подходящих моделей нет"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID модели"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Відповідних моделей немає"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID моделі"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Brak pasujących modeli"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID modelu"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eşleşen model yok"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model kimliği"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد نماذج مطابقة"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "معرّف النموذج"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कोई मेल खाता मॉडल नहीं"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मॉडल ID"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有匹配的模型"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "模型 ID"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一致するモデルはありません"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデル ID"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일치하는 모델 없음"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델 ID"
           }
         }
       }
     },
-    "Saving sends a short test message. Provider charges may apply. Each provider keeps its own key and model.": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beim Speichern wird eine kurze Testnachricht gesendet. Dabei können Kosten beim Anbieter entstehen. Jeder Anbieter behält seinen eigenen Schlüssel und sein Modell."
+    "API base URL" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API-Basis-URL"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L’enregistrement envoie un court message de test. Le fournisseur peut le facturer. Chaque fournisseur conserve sa clé et son modèle."
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL de base de l’API"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al guardar se envía un breve mensaje de prueba. El proveedor puede cobrar por él. Cada proveedor conserva su propia clave y modelo."
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL base de la API"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ao salvar, uma breve mensagem de teste é enviada. O provedor pode cobrar por isso. Cada provedor mantém sua própria chave e modelo."
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL base da API"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il salvataggio invia un breve messaggio di prova. Il fornitore può addebitare costi. Ogni fornitore mantiene la propria chiave e il proprio modello."
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL di base API"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "При сохранении отправляется короткое тестовое сообщение. Провайдер может взимать плату. У каждого провайдера сохраняются свой ключ и модель."
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Базовый URL API"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Під час збереження надсилається коротке тестове повідомлення. Провайдер може стягувати плату. Для кожного провайдера зберігаються власні ключ і модель."
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Базова URL-адреса API"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zapis wysyła krótką wiadomość testową. Dostawca może naliczyć opłatę. Każdy dostawca zachowuje własny klucz i model."
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bazowy adres URL API"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaydetme kısa bir test mesajı gönderir. Sağlayıcı ücret alabilir. Her sağlayıcı kendi anahtarını ve modelini saklar."
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API temel URL’si"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يرسل الحفظ رسالة اختبار قصيرة. قد يفرض المزوّد رسومًا. يُحفظ مفتاح ونموذج منفصلان لكل مزوّد."
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "عنوان API الأساسي"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सहेजने पर एक छोटा परीक्षण संदेश भेजा जाता है। प्रदाता शुल्क ले सकता है। हर प्रदाता की अपनी कुंजी और मॉडल अलग सहेजे जाते हैं।"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API बेस URL"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存时会发送一条简短的测试消息，提供商可能收费。每个提供商分别保存自己的密钥和模型。"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 基础 URL"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "保存時に短いテストメッセージを送信します。プロバイダーの料金が発生する場合があります。キーとモデルはプロバイダーごとに保存されます。"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API ベース URL"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "저장할 때 짧은 테스트 메시지를 보냅니다. 제공업체 요금이 발생할 수 있습니다. 키와 모델은 제공업체별로 저장됩니다."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API 기본 URL"
           }
         }
       }
     },
-    "Add your API key in Settings": {
-      "extractionState": "manual",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hinterlege deinen API-Schlüssel in den Einstellungen"
+    "Provider documentation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokumentation des Anbieters"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajoute ta clé API dans les Réglages"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentation du fournisseur"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Añade tu clave API en Ajustes"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentación del proveedor"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adicione sua chave API nos Ajustes"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentação do provedor"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiungi la tua chiave API nelle Impostazioni"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentazione del fornitore"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавьте свой ключ API в настройках"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Документация провайдера"
           }
         },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Додайте свій ключ API у Параметрах"
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Документація провайдера"
           }
         },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dodaj klucz API w Ustawieniach"
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokumentacja dostawcy"
           }
         },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API anahtarını Ayarlar’a ekle"
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sağlayıcı belgeleri"
           }
         },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أضف مفتاح API في الإعدادات"
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وثائق المزوّد"
           }
         },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "सेटिंग्स में अपनी API कुंजी जोड़ें"
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "प्रदाता के दस्तावेज़"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请在设置中添加 API 密钥"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提供商文档"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定で API キーを追加してください"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プロバイダーのドキュメント"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "설정에서 API 키를 추가하세요"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제공업체 문서"
+          }
+        }
+      }
+    },
+    "Test and save" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testen und speichern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester et enregistrer"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probar y guardar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testar e salvar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica e salva"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверить и сохранить"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірити й зберегти"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Przetestuj i zapisz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test et ve kaydet"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اختبار وحفظ"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "जाँचें और सहेजें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "测试并保存"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テストして保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "테스트 후 저장"
+          }
+        }
+      }
+    },
+    "Testing connection…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung wird getestet…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test de la connexion…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probando conexión…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testando conexão…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verifica della connessione…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверка подключения…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перевірка підключення…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testowanie połączenia…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantı test ediliyor…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ اختبار الاتصال…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्शन की जाँच हो रही है…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在测试连接…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続をテスト中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결 테스트 중…"
+          }
+        }
+      }
+    },
+    "Connection verified" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung geprüft"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion vérifiée"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexión verificada"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexão verificada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione verificata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключение проверено"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключення перевірено"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połączenie sprawdzone"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlantı doğrulandı"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم التحقق من الاتصال"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्शन सत्यापित"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接已验证"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続を確認しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결 확인 완료"
+          }
+        }
+      }
+    },
+    "Loading models…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modelle werden geladen…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chargement des modèles…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargando modelos…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregando modelos…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caricamento modelli…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка моделей…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завантаження моделей…"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ładowanie modeli…"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modeller yükleniyor…"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ تحميل النماذج…"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "मॉडल लोड हो रहे हैं…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在加载模型…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "モデルを読み込み中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모델 로딩 중…"
+          }
+        }
+      }
+    },
+    "No matching models" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine passenden Modelle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun modèle correspondant"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay modelos coincidentes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhum modelo correspondente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun modello corrispondente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подходящих моделей нет"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відповідних моделей немає"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brak pasujących modeli"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eşleşen model yok"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لا توجد نماذج مطابقة"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई मेल खाता मॉडल नहीं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有匹配的模型"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致するモデルはありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일치하는 모델 없음"
+          }
+        }
+      }
+    },
+    "Saving sends a short test message. Provider charges may apply. Each provider keeps its own key and model." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Speichern wird eine kurze Testnachricht gesendet. Dabei können Kosten beim Anbieter entstehen. Jeder Anbieter behält seinen eigenen Schlüssel und sein Modell."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’enregistrement envoie un court message de test. Le fournisseur peut le facturer. Chaque fournisseur conserve sa clé et son modèle."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al guardar se envía un breve mensaje de prueba. El proveedor puede cobrar por él. Cada proveedor conserva su propia clave y modelo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ao salvar, uma breve mensagem de teste é enviada. O provedor pode cobrar por isso. Cada provedor mantém sua própria chave e modelo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il salvataggio invia un breve messaggio di prova. Il fornitore può addebitare costi. Ogni fornitore mantiene la propria chiave e il proprio modello."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При сохранении отправляется короткое тестовое сообщение. Провайдер может взимать плату. У каждого провайдера сохраняются свой ключ и модель."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під час збереження надсилається коротке тестове повідомлення. Провайдер може стягувати плату. Для кожного провайдера зберігаються власні ключ і модель."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapis wysyła krótką wiadomość testową. Dostawca może naliczyć opłatę. Każdy dostawca zachowuje własny klucz i model."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydetme kısa bir test mesajı gönderir. Sağlayıcı ücret alabilir. Her sağlayıcı kendi anahtarını ve modelini saklar."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يرسل الحفظ رسالة اختبار قصيرة. قد يفرض المزوّد رسومًا. يُحفظ مفتاح ونموذج منفصلان لكل مزوّد."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सहेजने पर एक छोटा परीक्षण संदेश भेजा जाता है। प्रदाता शुल्क ले सकता है। हर प्रदाता की अपनी कुंजी और मॉडल अलग सहेजे जाते हैं।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存时会发送一条简短的测试消息，提供商可能收费。每个提供商分别保存自己的密钥和模型。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存時に短いテストメッセージを送信します。プロバイダーの料金が発生する場合があります。キーとモデルはプロバイダーごとに保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장할 때 짧은 테스트 메시지를 보냅니다. 제공업체 요금이 발생할 수 있습니다. 키와 모델은 제공업체별로 저장됩니다."
+          }
+        }
+      }
+    },
+    "Add your API key in Settings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinterlege deinen API-Schlüssel in den Einstellungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajoute ta clé API dans les Réglages"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Añade tu clave API en Ajustes"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adicione sua chave API nos Ajustes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi la tua chiave API nelle Impostazioni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте свой ключ API в настройках"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додайте свій ключ API у Параметрах"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dodaj klucz API w Ustawieniach"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API anahtarını Ayarlar’a ekle"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أضف مفتاح API في الإعدادات"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "सेटिंग्स में अपनी API कुंजी जोड़ें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在设置中添加 API 密钥"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定で API キーを追加してください"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정에서 API 키를 추가하세요"
           }
         }
       }
@@ -21291,6 +21291,1906 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此固件（未知发行版）"
+          }
+        }
+      }
+    },
+    "Proxmark 5" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Could not read PM5 status: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not read PM5 status: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5-Status konnte nicht gelesen werden: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire l’état du PM5 : %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer el estado del PM5: %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler o estado do PM5: %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere lo stato del PM5: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать статус PM5: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося прочитати статус PM5: %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie można odczytać statusu PM5: %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 durumu okunamadı: %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تعذرت قراءة حالة PM5: %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 स्थिति पढ़ी नहीं जा सकी: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 PM5 状态：%@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 の状態を読み取れませんでした: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 상태를 읽을 수 없습니다: %@"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Alert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alert"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerte"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alerta"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avviso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сигнал"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alarm"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uyarı"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تنبيه"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अलर्ट"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "提示音"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知音"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Bluetooth" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bluetooth"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Stop PM5 scan" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop PM5 scan"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5-Suche stoppen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrêter la recherche PM5"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detener búsqueda PM5"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar busca do PM5"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interrompi ricerca PM5"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить поиск PM5"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зупинити пошук PM5"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatrzymaj skanowanie PM5"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 taramasını durdur"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إيقاف البحث عن PM5"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 स्कैन रोकें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止扫描 PM5"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 のスキャンを停止"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 검색 중지"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Scan Proxmark 5 (Bluetooth)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan Proxmark 5 (Bluetooth)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 suchen (Bluetooth)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher Proxmark 5 (Bluetooth)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar Proxmark 5 (Bluetooth)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Procurar Proxmark 5 (Bluetooth)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca Proxmark 5 (Bluetooth)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найти Proxmark 5 (Bluetooth)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Знайти Proxmark 5 (Bluetooth)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skanuj Proxmark 5 (Bluetooth)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 Tara (Bluetooth)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "البحث عن Proxmark 5 (بلوتوث)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 स्कैन करें (ब्लूटूथ)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "扫描 Proxmark 5（蓝牙）"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 をスキャン (Bluetooth)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 스캔 (블루투스)"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "PM5 Wi-Fi host[:port]" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 Wi-Fi host[:port]"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 WLAN-Host[:Port]"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hôte Wi-Fi PM5[:port]"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host Wi-Fi PM5[:puerto]"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host Wi-Fi PM5[:porta]"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host Wi-Fi PM5[:porta]"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хост Wi-Fi PM5[:порт]"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хост Wi-Fi PM5[:порт]"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Host Wi-Fi PM5[:port]"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 Wi-Fi ana bilgisayarı[:port]"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مضيف Wi-Fi لجهاز PM5[:المنفذ]"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 Wi-Fi होस्ट[:पोर्ट]"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 Wi-Fi 主机[:端口]"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 Wi-Fi ホスト[:ポート]"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PM5 Wi-Fi 호스트[:포트]"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Connect" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connetti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключити"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bağlan"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصال"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कनेक्ट करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Connect to a Flipper or Proxmark 5 first (Device tab)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to a Flipper or Proxmark 5 first (Device tab)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde zuerst einen Flipper oder Proxmark 5 (Tab „Gerät“)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez d’abord un Flipper ou un Proxmark 5 (onglet Appareil)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta primero un Flipper o Proxmark 5 (pestaña Dispositivo)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecte um Flipper ou Proxmark 5 primeiro (aba Dispositivo)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega prima un Flipper o Proxmark 5 (scheda Dispositivo)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала подключите Flipper или Proxmark 5 (вкладка «Устройство»)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Спочатку підключіть Flipper або Proxmark 5 (вкладка «Пристрій»)"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najpierw połącz się z Flipperem lub Proxmark 5 (karta Urządzenie)"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Önce bir Flipper veya Proxmark 5 bağlayın (Aygıt sekmesi)"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "اتصل أولاً بجهاز Flipper أو Proxmark 5 (تبويب الجهاز)"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "पहले Flipper या Proxmark 5 कनेक्ट करें (डिवाइस टैब)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先连接 Flipper 或 Proxmark 5（设备标签页）"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先に Flipper または Proxmark 5 に接続してください（「デバイス」タブ）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "먼저 Flipper 또는 Proxmark 5에 연결하세요 (기기 탭)"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Proxmark 5 connection was lost" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 connection was lost"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung zum Proxmark 5 wurde getrennt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion au Proxmark 5 a été perdue"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se perdió la conexión con el Proxmark 5"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A conexão com o Proxmark 5 foi perdida"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione al Proxmark 5 interrotta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Соединение с Proxmark 5 потеряно"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "З’єднання з Proxmark 5 втрачено"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utracono połączenie z Proxmark 5"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 bağlantısı kesildi"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تم فقدان الاتصال بجهاز Proxmark 5"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 से कनेक्शन टूट गया"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与 Proxmark 5 的连接已断开"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 との接続が切断されました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 연결이 끊어졌습니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "Flipper Bridge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper Bridge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper-Bridge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pont Flipper"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puente Flipper"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponte Flipper"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bridge Flipper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мост Flipper"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Міст Flipper"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostek Flipper"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper Köprüsü"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جسر Flipper"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper ब्रिज"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper 桥接"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper ブリッジ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper 브리지"
+          }
+        }
+      }
+    },
+    "Connect via Flipper Bridge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect via Flipper Bridge"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über Flipper-Bridge verbinden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecter via le pont Flipper"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar mediante puente Flipper"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectar via ponte Flipper"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega tramite bridge Flipper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить через мост Flipper"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Підключити через міст Flipper"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Połącz przez mostek Flipper"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper Köprüsü üzerinden bağlan"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الاتصال عبر جسر Flipper"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper ब्रिज से कनेक्ट करें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通过 Flipper 桥接连接"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper ブリッジで接続"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flipper 브리지로 연결"
+          }
+        }
+      }
+    },
+    "Tune" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tune"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accord"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sintonía"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sintonia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sintonia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замер"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Замір"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strojenie"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayar"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الموالفة"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्यून"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "调谐"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同調"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "튜닝"
+          }
+        }
+      }
+    },
+    "Read 14A" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read 14A"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "14A lesen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire 14A"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer 14A"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ler 14A"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leggi 14A"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтение 14A"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читати 14A"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Czytaj 14A"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "14A Oku"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "قراءة 14A"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "14A पढ़ें"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取 14A"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "14A 読取"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "14A 읽기"
+          }
+        }
+      }
+    },
+    "Antennas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antennas"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antennen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antennes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antenas"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antenas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antenne"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Антенны"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Антени"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteny"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antenler"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الهوائيات"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एंटेना"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天线"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アンテナ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안테나"
+          }
+        }
+      }
+    },
+    "Wireless" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wireless"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sans fil"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inalámbrico"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem fio"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wireless"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Связь"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зв’язок"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Łączność"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kablosuz"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لاسلكي"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "वायरलेस"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无线"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワイヤレス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무선"
+          }
+        }
+      }
+    },
+    "Measuring antennas..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measuring antennas..."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antennen werden gemessen..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mesure des antennes..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Midiendo antenas..."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medindo antenas..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misurazione antenne..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Измерение антенн..."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вимірювання антен..."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomiar anten..."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antenler ölçülüyor..."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ قياس الهوائيات..."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "एंटेना मापे जा रहे हैं..."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在测量天线..."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アンテナを測定中..."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "안테나 측정 중..."
+          }
+        }
+      }
+    },
+    "Reading card..." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading card..."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karte wird gelesen..."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de la carte..."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo tarjeta..."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lendo cartão..."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura carta..."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтение карты..."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читання картки..."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odczyt karty..."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kart okunuyor..."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "جارٍ قراءة البطاقة..."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कार्ड पढ़ा जा रहा है..."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在读取卡片..."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カードを読み取り中..."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 읽는 중..."
+          }
+        }
+      }
+    },
+    "No ISO 14443-A tag found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ISO 14443-A tag found"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein ISO-14443-A-Tag gefunden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun tag ISO 14443-A trouvé"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encontró ninguna etiqueta ISO 14443-A"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nenhuma tag ISO 14443-A encontrada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun tag ISO 14443-A trovato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Метка ISO 14443-A не найдена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мітку ISO 14443-A не знайдено"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie znaleziono tagu ISO 14443-A"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO 14443-A etiketi bulunamadı"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لم يتم العثور على بطاقة ISO 14443-A"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "कोई ISO 14443-A टैग नहीं मिला"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 ISO 14443-A 标签"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO 14443-A タグが見つかりません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO 14443-A 태그를 찾지 못했습니다"
           }
         }
       }

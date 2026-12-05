@@ -142,3 +142,17 @@ final class ScriptedLLM: LLMClient, @unchecked Sendable {
 func toolCall(_ name: String, _ args: String = "{}", id: String = UUID().uuidString) -> ChatMessage {
     ChatMessage(role: .assistant, content: nil, toolCalls: [ToolCall(id: id, name: name, arguments: args)])
 }
+
+actor FakePM5: PM5Controlling {
+    private(set) var calls: [String] = []
+
+    func run(_ operation: PM5Operation) async throws -> String {
+        calls.append(operation.auditName)
+        switch operation {
+        case .hf14aRead:
+            return "UID: 04 11 22 33 44 55 66\nATQA: 00 44\nSAK: 08\nflipper_nfc:\nFiletype: Flipper NFC device\nVersion: 4\n"
+        default:
+            return "pm5 ok (\(operation.auditName))"
+        }
+    }
+}

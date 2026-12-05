@@ -14,6 +14,7 @@ struct ChatEntry: Identifiable {
     var status = ToolStatus.ok
     var output = ""
     var image: Data?
+    var expandedByDefault = false
 }
 
 struct PendingApproval: Identifiable {
@@ -53,6 +54,326 @@ final class UIApprovalGate: ApprovalGate, @unchecked Sendable {
     func decide(_ request: ApprovalRequest) async -> Bool {
         await withCheckedContinuation { present(request, $0) }
     }
+}
+
+/// Forwards PM5 agent calls to whichever PM5 client is currently connected.
+final class LivePM5Box: PM5Controlling, @unchecked Sendable {
+    private let lock = NSLock()
+    private var current: PM5Client?
+
+    func set(_ client: PM5Client?) {
+        lock.withLock { current = client }
+    }
+
+    func run(_ operation: PM5Operation) async throws -> String {
+        guard let client = lock.withLock({ current }) else {
+            throw PM5Error.notConnected
+        }
+        return try await client.run(operation)
+    }
+}
+
+/// Forwards Flipper agent calls to the currently connected RPC client, or throws `.notConnected`.
+final class LiveFlipperBox: FlipperControlling, @unchecked Sendable {
+    private let lock = NSLock()
+    private var current: FlipperRPCClient?
+
+    func set(_ client: FlipperRPCClient?) {
+        lock.withLock { current = client }
+    }
+
+    private func live() throws -> FlipperRPCClient {
+        guard let client = lock.withLock({ current }) else {
+            throw FlipperError.notConnected
+        }
+        return client
+    }
+
+    func deviceInfo() async throws -> [String: String] { try await live().deviceInfo() }
+    func powerInfo() async throws -> [String: String] { try await live().powerInfo() }
+    func storageInfo(path: String) async throws -> FlipperStorageInfo { try await live().storageInfo(path: path) }
+    func list(path: String) async throws -> [FlipperDirEntry] { try await live().list(path: path) }
+    func stat(path: String) async throws -> FlipperDirEntry { try await live().stat(path: path) }
+    func read(path: String, maxBytes: Int) async throws -> Data { try await live().read(path: path, maxBytes: maxBytes) }
+    func write(path: String, data: Data) async throws { try await live().write(path: path, data: data) }
+    func makeDirectory(path: String) async throws { try await live().makeDirectory(path: path) }
+    func delete(path: String, recursive: Bool) async throws { try await live().delete(path: path, recursive: recursive) }
+    func rename(from: String, to: String) async throws { try await live().rename(from: from, to: to) }
+    func startApp(name: String, args: String) async throws { try await live().startApp(name: name, args: args) }
+    func transmitOnce(_ app: FlipperApp, path: String, button: String, hold: Duration) async throws {
+        try await live().transmitOnce(app, path: path, button: button, hold: hold)
+    }
+    func emulate(_ app: FlipperApp, path: String) async throws { try await live().emulate(app, path: path) }
+    func loadBadKeyboardScript(path: String) async throws { try await live().loadBadKeyboardScript(path: path) }
+    func exitApp() async throws { try await live().exitApp() }
+    func playAlert() async throws { try await live().playAlert() }
+    func setDeviceName(_ name: String) async throws { try await live().setDeviceName(name) }
+    func customDeviceName() async throws -> String? { try await live().customDeviceName() }
+    func captureScreen(timeout: Duration) async throws -> FlipperScreenFrame { try await live().captureScreen(timeout: timeout) }
+    func press(_ key: FlipperKey, long: Bool) async throws { try await live().press(key, long: long) }
+#if !FLIPPERHERO_STORE
+    func marauder(_ operation: MarauderOperation) async throws -> String { try await live().marauder(operation) }
+    func gpioSetMode(pin: FlipperGPIOPin, output: Bool, pullUp: Bool?) async throws {
+        try await live().gpioSetMode(pin: pin, output: output, pullUp: pullUp)
+    }
+    func gpioRead(pin: FlipperGPIOPin) async throws -> Bool { try await live().gpioRead(pin: pin) }
+    func gpioWrite(pin: FlipperGPIOPin, level: Bool) async throws { try await live().gpioWrite(pin: pin, level: level) }
+    func rawRPC(jsonRequest: String) async throws -> String { try await live().rawRPC(jsonRequest: jsonRequest) }
+#endif
+}
+
+@MainActor @Observable
+final class PM5Controller {
+    enum Connection: Equatable {
+        case idle, scanning, connecting(String), connected(String), failed(String)
+    }
+
+    enum TransportKind: Equatable {
+        case ble, tcp
+        #if !FLIPPERHERO_STORE
+        case flipperBridge
+        #endif
+    }
+
+    static let lastHostKey = "pm5LastTCPHost"
+    var connection: Connection = .idle
+    var devices: [DiscoveredPM5] = []
+    var bluetooth: BLEStatus = .unknown
+    var info: PM5Info?
+    var lastTune: PM5AntennaTuning?
+    var lastCard: PM5Iso14aCard?
+    var lastCardNotice: String?
+    var activeAction: String?
+    var statusError: String?
+    var hostDraft: String
+    let box = LivePM5Box()
+
+    private let defaults: UserDefaults
+    private var ble: PM5BLE?
+    private(set) var client: PM5Client?
+    private(set) var transportKind: TransportKind?
+    private var isConnecting = false
+    private var devicesTask: Task<Void, Never>?
+    private var statusTask: Task<Void, Never>?
+    private var closedTask: Task<Void, Never>?
+
+    init(defaults: UserDefaults) {
+        self.defaults = defaults
+        self.hostDraft = defaults.string(forKey: Self.lastHostKey) ?? ""
+    }
+
+    var isConnected: Bool {
+        if case .connected = connection { true } else { false }
+    }
+
+    var isScanning: Bool {
+        if case .scanning = connection { true } else { false }
+    }
+
+    var isBusy: Bool { activeAction != nil }
+    #if !FLIPPERHERO_STORE
+    var viaFlipper: Bool { transportKind == .flipperBridge }
+    #else
+    var viaFlipper: Bool { false }
+    #endif
+
+    func startScan() {
+        let ble = self.ble ?? PM5BLE()
+        if self.ble == nil {
+            self.ble = ble
+            devicesTask?.cancel()
+            devicesTask = Task { [weak self] in
+                for await list in ble.devices { self?.devices = list }
+            }
+            statusTask?.cancel()
+            statusTask = Task { [weak self] in
+                for await state in ble.status { self?.bluetooth = state }
+            }
+        }
+        if !isConnected { connection = .scanning }
+        ble.startScan()
+    }
+
+    func stopScan() {
+        ble?.stopScan()
+        if isScanning { connection = .idle }
+    }
+
+    func connect(_ device: DiscoveredPM5) async {
+        guard let ble, !isConnecting else { return }
+        isConnecting = true
+        defer { isConnecting = false }
+        statusError = nil
+        connection = .connecting(device.name)
+        do {
+            let transport = try await ble.connect(to: device.id)
+            try await attach(transport: transport, label: device.name, transportKind: .ble)
+        } catch {
+            AppLog.error("pm5 ble connect failed: \(error)")
+            connection = .failed("\(error)")
+        }
+    }
+
+    func connectTCP(host: String) async {
+        guard !isConnecting else { return }
+        let trimmed = host.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        isConnecting = true
+        defer { isConnecting = false }
+        statusError = nil
+        hostDraft = trimmed
+        defaults.set(trimmed, forKey: Self.lastHostKey)
+        connection = .connecting(trimmed)
+        do {
+            let transport = try await PM5TCPTransport.connect(target: trimmed)
+            try await attach(transport: transport, label: trimmed, transportKind: .tcp)
+        } catch {
+            AppLog.error("pm5 tcp connect failed: \(error)")
+            connection = .failed("\(error)")
+        }
+    }
+
+    #if !FLIPPERHERO_STORE
+    func connectViaFlipper(rpc: FlipperRPCClient, flipperName: String) async {
+        guard !isConnecting else { return }
+        isConnecting = true
+        defer { isConnecting = false }
+        statusError = nil
+        let label = "\(flipperName) (\(String(localized: "Flipper Bridge")))"
+        connection = .connecting(label)
+        do {
+            let transport = try await PM5FlipperTransport.connect(flipper: rpc)
+            try await attach(transport: transport, label: label, transportKind: .flipperBridge)
+        } catch {
+            AppLog.error("pm5 flipper bridge connect failed: \(error)")
+            connection = .failed("\(error)")
+        }
+    }
+
+    func disconnectIfViaFlipper() async {
+        guard viaFlipper, isConnected else { return }
+        await disconnect()
+    }
+    #endif
+
+    private func attach(transport: FlipperTransport, label: String, transportKind: TransportKind) async throws {
+        await client?.stop()
+        let pm5Client = PM5Client(transport: transport, useCRC: true)
+        await pm5Client.start()
+        do {
+            _ = try await pm5Client.ping(Data("HELO".utf8))
+        } catch {
+            await pm5Client.stop()
+            throw error
+        }
+        self.client = pm5Client
+        self.transportKind = transportKind
+        lastTune = nil
+        lastCard = nil
+        lastCardNotice = nil
+        box.set(pm5Client)
+        closedTask?.cancel()
+        closedTask = Task { [weak self] in
+            for await _ in pm5Client.closed { self?.connectionLost() }
+        }
+        connection = .connected(label)
+        await refreshStatus()
+    }
+
+    func disconnect() async {
+        closedTask?.cancel()
+        closedTask = nil
+        await client?.stop()
+        ble?.disconnect()
+        client = nil
+        transportKind = nil
+        lastTune = nil
+        lastCard = nil
+        lastCardNotice = nil
+        activeAction = nil
+        box.set(nil)
+        info = nil
+        statusError = nil
+        connection = .idle
+    }
+
+    private func connectionLost() {
+        guard isConnected else { return }
+        closedTask?.cancel()
+        closedTask = nil
+        client = nil
+        transportKind = nil
+        lastTune = nil
+        lastCard = nil
+        lastCardNotice = nil
+        activeAction = nil
+        box.set(nil)
+        info = nil
+        connection = .failed(String(localized: "Proxmark 5 connection was lost"))
+    }
+
+    func refreshStatus() async {
+        guard let client else { return }
+        statusError = nil
+        do {
+            info = try await client.info()
+        } catch {
+            statusError = "\(error)"
+        }
+    }
+
+    func runTune() async {
+        guard let client, !isBusy else { return }
+        activeAction = String(localized: "Measuring antennas...")
+        defer { activeAction = nil }
+        statusError = nil
+        do {
+            lastTune = try await client.tune()
+        } catch {
+            statusError = "\(error)"
+        }
+    }
+
+    func readHF14A() async {
+        guard let client, !isBusy else { return }
+        activeAction = String(localized: "Reading card...")
+        defer { activeAction = nil }
+        statusError = nil
+        do {
+            let card = try await client.hf14aRead()
+            lastCard = card
+            lastCardNotice = card == nil ? String(localized: "No ISO 14443-A tag found") : nil
+        } catch {
+            statusError = "\(error)"
+        }
+    }
+
+    func alert() async {
+        guard let client, !isBusy else { return }
+        statusError = nil
+        do {
+            _ = try await client.run(.alert)
+        } catch {
+            statusError = "\(error)"
+        }
+    }
+
+    #if DEBUG
+    func loadDemoPM5() {
+        connection = .connected("Proxmark 5")
+        #if !FLIPPERHERO_STORE
+        transportKind = .flipperBridge
+        #else
+        transportKind = .ble
+        #endif
+        info = .demoSample
+        lastTune = .demoSample
+        lastCard = nil
+        lastCardNotice = nil
+        activeAction = nil
+        statusError = nil
+    }
+    #endif
 }
 
 @MainActor @Observable
@@ -127,6 +448,16 @@ final class AppModel {
 
     let speaker = Speaker()
     private let liveActivities = LiveActivityController()
+    let pm5: PM5Controller
+    let liveFlipperBox = LiveFlipperBox()
+
+    #if !FLIPPERHERO_STORE
+    func connectPM5ViaFlipper() async {
+        guard let rpc = client, isConnected else { return }
+        let name = deviceInfo["hardware_name"] ?? lastDeviceName ?? "Flipper"
+        await pm5.connectViaFlipper(rpc: rpc, flipperName: name)
+    }
+    #endif
 
     private nonisolated static var demoModeAtLaunch: Bool {
         #if DEBUG
@@ -174,6 +505,7 @@ final class AppModel {
         }
         self.audit = FileAuditLog(url: auditURL)
         self.profileStore = DeviceProfileStore(directory: profileDir)
+        self.pm5 = PM5Controller(defaults: store)
         syncPolicy()
         if !demo { liveActivities.endStale() }
         firmwareUpdate.onChange = { [weak self] state, text in
@@ -310,7 +642,11 @@ final class AppModel {
         autoConnectAllowed && lastDeviceID != nil && autoConnect
     }
 
-    private(set) var client: FlipperRPCClient?
+    private(set) var client: FlipperRPCClient? {
+        didSet {
+            liveFlipperBox.set(client)
+        }
+    }
     private var ble: FlipperBLE?
     private var isConnecting = false
     private var session: AgentSession?
@@ -325,6 +661,7 @@ final class AppModel {
     private(set) var profile: DeviceProfile?
 
     var isConnected: Bool { if case .connected = connection { true } else { false } }
+    var canChat: Bool { isConnected || pm5.isConnected }
 
     /// Devices we have connected to before. Used to show the pairing hint only when it is useful.
     private var knownDevices: Set<String> {
@@ -447,6 +784,9 @@ final class AppModel {
         profileTask = nil
         liveActivities.emulationStopped()
         applyEngagement(.inactive, audit: false)
+        #if !FLIPPERHERO_STORE
+        await pm5.disconnectIfViaFlipper()
+        #endif
         await client?.stop()
         ble?.disconnect()
         client = nil
@@ -602,7 +942,7 @@ final class AppModel {
         let changedProvider = sessionAISettings?.provider != nil && sessionAISettings?.provider != aiProvider
         if changedProvider { retiredSession = nil }
         guard !isDemo else { throw ProviderError.missingKey }
-        guard let client else { throw FlipperError.notConnected }
+        guard canChat else { throw FlipperError.notConnected }
         guard let key = KeychainStore.read(aiProvider.rawValue), !key.isEmpty else { throw ProviderError.missingKey }
         let model = currentModel
         let gate = UIApprovalGate { [weak self] request, continuation in
@@ -614,7 +954,7 @@ final class AppModel {
         }
         guard !model.isEmpty else { throw ProviderError.missingModel }
         let llm = try aiSettings.api(key: key).client(model: model)
-        let executor = makeExecutor(client: client, gate: gate, forge: PayloadForge(llm: llm))
+        let executor = makeExecutor(flipper: liveFlipperBox, gate: gate, forge: PayloadForge(llm: llm))
         let carried = await retiredSession?.messages ?? []
         retiredSession = nil
         let created = AgentSession(llm: llm, executor: executor, profile: profile, history: carried,
@@ -630,10 +970,10 @@ final class AppModel {
         return created
     }
 
-    private func makeExecutor(client: FlipperRPCClient, gate: ApprovalGate, forge: PayloadForge?,
+    private func makeExecutor(flipper: FlipperControlling, gate: ApprovalGate, forge: PayloadForge?,
                               approvedAs: AuditRecord.Decision = .approved) -> ToolExecutor {
         ToolExecutor(
-            flipper: client, gate: gate, audit: audit, forge: forge, profileStore: profileStore,
+            flipper: flipper, pm5: pm5.box, gate: gate, audit: audit, forge: forge, profileStore: profileStore,
             fapHub: FapHubClient(), gitHub: GitHubClient(),
             appControls: AppControlsBridge(model: self), firmwareChecker: FirmwareUpdateChecker(),
             settings: { [policyBox] in
@@ -741,7 +1081,7 @@ final class AppModel {
         guard let client else { return .error(String(localized: "Not connected to a Flipper.")) }
         let json = (try? JSONSerialization.data(withJSONObject: arguments))
             .flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
-        let executor = makeExecutor(client: client, gate: ShortcutGate(confirm: confirm), forge: nil,
+        let executor = makeExecutor(flipper: client, gate: ShortcutGate(confirm: confirm), forge: nil,
                                     approvedAs: .shortcut)
         let result = await executor.execute(ToolCall(id: UUID().uuidString, name: tool, arguments: json))
         noteToolOutcome(name: tool, arguments: json, result: result)
@@ -823,6 +1163,38 @@ final class AppModel {
         if ProcessInfo.processInfo.environment["FH_DEMO_ACTIVITY"] == "1" {
             noteToolOutcome(name: "emulate_nfc", arguments: #"{"path":"/ext/nfc/Office_Badge.nfc"}"#,
                             result: .ok("Emulating"))
+        }
+        if ProcessInfo.processInfo.environment["FH_DEMO_PM5"] == "1" {
+            pm5.loadDemoPM5()
+            chat = [
+                ChatEntry(kind: .user, text: "Check the Proxmark 5 antennas, read the card on the reader, and save it as Office_Badge.nfc on my Flipper"),
+                ChatEntry(
+                    kind: .tool,
+                    text: "Measure PM5 antennas",
+                    tool: "proxmark5",
+                    status: .ok,
+                    output: "LF 125 kHz: 22.62 V\nLF 134 kHz: 18.42 V\nLF peak: 22.62 V @ 125.00 kHz (ok)\nHF 13.56 MHz: 40.82 V (ok)",
+                    expandedByDefault: true
+                ),
+                ChatEntry(
+                    kind: .tool,
+                    text: "Read ISO 14443-A tag on Proxmark 5",
+                    tool: "proxmark5",
+                    status: .ok,
+                    output: "UID: 04 A3 2B 81 9C 5E 80\nATQA: 00 44\nSAK: 00"
+                ),
+                ChatEntry(
+                    kind: .tool,
+                    text: "Write 146 bytes to /ext/nfc/Office_Badge.nfc",
+                    tool: "write_file",
+                    status: .ok,
+                    output: "Wrote 146 bytes to /ext/nfc/Office_Badge.nfc"
+                ),
+                ChatEntry(
+                    kind: .assistant,
+                    text: "Both antennas look healthy on **Proxmark 5** (LF 22.6 V at 125 kHz, HF 40.8 V).\n\nRead ISO 14443-A card (`04 A3 2B 81 9C 5E 80`, ATQA `00 44`, SAK `00`) and saved it to `/ext/nfc/Office_Badge.nfc` on **Laisear**. Want me to emulate it on the Flipper?"
+                ),
+            ]
         }
 #if !FLIPPERHERO_STORE
         if ProcessInfo.processInfo.environment["FH_DEMO_ENGAGED"] == "1" {

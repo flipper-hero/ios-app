@@ -34,9 +34,9 @@ struct FlipperHeroApp: App {
     }
 
     /// Debug builds understand a few environment variables for screenshots and hardware tests:
-    /// FH_DEMO=1 (sample data, no Flipper needed), FH_DEMO_APPROVAL=1, FH_DEMO_YOLO=1,
-    /// FH_DEMO_ACTIVITY=1 (with FH_DEMO, starts a sample Live Activity), FH_TAB=0..4 (start tab),
-    /// FH_KEYCHAIN_SELFTEST=1.
+    /// FH_DEMO=1 (sample data, no Flipper needed), FH_DEMO_PM5=1 (with FH_DEMO, seeds Proxmark 5 status and chat),
+    /// FH_DEMO_APPROVAL=1, FH_DEMO_YOLO=1, FH_DEMO_ACTIVITY=1 (with FH_DEMO, starts a sample Live Activity),
+    /// FH_TAB=0..4 (start tab), FH_KEYCHAIN_SELFTEST=1.
     private func launch() {
         model.trackAppOpen()
         #if DEBUG

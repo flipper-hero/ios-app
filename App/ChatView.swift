@@ -8,7 +8,7 @@ struct ChatView: View {
     @State private var attachment: Data?
     @FocusState private var focused: Bool
 
-    private var ready: Bool { model.isConnected && model.hasAPIKey }
+    private var ready: Bool { model.canChat && model.hasAPIKey }
     private var canSend: Bool {
         ready && !model.isBusy && (!input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || attachment != nil)
     }
@@ -60,8 +60,8 @@ struct ChatView: View {
     }
 
     private var notice: some View {
-        Label(!model.isConnected ? String(localized: "Connect to a Flipper first (Device tab)") : String(localized: "Add your API key in Settings"),
-              systemImage: "exclamationmark.circle")
+        let message = !model.canChat ? String(localized: "Connect to a Flipper or Proxmark 5 first (Device tab)") : String(localized: "Add your API key in Settings")
+        return Label(message, systemImage: "exclamationmark.circle")
             .font(.footnote.weight(.medium))
             .foregroundStyle(Theme.orange)
             .padding(.horizontal, 12).padding(.vertical, 8)
@@ -308,7 +308,12 @@ private struct EntryView: View {
 
 private struct ToolCard: View {
     let entry: ChatEntry
-    @State private var expanded = false
+    @State private var expanded: Bool
+
+    init(entry: ChatEntry) {
+        self.entry = entry
+        _expanded = State(initialValue: entry.expandedByDefault)
+    }
 
     private var tint: Color {
         switch entry.status {
@@ -344,6 +349,7 @@ private struct ToolCard: View {
         case "check_firmware", "start_firmware_update", "cancel_firmware_update", "firmware_update_status": "arrow.triangle.2.circlepath"
         case "restart_device": "power"
         case "get_audit_log": "list.bullet.rectangle"
+        case "proxmark5": "wave.3.forward.circle"
 #if !FLIPPERHERO_STORE
         case "badusb_execute": "keyboard"
         case "rpc_raw": "terminal"

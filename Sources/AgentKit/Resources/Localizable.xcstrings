@@ -14014,6 +14014,766 @@
           }
         }
       }
+    },
+    "Run Proxmark 5 operation %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run Proxmark 5 operation %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 Vorgang %@ ausführen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exécuter l’opération Proxmark 5 %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecutar operación de Proxmark 5 %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Executar operação Proxmark 5 %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui operazione Proxmark 5 %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнить операцию Proxmark 5 %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виконати операцію Proxmark 5 %@"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wykonaj operację Proxmark 5 %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 işlemini çalıştır: %@"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تشغيل عملية Proxmark 5 %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 ऑपरेशन %@ चलाएं"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "运行 Proxmark 5 操作 %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 の操作 %@ を実行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 작업 %@ 실행"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "flashes the Proxmark 5 LED or plays a chime" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "flashes the Proxmark 5 LED or plays a chime"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "lässt die LED des Proxmark 5 blinken oder spielt einen Ton ab"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fait clignoter la LED du Proxmark 5 ou joue un signal sonore"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "parpadea el LED del Proxmark 5 o reproduce un tono"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pisca o LED do Proxmark 5 ou toca um sinal sonoro"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fa lampeggiare il LED del Proxmark 5 o riproduce un suono"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "включает светодиод Proxmark 5 или воспроизводит звуковой сигнал"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "блимає світлодіодом Proxmark 5 або відтворює сигнал"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "miga diodą LED Proxmark 5 lub odtwarza dźwięk"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 LED’ini yakıp söndürür veya ses çalar"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يومض مصباح Proxmark 5 أو يشغل نغمة تنبيه"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 का LED चमकाता है या बीप बजाता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "闪烁 Proxmark 5 LED 或播放提示音"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 の LED を点滅させるか通知音を鳴らします"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 LED를 깜빡이거나 알림음을 울립니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "energizes the Proxmark 5 LF and HF antennas to measure tuning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "energizes the Proxmark 5 LF and HF antennas to measure tuning"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aktiviert die LF- und HF-Antennen des Proxmark 5 zur Abstimmungsmessung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alimente les antennes LF et HF du Proxmark 5 pour mesurer l’accord"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "energiza las antenas LF y HF del Proxmark 5 para medir la sintonía"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "energiza as antenas LF e HF do Proxmark 5 para medir a sintonia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alimenta le antenne LF e HF del Proxmark 5 per misurare l’accordatura"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "подаёт питание на антенны LF и HF Proxmark 5 для измерения настройки"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "подає живлення на антени LF і HF Proxmark 5 для вимірювання налаштування"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zasila anteny LF i HF Proxmark 5 w celu pomiaru strojenia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ayar ölçümü için Proxmark 5 LF ve HF antenlerine enerji verir"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يزود هوائيي LF وHF في Proxmark 5 بالطاقة لقياس الموالفة"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ट्यूनिंग मापने के लिए Proxmark 5 के LF और HF एंटीना सक्रिय करता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 Proxmark 5 的 LF 和 HF 天线供电以测量调谐"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同調計測のため Proxmark 5 の LF/HF アンテナに通電します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "튜닝 측정을 위해 Proxmark 5 LF 및 HF 안테나에 전력을 공급합니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "energizes the Proxmark 5 13.56 MHz field to read an ISO 14443-A tag" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "energizes the Proxmark 5 13.56 MHz field to read an ISO 14443-A tag"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aktiviert das 13,56-MHz-Feld des Proxmark 5 zum Lesen eines ISO-14443-A-Tags"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alimente le champ 13,56 MHz du Proxmark 5 pour lire un tag ISO 14443-A"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "energiza el campo de 13,56 MHz del Proxmark 5 para leer una etiqueta ISO 14443-A"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "energiza o campo de 13,56 MHz do Proxmark 5 para ler uma tag ISO 14443-A"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alimenta il campo a 13,56 MHz del Proxmark 5 per leggere un tag ISO 14443-A"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "включает поле 13,56 МГц Proxmark 5 для чтения метки ISO 14443-A"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "вмикає поле 13,56 МГц Proxmark 5 для зчитування мітки ISO 14443-A"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "uruchamia pole 13,56 MHz w Proxmark 5 do odczytu znacznika ISO 14443-A"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bir ISO 14443-A etiketini okumak için Proxmark 5 13,56 MHz alanını etkinleştirir"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ينشط مجال 13.56 ميجاهرتز في Proxmark 5 لقراءة بطاقة ISO 14443-A"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO 14443-A टैग पढ़ने के लिए Proxmark 5 का 13.56 MHz फ़ील्ड सक्रिय करता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启 Proxmark 5 的 13.56 MHz 磁场以读取 ISO 14443-A 标签"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO 14443-A タグを読み取るため Proxmark 5 の 13.56 MHz 磁界を励起します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ISO 14443-A 태그를 읽기 위해 Proxmark 5 13.56 MHz 필드를 활성화합니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "renames the Proxmark 5 Bluetooth module and reboots it" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "renames the Proxmark 5 Bluetooth module and reboots it"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "benennt das Bluetooth-Modul des Proxmark 5 um und startet es neu"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "renomme le module Bluetooth du Proxmark 5 et le redémarre"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cambia el nombre del módulo Bluetooth del Proxmark 5 y lo reinicia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "renomeia o módulo Bluetooth do Proxmark 5 e o reinicia"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rinomina il modulo Bluetooth del Proxmark 5 e lo riavvia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "переименовывает модуль Bluetooth Proxmark 5 и перезагружает его"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "перейменовує модуль Bluetooth Proxmark 5 і перезавантажує його"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zmienia nazwę modułu Bluetooth Proxmark 5 i uruchamia go ponownie"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 Bluetooth modülünü yeniden adlandırır ve yeniden başlatır"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يعيد تسمية وحدة بلوتوث Proxmark 5 ويعيد تشغيلها"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 के ब्लूटूथ मॉड्यूल का नाम बदलकर उसे रीबूट करता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重命名 Proxmark 5 蓝牙模块并重启它"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 Bluetooth モジュールの名前を変更して再起動します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 블루투스 모듈 이름을 변경하고 재부팅합니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "stops Proxmark 5 Wi-Fi and returns to Bluetooth only" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stops Proxmark 5 Wi-Fi and returns to Bluetooth only"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "stoppt das WLAN des Proxmark 5 und kehrt zu Bluetooth zurück"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "arrête le Wi-Fi du Proxmark 5 et revient au Bluetooth uniquement"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "detiene el Wi-Fi del Proxmark 5 y vuelve solo a Bluetooth"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desliga o Wi-Fi do Proxmark 5 e retorna apenas para Bluetooth"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "disattiva il Wi-Fi del Proxmark 5 e torna al solo Bluetooth"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "отключает Wi-Fi на Proxmark 5 и оставляет только Bluetooth"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "вимикає Wi-Fi на Proxmark 5 і повертається лише до Bluetooth"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zatrzymuje Wi-Fi w Proxmark 5 i wraca do samego Bluetooth"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 Wi-Fi bağlantısını durdurur ve yalnızca Bluetooth moduna döner"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوقف شبكة Wi-Fi في Proxmark 5 ويعود إلى البلوتوث فقط"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 का Wi-Fi बंद कर केवल ब्लूटूथ पर लौटता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭 Proxmark 5 的 Wi-Fi 并仅恢复蓝牙模式"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 の Wi-Fi を停止し Bluetooth のみに戻します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 Wi-Fi를 중지하고 블루투스 전용 모드로 돌아갑니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "changes Proxmark 5 power settings" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "changes Proxmark 5 power settings"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ändert die Energieeinstellungen des Proxmark 5"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modifie les réglages d’alimentation du Proxmark 5"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cambia los ajustes de energía del Proxmark 5"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "altera as configurações de energia do Proxmark 5"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "modifica le impostazioni di alimentazione del Proxmark 5"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "изменяет настройки питания Proxmark 5"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "змінює налаштування живлення Proxmark 5"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zmienia ustawienia zasilania Proxmark 5"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 güç ayarlarını değiştirir"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يغير إعدادات الطاقة في Proxmark 5"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 की पावर सेटिंग्स बदलता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改 Proxmark 5 电源设置"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 の電源設定を変更します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 전원 설정을 변경합니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
+    },
+    "connects the Proxmark 5 to Wi-Fi and opens a TCP control port" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "connects the Proxmark 5 to Wi-Fi and opens a TCP control port"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verbindet den Proxmark 5 mit dem WLAN und öffnet einen TCP-Steuerport"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "connecte le Proxmark 5 au Wi-Fi et ouvre un port de contrôle TCP"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "conecta el Proxmark 5 al Wi-Fi y abre un puerto de control TCP"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "conecta o Proxmark 5 ao Wi-Fi e abre uma porta de controle TCP"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "collega il Proxmark 5 al Wi-Fi e apre una porta di controllo TCP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "подключает Proxmark 5 к Wi-Fi и открывает порт управления TCP"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "підключає Proxmark 5 до Wi-Fi та відкриває порт керування TCP"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "łączy Proxmark 5 z Wi-Fi i otwiera port sterowania TCP"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 cihazını Wi-Fi ağına bağlar ve bir TCP kontrol portu açar"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يوصل Proxmark 5 بشبكة Wi-Fi ويفتح منفذ تحكم TCP"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 को Wi-Fi से जोड़ता है और TCP नियंत्रण पोर्ट खोलता है"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将 Proxmark 5 连接到 Wi-Fi 并打开 TCP 控制端口"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5 を Wi-Fi に接続し TCP 制御ポートを開きます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proxmark 5를 Wi-Fi에 연결하고 TCP 제어 포트를 엽니다"
+          }
+        }
+      },
+      "extractionState" : "manual"
     }
   },
   "version" : "1.0"

@@ -34,9 +34,11 @@ struct BrandHeader: View {
 
     private var statusColor: Color {
         switch model.connection {
-        case .connected: Theme.ok
-        case .connecting: Theme.orange
-        default: .gray
+        case .connected: return Theme.ok
+        case .connecting: return Theme.orange
+        default:
+            if model.pm5.isConnected { return Theme.ok }
+            return .gray
         }
     }
 
@@ -44,11 +46,20 @@ struct BrandHeader: View {
         switch model.connection {
         case .connected:
             let name = model.deviceInfo["hardware_name"] ?? model.deviceDisplayName
-            if let battery = model.batterySummary { return "\(name) · \(battery)" }
-            return name
+            var parts = [name]
+            if let battery = model.batterySummary { parts.append(battery) }
+            if model.pm5.isConnected { parts.append("PM5") }
+            return parts.joined(separator: " · ")
         case .connecting(let name): return String(localized: "connecting to \(name)")
         case .scanning: return String(localized: "searching")
-        default: return String(localized: "not connected")
+        default:
+            if model.pm5.isConnected {
+                if let bat = model.pm5.info?.battery {
+                    return "Proxmark 5 · \(bat.socPct) %"
+                }
+                return "Proxmark 5"
+            }
+            return String(localized: "not connected")
         }
     }
 }

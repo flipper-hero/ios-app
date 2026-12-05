@@ -169,8 +169,11 @@ What stays, in every mode:
 
 **Two editions.** This repository is the full edition. The App Store edition is built from the
 same sources with `FLIPPERHERO_STORE`, which compiles the red team capabilities out entirely:
-no Bad KB auto-run, no raw device commands, no GPIO, no Marauder bridge, no engagement mode, and a neutral assistant
-prompt. Nothing is hidden behind a switch in the store binary; the capabilities are not in it.
+no Bad KB auto-run, no raw device commands, no GPIO, no Marauder bridge, no sideloaded Flipper
+CEP bridge (`pm5_bridge.fap`), no engagement mode, and a neutral assistant prompt. Direct Proxmark 5
+support over Bluetooth LE and Wi-Fi TCP (status, battery, antenna tuning, passive ISO 14443-A read,
+LED/alert, and BWM wireless/power settings) is included in both editions. Nothing is hidden behind
+a switch in the store binary; the stripped capabilities are not in it.
 Build it with `scripts/build-store.sh`, see [AGENTS.md](AGENTS.md).
 
 ### Roadmap

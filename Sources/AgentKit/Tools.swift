@@ -59,6 +59,7 @@ public enum ToolInvocation: Sendable, Equatable {
     case firmwareUpdateStatus
     case cancelFirmwareUpdate
     case pressButtons([ButtonStep], lookAfter: Bool)
+    case proxmark5(PM5Operation)
 #if !FLIPPERHERO_STORE
     case marauder(MarauderOperation)
     case badUsbExecute(path: String)
@@ -116,6 +117,7 @@ public enum ToolInvocation: Sendable, Equatable {
         case .firmwareUpdateStatus: "firmware_update_status"
         case .cancelFirmwareUpdate: "cancel_firmware_update"
         case .pressButtons: "press_buttons"
+        case .proxmark5: "proxmark5"
 #if !FLIPPERHERO_STORE
         case .marauder: "marauder"
         case .badUsbExecute: "badusb_execute"
@@ -188,6 +190,7 @@ public enum ToolInvocation: Sendable, Equatable {
         case .firmwareUpdateStatus: L("Check how the firmware update is going")
         case .cancelFirmwareUpdate: L("Cancel the running firmware update")
         case .pressButtons(let keys, _): Self.pressSummary(keys)
+        case .proxmark5(let operation): L("Run Proxmark 5 operation \(operation.auditName)")
 #if !FLIPPERHERO_STORE
         case .marauder(let operation): L("Run Marauder operation \(operation.auditName)")
         case .badUsbExecute(let p): L("Start the Bad KB script \(p) on the Flipper now")
@@ -367,6 +370,66 @@ public enum ToolInvocation: Sendable, Equatable {
             if target.isEmpty { throw ToolError.badArguments("missing target 'path'") }
             if !target.lowercased().hasSuffix("." + kind.fileExtension) { target += "." + kind.fileExtension }
             self = .forgePayload(kind: kind, description: desc, path: target)
+        case "proxmark5":
+            func intArg(_ key: String, min: Int, max: Int) throws -> Int? {
+                guard let supplied = args[key] else { return nil }
+                guard case .number(let raw) = supplied, raw.isFinite, raw.rounded() == raw,
+                      raw >= Double(min), raw <= Double(max) else {
+                    throw ToolError.badArguments("\(key) must be an integer from \(min) to \(max)")
+                }
+                return Int(raw)
+            }
+            let action = try string("action")
+            switch action {
+            case "info": self = .proxmark5(.info)
+            case "battery": self = .proxmark5(.battery)
+            case "ble_status": self = .proxmark5(.bleStatus)
+            case "wifi_status": self = .proxmark5(.wifiStatus)
+            case "autooff_status": self = .proxmark5(.autooffStatus)
+            case "powersave_status": self = .proxmark5(.powersaveStatus)
+            case "tune": self = .proxmark5(.tune)
+            case "hf14a_read": self = .proxmark5(.hf14aRead)
+            case "alert": self = .proxmark5(.alert)
+            case "rgb":
+                guard let r = try intArg("r", min: 0, max: 255),
+                      let g = try intArg("g", min: 0, max: 255),
+                      let b = try intArg("b", min: 0, max: 255) else {
+                    throw ToolError.badArguments("rgb requires integer r, g, b (0..255)")
+                }
+                self = .proxmark5(.rgb(r: UInt8(r), g: UInt8(g), b: UInt8(b)))
+            case "ble_set_name":
+                let newName = try string("name")
+                guard !newName.isEmpty, newName.utf8.count <= PM5Command.bwmBleNameMaxLen else {
+                    throw ToolError.badArguments("name must be 1 to \(PM5Command.bwmBleNameMaxLen) bytes")
+                }
+                self = .proxmark5(.bleSetName(newName))
+            case "wifi_start":
+                let ssid = try string("ssid")
+                guard !ssid.isEmpty else { throw ToolError.badArguments("ssid cannot be empty") }
+                let password = try string("password", optional: true)
+                let hostArg = try string("hostname", optional: true)
+                let hostname = hostArg.isEmpty ? "Proxmark5" : hostArg
+                let port = try intArg("port", min: 1, max: 65535) ?? 18888
+                self = .proxmark5(.wifiStart(ssid: ssid, password: password, hostname: hostname, port: UInt16(port)))
+            case "wifi_stop": self = .proxmark5(.wifiStop)
+            case "autooff_set":
+                let enabled = args["enabled"]?.boolValue
+                if args["enabled"] != nil && enabled == nil {
+                    throw ToolError.badArguments("enabled must be a boolean")
+                }
+                let idle = try intArg("idle_seconds", min: 0, max: 604_800).map { UInt32($0) }
+                let unplug = args["unplug"]?.boolValue
+                if args["unplug"] != nil && unplug == nil {
+                    throw ToolError.badArguments("unplug must be a boolean")
+                }
+                guard enabled != nil || idle != nil || unplug != nil else {
+                    throw ToolError.badArguments("autooff_set requires enabled, idle_seconds, or unplug")
+                }
+                self = .proxmark5(.autooffSet(enabled: enabled, idleSeconds: idle, unplug: unplug))
+            case "powersave_set":
+                self = .proxmark5(.powersaveSet(try bool("enabled")))
+            default: throw ToolError.badArguments("unknown Proxmark 5 action '\(action)'")
+            }
 #if !FLIPPERHERO_STORE
         case "marauder":
             let action = try string("action")
@@ -484,6 +547,14 @@ public enum ToolCatalog {
         "Absolute target path, e.g. /ext/infrared/demo.ir"
 #else
         "Absolute target path, e.g. /ext/badusb/demo.txt"
+#endif
+    }
+
+    static var proxmark5SpecDescription: String {
+#if FLIPPERHERO_STORE
+        "Control a connected Proxmark 5 over BLE BWM or Wi-Fi TCP. Actions: info, battery, ble_status, wifi_status, autooff_status, powersave_status, tune, hf14a_read (returns UID/ATQA/SAK plus a Flipper .nfc v4 template you can save with write_file), alert, rgb (r/g/b), ble_set_name (name, max 15 bytes), wifi_start (ssid, optional password/hostname/port), wifi_stop, autooff_set (enabled, idle_seconds, unplug), powersave_set (enabled)."
+#else
+        "Control a connected Proxmark 5 over BLE BWM, Wi-Fi TCP, or the Flipper Zero CEP bridge. Actions: info, battery, ble_status, wifi_status, autooff_status, powersave_status, tune, hf14a_read (returns UID/ATQA/SAK plus a Flipper .nfc v4 template you can save with write_file), alert, rgb (r/g/b), ble_set_name (name, max 15 bytes), wifi_start (ssid, optional password/hostname/port), wifi_stop, autooff_set (enabled, idle_seconds, unplug), powersave_set (enabled)."
 #endif
     }
 
@@ -612,6 +683,22 @@ public enum ToolCatalog {
                     "required": .array([.string("keys")]),
                     "additionalProperties": .bool(false),
                  ])),
+        ToolSpec(name: "proxmark5",
+                 description: Self.proxmark5SpecDescription,
+                 parameters: object([
+                    "action": ("string", "Proxmark 5 action"),
+                    "r": ("integer", "RGB red channel (0..255) for rgb"),
+                    "g": ("integer", "RGB green channel (0..255) for rgb"),
+                    "b": ("integer", "RGB blue channel (0..255) for rgb"),
+                    "name": ("string", "New BLE advertising name (1..15 bytes) for ble_set_name"),
+                    "ssid": ("string", "Wi-Fi SSID for wifi_start"),
+                    "password": ("string", "Wi-Fi password for wifi_start"),
+                    "hostname": ("string", "Hostname for wifi_start, default Proxmark5"),
+                    "port": ("integer", "TCP port (1..65535) for wifi_start, default 18888"),
+                    "enabled": ("boolean", "Boolean toggle for autooff_set or powersave_set"),
+                    "idle_seconds": ("integer", "Idle auto-off seconds (0..604800) for autooff_set"),
+                    "unplug": ("boolean", "Power off on USB unplug for autooff_set"),
+                 ], required: ["action"])),
         ]
         #if !FLIPPERHERO_STORE
         specs += [

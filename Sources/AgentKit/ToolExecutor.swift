@@ -18,6 +18,7 @@ public actor ToolExecutor {
     public static let maxReadBytes = 16 * 1024
 
     private let flipper: FlipperControlling
+    private let pm5: PM5Controlling?
     private let forge: PayloadForge?
     private let profileStore: DeviceProfileStore?
     private let appControls: AppControls?
@@ -32,14 +33,14 @@ public actor ToolExecutor {
     public nonisolated let nonce: String
     private var tainted = false
 
-    public init(flipper: FlipperControlling, gate: ApprovalGate, audit: AuditSink,
+    public init(flipper: FlipperControlling, pm5: PM5Controlling? = nil, gate: ApprovalGate, audit: AuditSink,
                 forge: PayloadForge? = nil, profileStore: DeviceProfileStore? = nil,
                 fapHub: FapHubClient? = nil, gitHub: GitHubClient? = nil,
                 appControls: AppControls? = nil, firmwareChecker: FirmwareUpdateChecker? = nil,
                 settings: @escaping @Sendable () -> ApprovalSettings = { ApprovalSettings() },
                 approvedAs: AuditRecord.Decision = .approved,
                 nonce: String = UUID().uuidString.prefix(8).lowercased()) {
-        self.flipper = flipper; self.gate = gate; self.audit = audit; self.forge = forge
+        self.flipper = flipper; self.pm5 = pm5; self.gate = gate; self.audit = audit; self.forge = forge
         self.profileStore = profileStore; self.fapHub = fapHub; self.gitHub = gitHub
         self.appControls = appControls; self.firmwareChecker = firmwareChecker
         self.settings = settings; self.approvedAs = approvedAs; self.nonce = nonce
@@ -273,6 +274,13 @@ public actor ToolExecutor {
         case .loadBadKeyboardScript(let path):
             try await flipper.loadBadKeyboardScript(path: path)
             return "Bad KB is open with \(path) loaded. Press Run on the Flipper to execute it."
+
+        case .proxmark5(let operation):
+            guard let pm5 else { throw PM5Error.notConnected }
+            let output = try await pm5.run(operation)
+            tainted = true
+            return Untrusted.wrap(output.isEmpty ? "(no response)" : output,
+                                  source: "Proxmark 5", nonce: nonce)
 
 #if !FLIPPERHERO_STORE
         case .marauder(let operation):

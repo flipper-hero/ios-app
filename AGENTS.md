@@ -28,6 +28,7 @@ Current mapping, keep it up to date:
 | Device: firmware distribution and update notice | `check_firmware` |
 | Device: install firmware update, progress, cancel | `install_firmware_update`, `firmware_update_status`, `cancel_firmware_update` |
 | Device: inventory, rescan | `refresh_device_knowledge` (inventory is also in the system prompt) |
+| Device: Proxmark 5 BLE / Wi-Fi status, tune, HF 14A read | `proxmark5` |
 | Files: browse, open | `list_directory`, `read_file` |
 | Settings: YOLO, ask-after-reading, auto-approve medium | `set_yolo_mode`, `set_yolo_asks_after_reading`, `set_auto_approve_medium` (consent dialog when loosening) |
 | Settings: engagement mode arm dialog, banner, Live Activity | `set_engagement_mode` (consent dialog when arming) |
@@ -95,10 +96,12 @@ There are two editions of the same sources, split at compile time by `FLIPPERHER
 - **Store edition** (`DebugStore`, `ReleaseStore`, the `FlipperHeroStore` scheme): compiles the
   red team capabilities out entirely. Stripped: `badusb_execute`, `rpc_raw`, `gpio`,
   `set_engagement_mode`, `generate_engagement_report`, the badusb kind of `forge_payload`, the
-  engagement UI (arm sheet, banner, Live Activity, disarm intent), the Marauder
-  bridge and the operator persona in
-  `AgentPrompts` (the store prompt is the neutral assistant). What remains is in line with what
-  the official Flipper app already offers on the App Store.
+  engagement UI (arm sheet, banner, Live Activity, disarm intent), the Marauder bridge, the
+  sideloaded Flipper Zero CEP bridge for Proxmark 5 (`PM5FlipperTransport` / `pm5_bridge.fap`),
+  and the operator persona in `AgentPrompts` (the store prompt is the neutral assistant).
+  Direct Proxmark 5 support (BLE BWM and Wi-Fi TCP: info, battery, antenna tuning, passive
+  ISO 14443-A read, BWM config, alert/RGB) remains in the store edition. What remains is in line
+  with what the official Flipper app already offers on the App Store.
 
 Rules that are not negotiable:
 

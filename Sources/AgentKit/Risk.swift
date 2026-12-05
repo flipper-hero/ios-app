@@ -120,6 +120,25 @@ public enum RiskAssessor {
                 return .init(level: .blocked, reasons: [L("refusing recursive delete of a top-level folder")])
             }
             return .init(level: .high, reasons: [recursive ? L("deletes a folder and its contents") : L("deletes data")])
+        case .proxmark5(let operation):
+            switch operation {
+            case .info, .battery, .bleStatus, .wifiStatus, .autooffStatus, .powersaveStatus:
+                return .init(level: .low, reasons: [L("read-only")])
+            case .alert, .rgb:
+                return .init(level: .low, reasons: [L("flashes the Proxmark 5 LED or plays a chime")])
+            case .tune:
+                return .init(level: .medium, reasons: [L("energizes the Proxmark 5 LF and HF antennas to measure tuning")])
+            case .hf14aRead:
+                return .init(level: .medium, reasons: [L("energizes the Proxmark 5 13.56 MHz field to read an ISO 14443-A tag")])
+            case .bleSetName:
+                return .init(level: .medium, reasons: [L("renames the Proxmark 5 Bluetooth module and reboots it")])
+            case .wifiStop:
+                return .init(level: .medium, reasons: [L("stops Proxmark 5 Wi-Fi and returns to Bluetooth only")])
+            case .autooffSet, .powersaveSet:
+                return .init(level: .medium, reasons: [L("changes Proxmark 5 power settings")])
+            case .wifiStart:
+                return .init(level: .high, reasons: [L("connects the Proxmark 5 to Wi-Fi and opens a TCP control port")])
+            }
 #if !FLIPPERHERO_STORE
         case .marauder(let operation):
             switch operation {

@@ -52,6 +52,7 @@ final class ToolSweepTests: XCTestCase {
         ("look_at_screen", "{}"),
         ("press_buttons", #"{"keys":["down","ok","long_back"],"look_after":false}"#),
         ("marauder", #"{"action":"list_ap"}"#),
+        ("proxmark5", #"{"action":"info"}"#),
         ("set_engagement_mode", #"{"enabled":true,"raw_rpc":true,"auto_badusb":true,"note":"sweep"}"#),
         ("generate_engagement_report", "{}"),
         ("gpio", #"{"action":"configure","pin":"pb3","direction":"input","pull":"up"}"#),
@@ -102,7 +103,7 @@ final class ToolSweepTests: XCTestCase {
                           controls: FakeAppControls, engagement: EngagementBox) -> ToolExecutor {
         let session = StubURLProtocol.session()
         return ToolExecutor(
-            flipper: flipper, gate: gate, audit: audit,
+            flipper: flipper, pm5: FakePM5(), gate: gate, audit: audit,
             forge: PayloadForge(llm: StubLLM(content: "STRING hello\nENTER")),
             profileStore: DeviceProfileStore(directory: FileManager.default.temporaryDirectory
                 .appending(path: "sweep-\(UUID().uuidString)")),

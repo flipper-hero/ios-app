@@ -42,7 +42,8 @@ targets:
         CFBundleDisplayName: FlipperHero
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "6"
-        NSBluetoothAlwaysUsageDescription: FlipperHero connects to your Flipper Zero over Bluetooth.
+        NSBluetoothAlwaysUsageDescription: FlipperHero connects to your Flipper Zero or Proxmark 5 over Bluetooth.
+        NSLocalNetworkUsageDescription: FlipperHero connects to your Proxmark 5 over local Wi-Fi.
         NSMicrophoneUsageDescription: Speak to the agent instead of typing.
         NSSpeechRecognitionUsageDescription: Your spoken message is turned into text for the agent.
         NSCameraUsageDescription: Show the agent a remote, a label or a device so it can help identify it.

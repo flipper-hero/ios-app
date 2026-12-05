@@ -200,91 +200,91 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتصل FlipperHero بجهاز Flipper Zero عبر البلوتوث."
+            "value" : "يتصل FlipperHero بجهاز Flipper Zero أو Proxmark 5 عبر البلوتوث."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero verbindet sich per Bluetooth mit deinem Flipper Zero."
+            "value" : "FlipperHero verbindet sich per Bluetooth mit deinem Flipper Zero oder Proxmark 5."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "FlipperHero connects to your Flipper Zero over Bluetooth."
+            "value" : "FlipperHero connects to your Flipper Zero or Proxmark 5 over Bluetooth."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero se conecta a tu Flipper Zero por Bluetooth."
+            "value" : "FlipperHero se conecta a tu Flipper Zero o Proxmark 5 por Bluetooth."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero se connecte à ton Flipper Zero en Bluetooth."
+            "value" : "FlipperHero se connecte à votre Flipper Zero ou Proxmark 5 en Bluetooth."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero ब्लूटूथ से आपके Flipper Zero से जुड़ता है।"
+            "value" : "FlipperHero ब्लूटूथ के माध्यम से आपके Flipper Zero या Proxmark 5 से जुड़ता है।"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero si collega al tuo Flipper Zero tramite Bluetooth."
+            "value" : "FlipperHero si collega al tuo Flipper Zero o Proxmark 5 tramite Bluetooth."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero は Bluetooth で Flipper Zero に接続します。"
+            "value" : "FlipperHero は Bluetooth で Flipper Zero または Proxmark 5 に接続します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero는 블루투스로 Flipper Zero에 연결합니다."
+            "value" : "FlipperHero는 블루투스로 Flipper Zero 또는 Proxmark 5에 연결합니다."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero łączy się z Twoim Flipperem Zero przez Bluetooth."
+            "value" : "FlipperHero łączy się z Twoim Flipperem Zero lub Proxmarkiem 5 przez Bluetooth."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O FlipperHero se conecta ao seu Flipper Zero por Bluetooth."
+            "value" : "O FlipperHero conecta-se ao seu Flipper Zero ou Proxmark 5 por Bluetooth."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero подключается к вашему Flipper Zero по Bluetooth."
+            "value" : "FlipperHero подключается к вашему Flipper Zero или Proxmark 5 по Bluetooth."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero, Flipper Zero’na Bluetooth ile bağlanır."
+            "value" : "FlipperHero, Flipper Zero veya Proxmark 5 cihazınıza Bluetooth üzerinden bağlanır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero підключається до вашого Flipper Zero через Bluetooth."
+            "value" : "FlipperHero підключається до вашого Flipper Zero або Proxmark 5 через Bluetooth."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "FlipperHero 通过蓝牙连接你的 Flipper Zero。"
+            "value" : "FlipperHero 通过蓝牙连接您的 Flipper Zero 或 Proxmark 5。"
           }
         }
       }
@@ -669,6 +669,100 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的语音消息会转换成文字发给智能体。"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "FlipperHero connects to your Proxmark 5 over local Wi-Fi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero verbindet sich über lokales WLAN mit deinem Proxmark 5."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero se connecte à votre Proxmark 5 via le Wi-Fi local."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero se conecta a tu Proxmark 5 por Wi-Fi local."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O FlipperHero conecta-se ao seu Proxmark 5 pelo Wi-Fi local."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero si connette al tuo Proxmark 5 tramite Wi-Fi locale."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero подключается к вашему Proxmark 5 по локальному Wi-Fi."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero підключається до вашого Proxmark 5 через локальний Wi-Fi."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero łączy się z Twoim Proxmark 5 przez lokalne Wi-Fi."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero, Proxmark 5 cihazınıza yerel Wi-Fi üzerinden bağlanır."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتصل FlipperHero بجهاز Proxmark 5 عبر شبكة Wi-Fi المحلية."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero स्थानीय Wi-Fi के माध्यम से आपके Proxmark 5 से जुड़ता है।"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero 通过本地 Wi-Fi 连接到您的 Proxmark 5。"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero はローカル Wi-Fi 経由で Proxmark 5 に接続します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FlipperHero는 로컬 Wi-Fi를 통해 Proxmark 5에 연결합니다."
           }
         }
       }
