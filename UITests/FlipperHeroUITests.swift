@@ -170,4 +170,25 @@ final class FlipperHeroUITests: XCTestCase {
         app.buttons["Cancel"].firstMatch.tap()
     }
 
+    func testAgentCameraAndMicAreEnabledWithoutHardwareOrAPIKey() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-noSplash"]
+        app.launchEnvironment = ["FH_TAB": "3"]
+        app.launch()
+
+        let cameraButton = app.buttons["chatCameraButton"]
+        XCTAssertTrue(cameraButton.waitForExistence(timeout: 5), "camera button missing")
+        XCTAssertTrue(cameraButton.isEnabled, "camera button should stay enabled without hardware or API key")
+        XCTAssertTrue(cameraButton.isHittable, "camera button should be hittable")
+
+        let micButton = app.buttons["chatMicButton"]
+        XCTAssertTrue(micButton.exists, "microphone button missing")
+        XCTAssertTrue(micButton.isEnabled, "microphone button should stay enabled without hardware or API key")
+        XCTAssertTrue(micButton.isHittable, "microphone button should be hittable")
+
+        cameraButton.tap()
+        let covered = expectation(for: NSPredicate(format: "hittable == false"), evaluatedWith: cameraButton)
+        wait(for: [covered], timeout: 5)
+    }
+
 }

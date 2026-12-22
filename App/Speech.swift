@@ -16,6 +16,8 @@ final class VoiceInput {
     private var recognizer: SFSpeechRecognizer?
     private var request: SFSpeechAudioBufferRecognitionRequest?
     private var task: SFSpeechRecognitionTask?
+    private var isStarting = false
+    private var hasTap = false
 
     var isListening: Bool { state == .listening }
 
@@ -24,7 +26,10 @@ final class VoiceInput {
     }
 
     func start() async {
-        guard !isListening else { return }
+        guard !isListening && !isStarting else { return }
+        isStarting = true
+        defer { isStarting = false }
+        state = .idle
         guard await Self.authorize() else {
             state = .denied(String(localized: "Microphone or speech recognition permission is missing. Enable it in iOS Settings."))
             return
@@ -42,14 +47,21 @@ final class VoiceInput {
 
             let request = SFSpeechAudioBufferRecognitionRequest()
             request.shouldReportPartialResults = true
-            request.requiresOnDeviceRecognition = recognizer.supportsOnDeviceRecognition
+            request.requiresOnDeviceRecognition = false
             self.request = request
 
             let input = engine.inputNode
+            let format = input.outputFormat(forBus: 0)
+            guard format.sampleRate > 0, format.channelCount > 0 else {
+                state = .denied(String(localized: "Speech recognition is not available right now."))
+                stop()
+                return
+            }
             input.removeTap(onBus: 0)
-            input.installTap(onBus: 0, bufferSize: 1024, format: input.outputFormat(forBus: 0)) { buffer, _ in
+            input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
                 request.append(buffer)
             }
+            hasTap = true
             engine.prepare()
             try engine.start()
             transcript = ""
@@ -57,9 +69,16 @@ final class VoiceInput {
 
             task = recognizer.recognitionTask(with: request) { [weak self] result, error in
                 Task { @MainActor in
-                    guard let self else { return }
+                    guard let self, self.task != nil else { return }
                     if let result { self.transcript = result.bestTranscription.formattedString }
-                    if error != nil || result?.isFinal == true { self.stop() }
+                    if let error {
+                        if self.transcript.isEmpty {
+                            self.state = .denied(String(localized: "Could not start the microphone: \(error.localizedDescription)"))
+                        }
+                        self.stop()
+                    } else if result?.isFinal == true {
+                        self.stop()
+                    }
                 }
             }
         } catch {
@@ -69,14 +88,18 @@ final class VoiceInput {
     }
 
     func stop() {
+        let existingTask = task
+        task = nil
+        existingTask?.cancel()
         if engine.isRunning {
             engine.stop()
         }
-        engine.inputNode.removeTap(onBus: 0)
+        if hasTap {
+            engine.inputNode.removeTap(onBus: 0)
+            hasTap = false
+        }
         request?.endAudio()
-        task?.cancel()
         request = nil
-        task = nil
         if state == .listening { state = .idle }
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }

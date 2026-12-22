@@ -19,7 +19,7 @@ jobs:
           python3 - <<'PY'
           import os, subprocess
           app_dir = 'build/FlipperHero-Store.xcarchive/Products/Applications/FlipperHero.app'
-          blocked = ['badusb_execute', 'rpc_raw', 'marauder_bridge', 'set_engagement_mode', 'generate_engagement_report', 'auto_badusb', 'raw_rpc']
+          blocked = ['badusb_execute', 'rpc_raw', 'marauder_bridge', 'set_engagement_mode', 'generate_engagement_report', 'auto_badusb', 'raw_rpc', 'pm5_bridge', 'PM5FlipperTransport']
           leaks = []
           for root, _, files in os.walk(app_dir):
               for name in files:

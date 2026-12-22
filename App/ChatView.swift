@@ -5,6 +5,7 @@ struct ChatView: View {
     @State private var input = ""
     @State private var voice = VoiceInput()
     @State private var showCamera = false
+    @State private var showPhotoLibrary = false
     @State private var attachment: Data?
     @FocusState private var focused: Bool
 
@@ -171,6 +172,7 @@ struct ChatView: View {
             if case .denied(let why) = voice.state {
                 Text(why).font(.caption).foregroundStyle(Theme.danger)
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("voiceStatusBanner")
             }
             if let attachment, let image = UIImage(data: attachment) {
                 HStack {
@@ -186,21 +188,34 @@ struct ChatView: View {
         }
         .padding(.horizontal)
         .padding(.vertical, 8)
-        .sheet(isPresented: $showCamera) {
+        .fullScreenCover(isPresented: $showCamera) {
             CameraPicker { attachment = $0 }.ignoresSafeArea()
+        }
+        .sheet(isPresented: $showPhotoLibrary) {
+            PhotoLibraryPicker { attachment = $0 }
         }
         .onChange(of: voice.transcript) { input = voice.transcript }
     }
 
     private var composerRow: some View {
         HStack(alignment: .bottom, spacing: 10) {
-            Button { showCamera = true } label: {
+            Button {
+                focused = false
+                model.speaker.stop()
+                if CameraPicker.shouldOpenCamera {
+                    showCamera = true
+                } else {
+                    showPhotoLibrary = true
+                }
+            } label: {
                 Image(systemName: "camera.fill").font(.callout)
                     .foregroundStyle(Theme.orange)
                     .frame(width: 38, height: 38)
                     .background(Theme.card, in: .circle)
             }
-            .disabled(!ready || model.isBusy)
+            .disabled(model.isBusy)
+            .opacity(model.isBusy ? 0.45 : 1)
+            .accessibilityIdentifier("chatCameraButton")
             TextField("Ask about your Flipper...", text: $input, axis: .vertical)
                 .focused($focused)
                 .lineLimit(1...5)
@@ -210,6 +225,8 @@ struct ChatView: View {
                 .background(Theme.card, in: .rect(cornerRadius: 22, style: .continuous))
                 .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.stroke))
             Button {
+                focused = false
+                model.speaker.stop()
                 Task { await voice.toggle() }
             } label: {
                 Image(systemName: voice.isListening ? "waveform" : "mic.fill").font(.callout)
@@ -218,7 +235,9 @@ struct ChatView: View {
                     .background(voice.isListening ? Theme.orange : Theme.card, in: .circle)
                     .symbolEffect(.variableColor, isActive: voice.isListening)
             }
-            .disabled(!ready || model.isBusy)
+            .disabled(model.isBusy && !voice.isListening)
+            .opacity((model.isBusy && !voice.isListening) ? 0.45 : 1)
+            .accessibilityIdentifier("chatMicButton")
 
             if model.isBusy {
                 Button { model.cancelChat() } label: {

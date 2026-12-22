@@ -41,7 +41,7 @@ targets:
       properties:
         CFBundleDisplayName: FlipperHero
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "6"
+        CFBundleVersion: "7"
         NSBluetoothAlwaysUsageDescription: FlipperHero connects to your Flipper Zero or Proxmark 5 over Bluetooth.
         NSLocalNetworkUsageDescription: FlipperHero connects to your Proxmark 5 over local Wi-Fi.
         NSMicrophoneUsageDescription: Speak to the agent instead of typing.
@@ -84,7 +84,7 @@ targets:
       properties:
         CFBundleDisplayName: FlipperHero
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "6"
+        CFBundleVersion: "7"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     configFiles:
